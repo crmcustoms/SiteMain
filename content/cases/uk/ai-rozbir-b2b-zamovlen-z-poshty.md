@@ -13,6 +13,10 @@ ctaText: "Розберемо вашу скриньку замовлень і п�
 ctaLabel: "Обговорити задачу"
 ctaHref: "https://crmcustoms.com/uk"
 ---
+Весь кейс за 2,5 хвилини — у відео:
+
+<div class="my-6"><div class="relative w-full aspect-video"><iframe src="https://www.youtube.com/embed/CUp_rLn2H38" title="Замовлення з пошти — в облік без менеджера: AI для U-TEK HOME" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full h-full rounded-lg"></iframe></div></div>
+
 ## Задача
 
 Наш клієнт — **U-TEK HOME** ([u-tek.com.ua](https://u-tek.com.ua)), український виробник домашнього текстилю: наматрацники, подушки, ковдри, простирадла. Каталог — **понад 1100 артикулів**, плюс нестандартні розміри під замовлення.

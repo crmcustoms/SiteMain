@@ -1,6 +1,7 @@
 "use server"
 
 import { z } from "zod"
+import { headers } from "next/headers"
 
 // Схема валідації для контактної форми
 const contactFormSchema = z.object({
@@ -2041,6 +2042,34 @@ function generateManagerRecommendationsHTML(clientType: string, answers: any, pr
 
 // Функція для відправки email повідомлення
 // В реальному проекті тут буде інтеграція з сервісом відправки email
+// IP і країна відправника з заголовків Netlify (x-nf-geo — base64 JSON).
+// Потрібно, щоб відсіювати спам-заявки. Ніколи не ламає відправку форми.
+async function getClientGeo(): Promise<{ clientIp: string; clientCountry: string; clientCity: string }> {
+  const geo = { clientIp: "невідомо", clientCountry: "невідомо", clientCity: "невідомо" }
+  try {
+    const h = await headers()
+    const ip =
+      h.get("x-nf-client-connection-ip") ||
+      h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      h.get("x-real-ip")
+    if (ip) geo.clientIp = ip
+    const raw = h.get("x-nf-geo")
+    if (raw) {
+      const data = JSON.parse(Buffer.from(raw, "base64").toString("utf-8"))
+      const code = data?.country?.code
+      const name = data?.country?.name
+      if (code || name) geo.clientCountry = [code, name].filter(Boolean).join(" — ")
+      if (data?.city) geo.clientCity = data.city
+    } else {
+      const country = h.get("x-country")
+      if (country) geo.clientCountry = country
+    }
+  } catch (e) {
+    console.error("Не вдалося визначити IP/країну:", e)
+  }
+  return geo
+}
+
 async function sendEmailNotification(params: Record<string, any>): Promise<boolean> {
   try {
     // Всі форми відправляються на один вебхук
@@ -2060,6 +2089,7 @@ async function sendEmailNotification(params: Record<string, any>): Promise<boole
     // Формируем payload только из отдельных полей
     const payload = {
       ...params,
+      ...(await getClientGeo()),
       timestamp: new Date().toISOString(),
     }
 

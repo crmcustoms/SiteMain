@@ -31,6 +31,8 @@ const files = process.argv
 
 const posts = files
   .filter((f) => fs.existsSync(f))
+  // `crosspost: false` in frontmatter: old content moved into the repo, never announce it
+  .filter((f) => matter(fs.readFileSync(f, "utf-8")).data.crosspost !== false)
   .map((f) => {
     const raw = fs.readFileSync(f, "utf-8")
     const { data } = matter(raw)

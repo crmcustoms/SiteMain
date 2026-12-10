@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> **Контент (з 10.12.2026):** блог, кейси й новини — тільки markdown-файли в `content/{blog,cases,news}/uk/`, читає `lib/content.ts`. Notion і n8n-вебхуки для контенту прибрані; згадки про них нижче застарілі. `crosspost: false` у frontmatter = не анонсувати в соцмережах.
+
 ## Catalog publication — 2026-10-06
 
 The owner authorized publishing all 119 draft cards (130 variants) from the shared core. Preserve their review labels and noindex until editorial acceptance. PlanFix directory 21682 now has all 130 variants; order prices remain snapshots from the lower estimate. The core package is generated in business-automation-platform. New Phase 4 cards do not yet have video; do not invent video URLs. Existing site pages and lead transport remain unchanged.

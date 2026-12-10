@@ -48,9 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })
     }
 
-    // Notion-sourced news aren't enumerable at build time (the n8n webhook needs a
-    // secret only available at Netlify runtime, not build) — only locally-authored
-    // news get a sitemap entry; the rest stay discoverable via crawling /news.
     for (const newsItem of getAllContent("news", locale)) {
       entries.push({
         url: `${baseUrl}/${locale}/news/${newsItem.slug}`,

@@ -39,7 +39,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         <div className="relative max-w-[1400px] mx-auto px-8">
           <div className="mb-16">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+              <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
                 <div className="text-xs font-mono font-bold text-black">04</div>
               </div>
               <div>
@@ -48,7 +48,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             </div>
           </div>
 
-          <div className="max-w-3xl border-l-4 border-[#FFD700] pl-6 space-y-4">
+          <div className="max-w-3xl border-l-4 border-[#FFBE1F] pl-6 space-y-4">
             <p className="text-lg text-black/80 leading-relaxed">
               Мене звати Максим Ткаченко, я засновник CRMCUSTOMS. У CRM та автоматизації бізнесу —{" "}
               <span className="font-bold text-black">з 2016 року</span>, а CRMCUSTOMS веду з 2019-го.
@@ -82,7 +82,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         <div className="relative max-w-[1400px] mx-auto px-8">
           <div className="mb-16">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+              <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
                 <div className="text-xs font-mono font-bold text-black">05</div>
               </div>
               <div>
@@ -136,15 +136,15 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           <div className="mt-12 border-2 border-black/10 p-6 bg-black/5 max-w-2xl">
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-6 h-6 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                 <span className="text-base text-black/80">Без черг</span>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-6 h-6 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                 <span className="text-base text-black/80">Без «запишемо вас на наступний квартал»</span>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-6 h-6 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                 <span className="text-base text-black/80">Без зникнень у тумані після передоплати</span>
               </div>
             </div>

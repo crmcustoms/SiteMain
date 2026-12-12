@@ -13,38 +13,38 @@ export default function Header({ dict, lang = 'ua', hideOnHome = false, pathname
     <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
       <div className="flex items-center justify-between px-8 py-4">
         <Link href={`/${lang}`} className="font-bold text-xl tracking-tight flex-shrink-0">
-          <span className="text-[#FFD700]">CRM</span>
+          <span className="text-[#FFBE1F]">CRM</span>
           <span className="text-black">CUSTOMS</span>
         </Link>
         {/* flex-1 + justify-center reserves real space for the nav instead of the old
             absolute-centered version, which didn't reserve any width and started
             overlapping the phone/Telegram/CTA block once a 4th link (Новини) was added. */}
         <nav className="hidden xl:flex flex-1 items-center justify-center gap-4 xl:gap-6 text-base text-black/70 font-medium px-4">
-          <Link href={`/${lang}/cases`} className="hover:text-[#FFD700] transition-colors whitespace-nowrap">
+          <Link href={`/${lang}/cases`} className="hover:text-[#FFBE1F] transition-colors whitespace-nowrap">
             Кейси
           </Link>
-          <Link href={`/${lang}/automations`} className="hover:text-[#FFD700] transition-colors whitespace-nowrap">Автоматизації</Link>
-          <Link href={`/${lang}/blog`} className="hover:text-[#FFD700] transition-colors whitespace-nowrap">
+          <Link href={`/${lang}/automations`} className="hover:text-[#FFBE1F] transition-colors whitespace-nowrap">Автоматизації</Link>
+          <Link href={`/${lang}/blog`} className="hover:text-[#FFBE1F] transition-colors whitespace-nowrap">
             Блог
           </Link>
-          <Link href={`/${lang}/biblioteka`} className="hover:text-[#FFD700] transition-colors whitespace-nowrap">
+          <Link href={`/${lang}/biblioteka`} className="hover:text-[#FFBE1F] transition-colors whitespace-nowrap">
             Бібліотека
           </Link>
-          <Link href={`/${lang}/news`} className="hover:text-[#FFD700] transition-colors whitespace-nowrap">
+          <Link href={`/${lang}/news`} className="hover:text-[#FFBE1F] transition-colors whitespace-nowrap">
             Новини
           </Link>
-          <Link href={`/${lang}/about`} className="hover:text-[#FFD700] transition-colors whitespace-nowrap">
+          <Link href={`/${lang}/about`} className="hover:text-[#FFBE1F] transition-colors whitespace-nowrap">
             Про нас
           </Link>
         </nav>
         <div className="hidden xl:flex items-center gap-3 xl:gap-4 flex-shrink-0">
           <div className="hidden xl:flex flex-col items-end leading-tight">
-            <a href="tel:+380671706703" className="text-lg font-semibold hover:text-[#FFD700] transition-colors whitespace-nowrap">
+            <a href="tel:+380671706703" className="text-lg font-semibold hover:text-[#FFBE1F] transition-colors whitespace-nowrap">
               +380 67 170 67 03
             </a>
             <span className="text-xs text-black/60">Телефон для швидкого зв'язку</span>
           </div>
-          <a href="tel:+380671706703" className="xl:hidden text-base font-semibold hover:text-[#FFD700] transition-colors whitespace-nowrap">
+          <a href="tel:+380671706703" className="xl:hidden text-base font-semibold hover:text-[#FFBE1F] transition-colors whitespace-nowrap">
             +380 67 170 67 03
           </a>
           <div className="flex items-center gap-3">
@@ -71,7 +71,7 @@ export default function Header({ dict, lang = 'ua', hideOnHome = false, pathname
             description="Залиште ім'я та телефон — ми передзвонимо найближчим часом."
             buttonText="Безкоштовна консультація"
             trigger={
-              <button className="px-4 lg:px-6 py-2 bg-black text-white text-sm font-medium hover:bg-[#FFD700] hover:text-black transition-colors whitespace-nowrap flex-shrink-0">
+              <button className="px-4 lg:px-6 py-2 bg-black text-white text-sm font-medium hover:bg-[#FFBE1F] hover:text-black transition-colors whitespace-nowrap flex-shrink-0">
                 Безкоштовна консультація
               </button>
             }

@@ -278,8 +278,8 @@ function generateManagerRecommendations(clientType: string, answers: any, profil
   const painsList = profile?.painsList || (answers?.pains ? (Array.isArray(answers.pains) ? answers.pains : []) : [])
 
   let html = `
-    <div style="margin-top: 60px; padding-top: 40px; border-top: 4px solid #FFD700;">
-      <div style="background: #FFD700; border: 2px solid #000; padding: 20px; margin-bottom: 30px;">
+    <div style="margin-top: 60px; padding-top: 40px; border-top: 4px solid #FFBE1F;">
+      <div style="background: #FFBE1F; border: 2px solid #000; padding: 20px; margin-bottom: 30px;">
         <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: #000; margin-bottom: 10px; font-family: monospace;">
           // INTERNAL USE ONLY
         </div>
@@ -1019,7 +1019,7 @@ function generateQuizResultHTML(clientType: string, profile: any): string {
       <style>
         body { font-family: Arial, sans-serif; line-height: 1.6; color: #000; max-width: 800px; margin: 0 auto; padding: 20px; }
         .header { text-align: center; margin-bottom: 30px; }
-        .badge { display: inline-block; padding: 10px 20px; background: #FFD700; border: 2px solid #000; font-weight: bold; margin-bottom: 20px; }
+        .badge { display: inline-block; padding: 10px 20px; background: #FFBE1F; border: 2px solid #000; font-weight: bold; margin-bottom: 20px; }
         h1 { font-size: 28px; margin: 20px 0; }
         h2 { font-size: 24px; margin: 20px 0 10px; }
         h3 { font-size: 20px; margin: 15px 0 10px; }
@@ -1029,14 +1029,14 @@ function generateQuizResultHTML(clientType: string, profile: any): string {
         .profile ul { list-style: none; padding: 0; }
         .profile li { padding: 5px 0 5px 20px; position: relative; }
         .profile li:before { content: '•'; position: absolute; left: 0; }
-        .highlight { background: #FFD700; padding: 20px; border: 1px solid #000; margin: 20px 0; }
+        .highlight { background: #FFBE1F; padding: 20px; border: 1px solid #000; margin: 20px 0; }
         .highlight h5 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
         .warning { background: #FEF2F2; border: 1px solid #DC2626; padding: 20px; margin: 20px 0; }
         .warning h5 { color: #DC2626; font-weight: bold; margin-bottom: 10px; }
         .info { background: #F8F9FA; border: 1px solid #ddd; padding: 20px; margin: 20px 0; }
         ul { margin: 10px 0; }
         li { margin: 8px 0; }
-        .check { color: #FFD700; font-weight: bold; }
+        .check { color: #FFBE1F; font-weight: bold; }
         strong { font-weight: bold; }
         p { margin: 10px 0; }
       </style>
@@ -1371,7 +1371,7 @@ function generateManagerRecommendationsHTML(clientType: string, answers: any, pr
 
   // Заголовок секции рекомендаций
   const header = `
-    <div style="background: #FFD700; border: 2px solid #000; padding: 20px; margin: 40px 0; text-align: center;">
+    <div style="background: #FFBE1F; border: 2px solid #000; padding: 20px; margin: 40px 0; text-align: center;">
       <div style="font-size: 10px; font-family: monospace; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-bottom: 10px;">
         // INTERNAL USE ONLY
       </div>
@@ -1550,7 +1550,7 @@ function generateManagerRecommendationsHTML(clientType: string, answers: any, pr
 
         <h3 style="font-size: 20px; font-weight: bold; margin: 20px 0 10px; color: #000;">7. ЯК ПРАЦЮВАТИ</h3>
         <p style="margin-bottom: 10px;"><strong>Скрипт першого дзвінка:</strong></p>
-        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFD700;">
+        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFBE1F;">
           <p>"Вітаю [Ім'я]! Бачу у вас [тип бізнесу], команда [кількість] осіб. Типова ситуація - менеджери працюють як хочуть, власник не бачить що відбувається, непрозоро звідки клієнти. У вас так само? [дочекатися відповіді]</p>
           <p style="margin-top: 10px;">Пропоную безкоштовний аудит - 2 години, розберемося в процесах, покажу як CRM вирішить ваші болі. Коли вам зручно?"</p>
         </div>
@@ -1668,7 +1668,7 @@ function generateManagerRecommendationsHTML(clientType: string, answers: any, pr
 
         <h3 style="font-size: 20px; font-weight: bold; margin: 20px 0 10px; color: #000;">7. ЯК ПРАЦЮВАТИ</h3>
         <p style="margin-bottom: 10px;"><strong>Скрипт першого дзвінка:</strong></p>
-        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFD700;">
+        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFBE1F;">
           <p>"Вітаю [Ім'я]! Бачу у вас команда [кількість] осіб, це перехідний розмір - найскладніший для автоматизації. Маю досвід з такими компаніями. Головна проблема зазвичай не в відсутності CRM, а в тому що немає культури виконання. CRM не замінить менеджмент, вона тільки підсвітить проблеми. Розповісти як правильно впроваджувати в такій ситуації?"</p>
         </div>
         <p style="margin-top: 20px; margin-bottom: 10px;"><strong>Етапи роботи:</strong></p>
@@ -1782,7 +1782,7 @@ function generateManagerRecommendationsHTML(clientType: string, answers: any, pr
 
         <h3 style="font-size: 20px; font-weight: bold; margin: 20px 0 10px; color: #000;">7. ЯК ПРАЦЮВАТИ</h3>
         <p style="margin-bottom: 10px;"><strong>Скрипт першого дзвінка:</strong></p>
-        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFD700;">
+        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFBE1F;">
           <p>"Вітаю [Ім'я]! Бачу у вас є [назва обліку] - це чудово, базові процеси вже налаштовані. Типова ситуація у компаній з обліком але без CRM - менеджери працюють тільки зі старою базою, а нові ліди обробляються погано. У вас так само? [дочекатися відповіді]</p>
           <p style="margin-top: 10px;">Пропоную зробити аудит - 2-3 години, покажу як ми інтегруємо CRM з вашим [назва обліку], щоб власник бачив всю воронку від ліда до оплати, менеджери почали обробляти нових клієнтів, дані автоматично летіли в облік. Коли вам зручно?"</p>
         </div>
@@ -1988,7 +1988,7 @@ function generateManagerRecommendationsHTML(clientType: string, answers: any, pr
 
         <h3 style="font-size: 20px; font-weight: bold; margin: 20px 0 10px; color: #000;">7. ЯК ПРАЦЮВАТИ</h3>
         <p style="margin-bottom: 10px;"><strong>Скрипт першого дзвінка:</strong></p>
-        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFD700;">
+        <div style="background: #F8F9FA; padding: 15px; margin: 10px 0; border-left: 4px solid #FFBE1F;">
           <p>"Вітаю [Ім'я]! Бачу у вас вже є [назва CRM] - чудово, що вже почали автоматизацію. Типова ситуація - CRM впровадили, але менеджери користуються на 30-40%, багато зайвого, немає інтеграцій. У вас схожа ситуація? [дочекатися відповіді]</p>
           <p style="margin-top: 10px;">Пропоную аудит - 2-3 години, подивлюся як налаштовано, знайду що не так, скажу що треба виправити. Після аудиту - план оптимізації та вартість. Коли вам зручно?"</p>
         </div>

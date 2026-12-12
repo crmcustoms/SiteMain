@@ -47,7 +47,7 @@ export function ContentList({ items, basePath, emptyTitle, emptyText }: ContentL
             <div>
               <div className="flex items-center gap-2 mb-3">
                 {item.tag && (
-                  <span className="text-xs bg-black text-[#FFD700] px-2 py-1 rounded font-medium">{item.tag}</span>
+                  <span className="text-xs bg-black text-[#FFBE1F] px-2 py-1 rounded font-medium">{item.tag}</span>
                 )}
                 {item.date && <span className="text-xs text-gray-500">{item.date}</span>}
               </div>
@@ -67,7 +67,7 @@ export function ContentList({ items, basePath, emptyTitle, emptyText }: ContentL
             <div>
               <Link
                 href={`${basePath}/${item.slug}`}
-                className="inline-block bg-[#FFD700] text-black px-4 py-2 rounded transition-colors text-sm font-medium hover:bg-black hover:text-white"
+                className="inline-block bg-[#FFBE1F] text-black px-4 py-2 rounded transition-colors text-sm font-medium hover:bg-black hover:text-white"
               >
                 Читати далі
               </Link>

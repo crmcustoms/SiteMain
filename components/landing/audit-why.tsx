@@ -35,7 +35,7 @@ export default function AuditWhy() {
       <div className="relative max-w-[1400px] mx-auto px-8">
         <div className="mb-16">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
               <div className="text-xs font-mono font-bold text-black">05</div>
             </div>
             <div>
@@ -58,14 +58,14 @@ export default function AuditWhy() {
 
               <div className="space-y-4 mb-6">
                 <div className="flex items-start gap-4 pl-4 border-l-2 border-black/10">
-                  <Users className="w-5 h-5 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                  <Users className="w-5 h-5 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                   <div>
                     <div className="text-sm font-bold text-black">ВИ</div>
                     <div className="text-sm text-black/70">знаєте свої бізнес-процеси</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 pl-4 border-l-2 border-black/10">
-                  <Zap className="w-5 h-5 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                  <Zap className="w-5 h-5 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                   <div>
                     <div className="text-sm font-bold text-black">МИ</div>
                     <div className="text-sm text-black/70">знаємо як їх покласти на систему</div>
@@ -90,7 +90,7 @@ export default function AuditWhy() {
                 <ul className="space-y-3">
                   {requirements.map((req, idx) => (
                     <div key={idx} className="flex items-start gap-3">
-                      <div className="w-1.5 h-1.5 bg-[#FFD700] mt-2 flex-shrink-0" />
+                      <div className="w-1.5 h-1.5 bg-[#FFBE1F] mt-2 flex-shrink-0" />
                       <span className="text-sm text-black/80">{req.label}</span>
                     </div>
                   ))}
@@ -103,7 +103,7 @@ export default function AuditWhy() {
                 <ul className="space-y-3">
                   {benefits.map((benefit, idx) => (
                     <div key={idx} className="flex items-start gap-3">
-                      <CheckCircle2 className="w-4 h-4 text-[#FFD700] mt-0.5 flex-shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#FFBE1F] mt-0.5 flex-shrink-0" />
                       <span className="text-sm text-black/80">{benefit.label}</span>
                     </div>
                   ))}
@@ -115,7 +115,7 @@ export default function AuditWhy() {
           {/* Right side - Image with geometric background */}
           <div className="relative flex items-center justify-center min-h-[600px]">
             {/* Large yellow circle background */}
-            <div className="absolute w-[400px] h-[400px] rounded-full bg-[#FFD700] transition-transform duration-300 ease-out" />
+            <div className="absolute w-[400px] h-[400px] rounded-full bg-[#FFBE1F] transition-transform duration-300 ease-out" />
 
             {/* Decorative rings */}
             <div className="absolute w-[500px] h-[500px] rounded-full border border-black/5" />
@@ -137,12 +137,12 @@ export default function AuditWhy() {
             {/* Floating tech UI element - top left */}
             <div className="absolute top-20 left-0 border border-black/20 bg-white p-3 text-xs font-mono shadow-lg">
               <div className="text-black/40">AUDIT</div>
-              <div className="text-[#FFD700] font-bold">● ACTIVE</div>
+              <div className="text-[#FFBE1F] font-bold">● ACTIVE</div>
             </div>
 
             {/* Decorative corner elements */}
-            <div className="absolute -bottom-4 -left-4 w-12 h-12 border-l-2 border-b-2 border-[#FFD700]" />
-            <div className="absolute -top-4 -right-4 w-12 h-12 border-t-2 border-r-2 border-[#FFD700]" />
+            <div className="absolute -bottom-4 -left-4 w-12 h-12 border-l-2 border-b-2 border-[#FFBE1F]" />
+            <div className="absolute -top-4 -right-4 w-12 h-12 border-t-2 border-r-2 border-[#FFBE1F]" />
           </div>
         </div>
       </div>

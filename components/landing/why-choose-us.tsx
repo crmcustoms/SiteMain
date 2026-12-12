@@ -82,7 +82,7 @@ export default function WhyChooseUs() {
       <div className="relative max-w-[1400px] mx-auto px-8">
         <div className="mb-16">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
               <div className="text-xs font-mono font-bold text-black">02</div>
             </div>
             <div>
@@ -102,7 +102,7 @@ export default function WhyChooseUs() {
                 onClick={() => setActiveService(idx)}
                 className={`group relative px-8 py-4 border-2 transition-all ${
                   activeService === idx
-                    ? "border-[#FFD700] bg-[#FFD700] text-black"
+                    ? "border-[#FFBE1F] bg-[#FFBE1F] text-black"
                     : "border-black/20 bg-white text-black/70 hover:border-black/40"
                 }`}
               >
@@ -128,7 +128,7 @@ export default function WhyChooseUs() {
               >
                 <div className="border-2 border-black/10 p-8 bg-white mb-6">
                   <div className="flex items-start gap-4 mb-6">
-                    <div className="text-6xl font-black text-[#FFD700]/20">0{idx + 1}</div>
+                    <div className="text-6xl font-black text-[#FFBE1F]/20">0{idx + 1}</div>
                     <div className="flex-1">
                       <h3 className="text-3xl font-black text-black mb-3">{service.title}</h3>
                       <p className="text-base text-black/70 leading-relaxed">{service.subtitle}</p>
@@ -141,14 +141,14 @@ export default function WhyChooseUs() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
                     {service.features.map((feature, featureIdx) => (
                       <div key={featureIdx} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                         <span className="text-sm text-black/80">{feature}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="border-l-4 border-[#FFD700] bg-black/5 p-6">
+                <div className="border-l-4 border-[#FFBE1F] bg-black/5 p-6">
                   <div className="text-xs font-mono text-black/40 mb-2 tracking-wider">РЕЗУЛЬТАТ</div>
                   <p className="text-xl font-bold text-black leading-relaxed">{service.result}</p>
                 </div>
@@ -158,7 +158,7 @@ export default function WhyChooseUs() {
 
           <div className="lg:col-span-1">
             {/* CTA Card */}
-            <div className="sticky top-8 border-2 border-[#FFD700] p-8 bg-white">
+            <div className="sticky top-8 border-2 border-[#FFBE1F] p-8 bg-white">
               <h3 className="text-2xl font-black text-black mb-4 uppercase">Отримайте аудит вашої CRM</h3>
               <p className="text-sm text-black/70 mb-6 leading-relaxed">
                 Проаналізуємо вашу поточну систему та покажемо, як збільшити продажі на 30-50%
@@ -166,7 +166,7 @@ export default function WhyChooseUs() {
 
               <ContactFormDialog
                 trigger={
-                  <button className="group relative w-full py-4 bg-black text-white font-bold overflow-hidden transition-colors hover:bg-[#FFD700] hover:text-black">
+                  <button className="group relative w-full py-4 bg-black text-white font-bold overflow-hidden transition-colors hover:bg-[#FFBE1F] hover:text-black">
                     <span className="flex items-center justify-center gap-2">
                       ЗАМОВИТИ АУДИТ
                       <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

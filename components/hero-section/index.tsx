@@ -82,15 +82,15 @@ export function HeroSection() {
         <div className="flex items-center gap-12">
           <div className="font-bold text-xl text-black tracking-tight">CRM CUSTOMS</div>
           <div className="hidden md:flex items-center gap-8 text-sm text-black/70 font-medium">
-            <a href="#cases" className="hover:text-[#FFD700] transition-colors">
+            <a href="#cases" className="hover:text-[#FFBE1F] transition-colors">
               Кейси
             </a>
-            <a href="#about" className="hover:text-[#FFD700] transition-colors">
+            <a href="#about" className="hover:text-[#FFBE1F] transition-colors">
               Про нас
             </a>
           </div>
         </div>
-        <button className="px-6 py-2 bg-black text-white text-sm font-medium hover:bg-[#FFD700] hover:text-black transition-colors">
+        <button className="px-6 py-2 bg-black text-white text-sm font-medium hover:bg-[#FFBE1F] hover:text-black transition-colors">
           Контакти
         </button>
       </nav>
@@ -134,7 +134,7 @@ export function HeroSection() {
                   <button
                     key={idx}
                     onClick={() => setCurrentService(idx)}
-                    className={`h-1 transition-all ${idx === currentService ? "w-12 bg-[#FFD700]" : "w-6 bg-black/20"}`}
+                    className={`h-1 transition-all ${idx === currentService ? "w-12 bg-[#FFBE1F]" : "w-6 bg-black/20"}`}
                   />
                 ))}
               </div>
@@ -143,17 +143,17 @@ export function HeroSection() {
             {/* Main heading with decorative elements */}
             <div className="relative">
               {/* Decorative corner */}
-              <div className="absolute -left-4 -top-4 w-16 h-16 border-l-2 border-t-2 border-[#FFD700]" />
+              <div className="absolute -left-4 -top-4 w-16 h-16 border-l-2 border-t-2 border-[#FFBE1F]" />
 
               <h1 className="text-6xl xl:text-7xl font-black leading-[0.9] text-black uppercase tracking-tighter">
                 АВТОМАТИЗАЦІЯ
                 <br />
                 <span className="relative inline-block">
                   БІЗНЕСУ
-                  <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-20 h-[2px] bg-[#FFD700]" />
+                  <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-20 h-[2px] bg-[#FFBE1F]" />
                 </span>
                 <br />
-                <span className="text-[#FFD700]">ЗА 30 ДНІВ</span>
+                <span className="text-[#FFBE1F]">ЗА 30 ДНІВ</span>
               </h1>
 
               {/* Tech label */}
@@ -169,7 +169,7 @@ export function HeroSection() {
                 <div className="text-xs text-black/60 mt-1 font-medium">Проектів</div>
               </div>
               <div className="border border-black/10 p-4 flex-1 bg-white/80">
-                <div className="text-3xl font-bold text-[#FFD700]">4.9</div>
+                <div className="text-3xl font-bold text-[#FFBE1F]">4.9</div>
                 <div className="text-xs text-black/60 mt-1 font-medium">Рейтинг</div>
               </div>
               <div className="border border-black/10 p-4 flex-1 bg-white/80">
@@ -182,7 +182,7 @@ export function HeroSection() {
             <div className="flex items-center gap-4 pt-4">
               <button className="relative group px-8 py-4 bg-black text-white font-bold overflow-hidden">
                 <span className="relative z-10">БЕЗКОШТОВНИЙ АУДИТ</span>
-                <div className="absolute inset-0 bg-[#FFD700] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
+                <div className="absolute inset-0 bg-[#FFBE1F] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
                 <span className="absolute inset-0 flex items-center justify-center text-black opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-bold z-20">
                   БЕЗКОШТОВНИЙ АУДИТ
                 </span>
@@ -207,7 +207,7 @@ export function HeroSection() {
             {/* Large yellow circle background */}
             <div
               ref={circleRef}
-              className="absolute w-[500px] h-[500px] rounded-full bg-[#FFD700] transition-transform duration-300 ease-out"
+              className="absolute w-[500px] h-[500px] rounded-full bg-[#FFBE1F] transition-transform duration-300 ease-out"
               style={{
                 transform: `translate(${mousePos.x * 0.3}px, ${mousePos.y * 0.3}px)`,
               }}
@@ -239,12 +239,12 @@ export function HeroSection() {
             {/* Floating tech UI elements */}
             <div className="absolute top-20 left-0 border border-black/20 bg-white p-3 text-xs font-mono shadow-lg">
               <div className="text-black/40">STATUS:</div>
-              <div className="text-[#FFD700] font-bold">● ACTIVE</div>
+              <div className="text-[#FFBE1F] font-bold">● ACTIVE</div>
             </div>
 
             <div className="absolute bottom-32 left-8 border border-black/20 bg-white p-3 text-xs font-mono shadow-lg">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-[#FFD700]" />
+                <div className="w-8 h-8 bg-[#FFBE1F]" />
                 <div>
                   <div className="text-black/40">VER</div>
                   <div className="font-bold text-black">2.0</div>
@@ -267,10 +267,10 @@ export function HeroSection() {
               <div className="space-y-4">
                 {recentCases.map((case_item, idx) => (
                   <div key={idx} className="group cursor-pointer">
-                    <div className="flex items-start gap-3 pb-3 border-b border-black/5 hover:border-[#FFD700] transition-colors">
-                      <div className="text-xs font-mono text-[#FFD700] mt-1">0{idx + 1}</div>
+                    <div className="flex items-start gap-3 pb-3 border-b border-black/5 hover:border-[#FFBE1F] transition-colors">
+                      <div className="text-xs font-mono text-[#FFBE1F] mt-1">0{idx + 1}</div>
                       <div className="flex-1">
-                        <div className="text-sm font-bold text-black group-hover:text-[#FFD700] transition-colors">
+                        <div className="text-sm font-bold text-black group-hover:text-[#FFBE1F] transition-colors">
                           {case_item.company}
                         </div>
                         <div className="text-xs text-black/60 mt-1">{case_item.result}</div>
@@ -297,7 +297,7 @@ export function HeroSection() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-[#FFD700] flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="w-16 h-16 rounded-full bg-[#FFBE1F] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Play className="w-7 h-7 text-black ml-1" fill="black" />
                   </div>
                 </div>
@@ -312,7 +312,7 @@ export function HeroSection() {
             {/* Navigation dots */}
             <div className="flex items-center justify-between pt-2">
               <div className="flex gap-2">
-                <div className="w-8 h-1 bg-[#FFD700]" />
+                <div className="w-8 h-1 bg-[#FFBE1F]" />
                 <div className="w-8 h-1 bg-black/10" />
                 <div className="w-8 h-1 bg-black/10" />
               </div>
@@ -342,7 +342,7 @@ export function HeroSection() {
             <div>SYSTEM: CRM_CUSTOMS</div>
             <div>VERSION: 2.0.24</div>
             <div>
-              STATUS: <span className="text-[#FFD700]">● OPERATIONAL</span>
+              STATUS: <span className="text-[#FFBE1F]">● OPERATIONAL</span>
             </div>
           </div>
           <div>SCROLL TO EXPLORE ↓</div>

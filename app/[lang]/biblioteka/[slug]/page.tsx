@@ -47,7 +47,7 @@ export default async function LibraryEpisodePage({ params }: { params: Promise<P
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="container mx-auto px-8 py-16 max-w-4xl">
         <p className="font-mono text-sm tracking-widest text-[#767676] mb-4 flex items-center gap-3">
-          <span className="inline-block w-2 h-6 bg-[#FFD700]" />
+          <span className="inline-block w-2 h-6 bg-[#FFBE1F]" />
           <Link href="/uk/biblioteka" className="hover:underline">
             КНИЖКА ДО КАВИ
           </Link>{" "}
@@ -71,7 +71,7 @@ export default async function LibraryEpisodePage({ params }: { params: Promise<P
                 href={youtubeWatchUrl(ep)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-[#FFD700] text-black font-mono text-sm tracking-widest uppercase px-6 py-4"
+                className="inline-block bg-[#FFBE1F] text-black font-mono text-sm tracking-widest uppercase px-6 py-4"
               >
                 Слухати на YouTube
               </a>

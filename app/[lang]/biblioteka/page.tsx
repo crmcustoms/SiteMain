@@ -16,7 +16,7 @@ export default function LibraryPage() {
     <div className="min-h-screen bg-white">
       <div className="container mx-auto px-8 py-16 max-w-4xl">
         <p className="font-mono text-sm tracking-widest text-[#767676] mb-4 flex items-center gap-3">
-          <span className="inline-block w-2 h-6 bg-[#FFD700]" />
+          <span className="inline-block w-2 h-6 bg-[#FFBE1F]" />
           БІБЛІОТЕКА · КНИЖКА ДО КАВИ
         </p>
         <h1 className="text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-black mb-6">

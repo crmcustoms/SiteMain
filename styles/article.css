@@ -4,8 +4,8 @@
 .article-page {
   --article-ink: #1a1a1a;
   --article-bg: #f5f2ec;
-  --article-accent: #e8b84b;
-  --article-accent-dark: #c49a2e;
+  --article-accent: #FFBE1F;
+  --article-accent-dark: #8A5A00;
   --article-muted: #6b6456;
   --article-card: #ffffff;
   --article-border: #e0dbd0;
@@ -304,7 +304,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  background: #e8b84b;
+  background: #FFBE1F;
   color: #1a1a1a;
   border: none;
   border-radius: 4px;
@@ -314,7 +314,7 @@
   cursor: pointer;
 }
 .article-page .body .codeblock-copy:hover {
-  background: #c49a2e;
+  background: #8A5A00;
 }
 .article-page .body p code,
 .article-page .body li code,
@@ -363,7 +363,7 @@
   border-bottom: none;
 }
 .article-page .body blockquote {
-  border-left: 4px solid #e8b84b;
+  border-left: 4px solid #FFBE1F;
   margin: 28px 0;
   padding: 4px 0 4px 20px;
   color: #6b6456;

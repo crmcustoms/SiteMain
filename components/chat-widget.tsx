@@ -39,14 +39,14 @@ function Bubble({ message }: { message: Message }) {
       <div
         className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-xl backdrop-blur-2xl ${
           isVisitor
-            ? "bg-[#FFD700]/95 text-black rounded-br-sm"
+            ? "bg-[#FFBE1F]/95 text-black rounded-br-sm"
             : message.role === "agent"
-              ? "bg-black/95 text-white rounded-bl-sm border border-[#FFD700]/40"
+              ? "bg-black/95 text-white rounded-bl-sm border border-[#FFBE1F]/40"
               : "bg-white/95 text-black rounded-bl-sm border border-black/10"
         }`}
       >
         {message.role === "agent" && message.userName && (
-          <div className="mb-0.5 text-[10px] font-bold uppercase tracking-wide text-[#FFD700]">
+          <div className="mb-0.5 text-[10px] font-bold uppercase tracking-wide text-[#FFBE1F]">
             {message.userName}
           </div>
         )}
@@ -180,7 +180,7 @@ export function ChatWidget() {
               <button
                 onClick={send}
                 disabled={sending || !input.trim()}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFD700] text-black transition-transform hover:scale-105 disabled:opacity-40"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFBE1F] text-black transition-transform hover:scale-105 disabled:opacity-40"
                 aria-label="Надіслати"
               >
                 <Send className="h-4 w-4" />
@@ -194,7 +194,7 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFD700] text-black shadow-xl"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFBE1F] text-black shadow-xl"
         aria-label={open ? "Закрити чат" : "Відкрити чат"}
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}

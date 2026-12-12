@@ -135,7 +135,7 @@ export default function Testimonials({ dict }: { dict: any }) {
         {[...Array(5)].map((_, i) => (
           <Star
             key={i}
-            className={`w-3 h-3 ${i < rating ? "fill-[#FFD700] text-[#FFD700]" : "text-black/20"}`}
+            className={`w-3 h-3 ${i < rating ? "fill-[#FFBE1F] text-[#FFBE1F]" : "text-black/20"}`}
           />
         ))}
       </div>
@@ -160,7 +160,7 @@ export default function Testimonials({ dict }: { dict: any }) {
         {/* Section Header */}
         <div className="mb-16">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
               <div className="text-xs font-mono font-bold text-black">07</div>
             </div>
             <div>
@@ -186,7 +186,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                   key={testimonial.id}
                   className="flex-shrink-0 w-[calc(33.333%-1rem)]"
                 >
-                  <div className="border-2 border-black/10 bg-white p-6 flex flex-col h-full hover:border-[#FFD700]/50 transition-colors relative">
+                  <div className="border-2 border-black/10 bg-white p-6 flex flex-col h-full hover:border-[#FFBE1F]/50 transition-colors relative">
                     {/* Tech label */}
                     <div className="absolute -top-3 left-6 bg-white px-2">
                       <span className="text-xs font-mono text-black/40 tracking-wider">TESTIMONIAL</span>
@@ -204,7 +204,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                           />
                         </div>
                         {/* Corner decoration */}
-                        <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#FFD700]" />
+                        <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#FFBE1F]" />
                       </div>
 
                       <div className="flex-1 min-w-0">
@@ -213,7 +213,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                           <p className="text-xs text-black/70 truncate">{testimonial.position}</p>
                         )}
                         {testimonial.company && (
-                          <div className="inline-block px-2 py-0.5 bg-[#FFD700]/20 border border-[#FFD700]/30 mt-1">
+                          <div className="inline-block px-2 py-0.5 bg-[#FFBE1F]/20 border border-[#FFBE1F]/30 mt-1">
                             <span className="text-xs font-mono text-black/70">{testimonial.company}</span>
                           </div>
                         )}
@@ -234,7 +234,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                           onClick={() =>
                             setExpandedId(expandedId === testimonial.id ? null : testimonial.id)
                           }
-                          className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FFD700]/10 border border-[#FFD700]/30 hover:bg-[#FFD700]/20 transition-colors text-xs font-medium text-black/70"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FFBE1F]/10 border border-[#FFBE1F]/30 hover:bg-[#FFBE1F]/20 transition-colors text-xs font-medium text-black/70"
                         >
                           <span>
                             {expandedId === testimonial.id ? "Скрити" : "Читати далі"}
@@ -248,7 +248,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                       )}
 
                       {expandedId === testimonial.id && (
-                        <div className="mt-3 p-3 bg-black/5 border-l-4 border-[#FFD700]">
+                        <div className="mt-3 p-3 bg-black/5 border-l-4 border-[#FFBE1F]">
                           <p className="text-sm text-black/80 leading-relaxed whitespace-pre-line">
                             {testimonial.fullText}
                           </p>
@@ -264,7 +264,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                             href={testimonial.documentLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFD700]/10 border border-[#FFD700]/30 hover:bg-[#FFD700]/20 transition-colors text-xs font-mono text-black/70"
+                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFBE1F]/10 border border-[#FFBE1F]/30 hover:bg-[#FFBE1F]/20 transition-colors text-xs font-mono text-black/70"
                           >
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -288,7 +288,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                             href={testimonial.companyUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFD700]/10 border border-[#FFD700]/30 hover:bg-[#FFD700]/20 transition-colors text-xs font-mono text-black/70"
+                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFBE1F]/10 border border-[#FFBE1F]/30 hover:bg-[#FFBE1F]/20 transition-colors text-xs font-mono text-black/70"
                           >
                             Сайт компанії
                           </a>
@@ -296,7 +296,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                         {testimonial.caseUrl && (
                           <a
                             href={testimonial.caseUrl}
-                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFD700]/10 border border-[#FFD700]/30 hover:bg-[#FFD700]/20 transition-colors text-xs font-mono text-black/70"
+                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFBE1F]/10 border border-[#FFBE1F]/30 hover:bg-[#FFBE1F]/20 transition-colors text-xs font-mono text-black/70"
                           >
                             Кейс
                           </a>
@@ -306,7 +306,7 @@ export default function Testimonials({ dict }: { dict: any }) {
                             href={testimonial.videoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFD700]/10 border border-[#FFD700]/30 hover:bg-[#FFD700]/20 transition-colors text-xs font-mono text-black/70"
+                            className="inline-flex items-center gap-2 px-3 py-2 bg-[#FFBE1F]/10 border border-[#FFBE1F]/30 hover:bg-[#FFBE1F]/20 transition-colors text-xs font-mono text-black/70"
                           >
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -342,18 +342,18 @@ export default function Testimonials({ dict }: { dict: any }) {
           {/* Navigation buttons */}
           <button
             onClick={goToPrevious}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFD700] hover:bg-[#FFD700]/10 transition-all flex items-center justify-center group"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFBE1F] hover:bg-[#FFBE1F]/10 transition-all flex items-center justify-center group"
             aria-label="Previous testimonials"
           >
-            <ChevronLeft className="w-6 h-6 text-black group-hover:text-[#FFD700]" />
+            <ChevronLeft className="w-6 h-6 text-black group-hover:text-[#FFBE1F]" />
           </button>
 
           <button
             onClick={goToNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFD700] hover:bg-[#FFD700]/10 transition-all flex items-center justify-center group"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFBE1F] hover:bg-[#FFBE1F]/10 transition-all flex items-center justify-center group"
             aria-label="Next testimonials"
           >
-            <ChevronRight className="w-6 h-6 text-black group-hover:text-[#FFD700]" />
+            <ChevronRight className="w-6 h-6 text-black group-hover:text-[#FFBE1F]" />
           </button>
 
           {/* Dots indicator */}
@@ -362,7 +362,7 @@ export default function Testimonials({ dict }: { dict: any }) {
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 transition-all ${index === currentIndex ? "bg-[#FFD700] w-8" : "bg-black/20"}`}
+                className={`w-2 h-2 transition-all ${index === currentIndex ? "bg-[#FFBE1F] w-8" : "bg-black/20"}`}
                 aria-label={`Go to group ${index + 1}`}
               />
             ))}

@@ -88,7 +88,7 @@ export default function Pricing() {
       <div className="relative max-w-[1400px] mx-auto px-8">
         <div className="mb-16">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
               <div className="text-xs font-mono font-bold text-black">04</div>
             </div>
             <div>
@@ -110,14 +110,14 @@ export default function Pricing() {
               key={plan.id}
               className={`relative border-2 p-8 flex flex-col h-full transition-all hover:shadow-lg ${
                 plan.popular
-                  ? "border-[#FFD700] bg-yellow-50"
+                  ? "border-[#FFBE1F] bg-yellow-50"
                   : "border-black/10"
               }`}
             >
               {plan.popular && (
-                <div className="absolute -top-4 left-8 bg-white px-4 py-1 border-2 border-[#FFD700]">
+                <div className="absolute -top-4 left-8 bg-white px-4 py-1 border-2 border-[#FFBE1F]">
                   <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 fill-[#FFD700] text-[#FFD700]" />
+                    <Star className="w-4 h-4 fill-[#FFBE1F] text-[#FFBE1F]" />
                     <span className="text-xs font-bold text-black">{plan.badge}</span>
                   </div>
                 </div>
@@ -137,7 +137,7 @@ export default function Pricing() {
               <div className="space-y-3 mb-6 flex-1">
                 {plan.features.map((feature, idx) => (
                   <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                     <span className="text-sm text-black/80">{feature}</span>
                   </div>
                 ))}
@@ -156,8 +156,8 @@ export default function Pricing() {
                   <button
                 className={`w-full mt-6 py-3 font-bold transition-all uppercase tracking-tight ${
                   plan.popular
-                    ? "bg-[#FFD700] text-black hover:bg-black hover:text-[#FFD700] border-2 border-[#FFD700]"
-                    : "bg-[#FFD700] text-black hover:bg-black hover:text-[#FFD700] border-2 border-[#FFD700]"
+                    ? "bg-[#FFBE1F] text-black hover:bg-black hover:text-[#FFBE1F] border-2 border-[#FFBE1F]"
+                    : "bg-[#FFBE1F] text-black hover:bg-black hover:text-[#FFBE1F] border-2 border-[#FFBE1F]"
                 }`}
               >
                 {plan.buttonText}
@@ -169,7 +169,7 @@ export default function Pricing() {
         </div>
 
         {/* Budget callout */}
-        <div className="lg:w-2/3 border-l-4 border-[#FFD700] bg-black/5 p-6">
+        <div className="lg:w-2/3 border-l-4 border-[#FFBE1F] bg-black/5 p-6">
           <div className="space-y-4">
             <div className="border-b border-black/10 pb-4 mb-4">
               <h3 className="text-lg font-bold text-black">Що якщо бюджет дуже обмежений?</h3>

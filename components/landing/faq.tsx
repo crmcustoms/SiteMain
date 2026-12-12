@@ -57,7 +57,7 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
       <div className="relative max-w-[1400px] mx-auto px-8">
         <div className="mb-16">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
               <div className="text-xs font-mono font-bold text-black">08</div>
             </div>
             <div>
@@ -74,8 +74,8 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
               onClick={() => setActiveTab(cat.id)}
               className={`px-6 py-3 font-bold uppercase tracking-wide transition-all border-2 text-sm ${
                 activeTab === cat.id
-                  ? "bg-[#FFD700] text-black border-[#FFD700]"
-                  : "border-[#FFD700] text-black hover:bg-[#FFD700]/10"
+                  ? "bg-[#FFBE1F] text-black border-[#FFBE1F]"
+                  : "border-[#FFBE1F] text-black hover:bg-[#FFBE1F]/10"
               }`}
             >
               {cat.label}
@@ -92,7 +92,7 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
               >
                 <span className="text-lg font-bold text-black text-left">{item.q}</span>
                 <ChevronDown
-                  className={`w-5 h-5 text-[#FFD700] flex-shrink-0 transition-transform ${
+                  className={`w-5 h-5 text-[#FFBE1F] flex-shrink-0 transition-transform ${
                     expandedId === item.id ? "rotate-180" : ""
                   }`}
                 />
@@ -100,7 +100,7 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
 
               {expandedId === item.id && (
                 <div className="px-8 pb-6 space-y-3 border-t border-black/10 bg-white/80">
-                  <div className="text-[#FFD700] font-bold whitespace-pre-line">{item.short}</div>
+                  <div className="text-[#FFBE1F] font-bold whitespace-pre-line">{item.short}</div>
                   <div className="text-black/80 text-base leading-relaxed whitespace-pre-line">{item.full}</div>
                 </div>
               )}
@@ -120,7 +120,7 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
                 required
                 value={callForm.name}
                 onChange={(e) => setCallForm({ ...callForm, name: e.target.value })}
-                className="w-full px-4 py-3 border-2 border-black/10 bg-white text-black placeholder-black/40 focus:outline-none focus:border-[#FFD700] transition-colors"
+                className="w-full px-4 py-3 border-2 border-black/10 bg-white text-black placeholder-black/40 focus:outline-none focus:border-[#FFBE1F] transition-colors"
                 placeholder="Ваше ім'я"
               />
               <input
@@ -128,14 +128,14 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
                 required
                 value={callForm.phone}
                 onChange={(e) => setCallForm({ ...callForm, phone: e.target.value })}
-                className="w-full px-4 py-3 border-2 border-black/10 bg-white text-black placeholder-black/40 focus:outline-none focus:border-[#FFD700] transition-colors"
+                className="w-full px-4 py-3 border-2 border-black/10 bg-white text-black placeholder-black/40 focus:outline-none focus:border-[#FFBE1F] transition-colors"
                 placeholder="+380671706703"
               />
             </div>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-4 px-8 py-4 bg-[#FFD700] text-black font-bold uppercase tracking-wide hover:bg-black hover:text-[#FFD700] transition-all border-2 border-[#FFD700] disabled:opacity-50 cursor-disabled"
+              className="mt-4 px-8 py-4 bg-[#FFBE1F] text-black font-bold uppercase tracking-wide hover:bg-black hover:text-[#FFBE1F] transition-all border-2 border-[#FFBE1F] disabled:opacity-50 cursor-disabled"
             >
               {isSubmitting ? "Відправлення..." : "Зателефонуємо за 5 хв"}
             </button>

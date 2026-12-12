@@ -544,20 +544,20 @@ export default function QuizSection() {
           <p className="mb-4"><strong>Що ми запропонуємо:</strong></p>
           <ul className="space-y-2 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span><strong>Безкоштовна консультація</strong> — розберемо процеси та порадимо оптимальний старт</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span><strong>Бюджетний варіант</strong> (від 5,000₴) — базове налаштування з навчанням</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span><strong>Підтримка та супровід</strong> — щоб команда швидко адаптувалась</span>
             </li>
           </ul>
 
-          <div className="bg-[#FFD700] p-6 border border-black mb-6">
+          <div className="bg-[#FFBE1F] p-6 border border-black mb-6">
             <h5 className="text-xs font-mono uppercase tracking-wider mb-3">Що ми можемо для вас</h5>
             <p className="mb-2"><strong>Мінімальний пакет за 5,000₴</strong></p>
             <div className="text-sm space-y-1 mb-4">
@@ -579,52 +579,52 @@ export default function QuizSection() {
           <p className="mb-4"><strong>Чому саме він:</strong></p>
           <ul className="space-y-2 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Швидкий результат (2-3 тижні)</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Почнете бачити всі угоди</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Менеджери працюватимуть в одній системі</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Перші автоматизації</span>
             </li>
           </ul>
 
-          <div className="bg-[#FFD700] p-6 border border-black mb-6">
+          <div className="bg-[#FFBE1F] p-6 border border-black mb-6">
             <h5 className="text-xs font-mono uppercase tracking-wider mb-3">Що входить</h5>
             <ul className="space-y-2 mb-4">
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Обов'язковий аудит (2 години)</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Підбір CRM під ваш бізнес</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Налаштування воронок та статусів</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>До 3 базових інтеграцій</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Базові автоматизації</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Вебінар для команди (1-2 години)</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Тиждень технічної підтримки</span>
               </li>
             </ul>
@@ -661,15 +661,15 @@ export default function QuizSection() {
             <p className="mb-4"><strong>Етап 1: Корпоративний портал (1-1.5 міс)</strong></p>
             <ul className="space-y-2 mb-6">
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Люди звикають до роботи в системі</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Налагоджуються завдання та комунікація</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>З'являється дисципліна виконання</span>
               </li>
             </ul>
@@ -677,15 +677,15 @@ export default function QuizSection() {
             <p className="mb-4"><strong>Етап 2: CRM (після звикання до системи)</strong></p>
             <ul className="space-y-2 mb-4">
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Впроваджуємо систему продажів</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Інтеграції та автоматизація</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Контроль угод</span>
               </li>
             </ul>
@@ -705,19 +705,19 @@ export default function QuizSection() {
           <p className="mb-4"><strong>Чому:</strong></p>
           <ul className="space-y-2 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Базові процеси вже налаштовані в обліку</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Є розуміння систематизації</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Команда готова до нових інструментів</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Чітко видно проблему</span>
             </li>
           </ul>
@@ -728,7 +728,7 @@ export default function QuizSection() {
             Власник не бачить воронку продажів<br />
             Немає зв'язку між лідами та продажами</p>
 
-          <div className="bg-[#FFD700] p-6 border border-black mb-6">
+          <div className="bg-[#FFBE1F] p-6 border border-black mb-6">
             <h5 className="text-xs font-mono uppercase tracking-wider mb-3">Наша рекомендація: Пакет ПРОФЕСІЙНИЙ</h5>
             
             <p className="mb-4"><strong>Що зробимо:</strong></p>
@@ -770,19 +770,19 @@ export default function QuizSection() {
             <p className="mb-4"><strong>Типовий результат після впровадження:</strong></p>
             <ul className="space-y-2 mb-4">
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Менеджери починають обробляти нових клієнтів</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Власник бачить всю воронку продажів</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Дані автоматично йдуть в облік</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">✓</span>
+                <span className="text-[#FFBE1F] mt-1">✓</span>
                 <span>Ріст продажів на 20-30% за перші 3 місяці</span>
               </li>
             </ul>
@@ -800,28 +800,28 @@ export default function QuizSection() {
           <p className="mb-4"><strong>Чому ми підходимо для великих компаній:</strong></p>
           <ul className="space-y-2 mb-6">
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>10+ років досвіду</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Розуміємо складні організаційні структури</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Працювали з компаніями 100+ осіб</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Знаємо як впроваджувати без зупинки бізнесу</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#FFD700] mt-1">✓</span>
+              <span className="text-[#FFBE1F] mt-1">✓</span>
               <span>Поетапний підхід з мінімізацією ризиків</span>
             </li>
           </ul>
 
-          <div className="bg-[#FFD700] p-6 border border-black mb-6">
+          <div className="bg-[#FFBE1F] p-6 border border-black mb-6">
             <h5 className="text-xs font-mono uppercase tracking-wider mb-3">Наша рекомендація: ІНДИВІДУАЛЬНИЙ підхід</h5>
             
             <p className="mb-4"><strong>Типовий план впровадження:</strong></p>
@@ -858,27 +858,27 @@ export default function QuizSection() {
             <p className="mb-4"><strong>Що важливо для великих проєктів:</strong></p>
             <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">→</span>
+                <span className="text-[#FFBE1F] mt-1">→</span>
                 <span>Виділений менеджер проєкту з нашого боку</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">→</span>
+                <span className="text-[#FFBE1F] mt-1">→</span>
                 <span>Поетапне впровадження (без "big bang")</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">→</span>
+                <span className="text-[#FFBE1F] mt-1">→</span>
                 <span>Мінімум ризиків через правильну послідовність</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">→</span>
+                <span className="text-[#FFBE1F] mt-1">→</span>
                 <span>Залучення ключових співробітників на кожному етапі</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">→</span>
+                <span className="text-[#FFBE1F] mt-1">→</span>
                 <span>3 місяці супроводу після запуску</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#FFD700] mt-1">→</span>
+                <span className="text-[#FFBE1F] mt-1">→</span>
                 <span>Документація та навчальні матеріали</span>
               </li>
             </ul>
@@ -907,7 +907,7 @@ export default function QuizSection() {
               <span className="ml-5 text-black/60">→ Кожен працює по-своєму</span></p>
           </div>
 
-          <div className="bg-[#FFD700] p-6 border border-black mb-6">
+          <div className="bg-[#FFBE1F] p-6 border border-black mb-6">
             <h5 className="text-xs font-mono uppercase tracking-wider mb-3">Що ми можемо</h5>
             
             <p className="mb-4"><strong>1. Аудит поточної системи (2-4 години)</strong></p>
@@ -993,7 +993,7 @@ export default function QuizSection() {
         {/* Section Header */}
         <div className="mb-12">
           <div className="flex items-start gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center flex-shrink-0">
               <div className="text-xs font-mono font-bold text-black">06</div>
             </div>
             <div>
@@ -1022,7 +1022,7 @@ export default function QuizSection() {
               </p>
 
               {/* Акцентный блок с результатом */}
-              <div className="bg-[#FFD700] border border-black p-6 mb-10 max-w-2xl relative">
+              <div className="bg-[#FFBE1F] border border-black p-6 mb-10 max-w-2xl relative">
                 <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-black" />
                 <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-black" />
                 <div className="flex items-start gap-3">
@@ -1038,22 +1038,22 @@ export default function QuizSection() {
               
               <div className="flex flex-wrap gap-8 mb-10">
                 <div className="flex items-center gap-2 text-sm font-mono">
-                  <span className="text-[#FFD700] text-xl">✓</span>
+                  <span className="text-[#FFBE1F] text-xl">✓</span>
                   <span>Займе 60 секунд</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm font-mono">
-                  <span className="text-[#FFD700] text-xl">✓</span>
+                  <span className="text-[#FFBE1F] text-xl">✓</span>
                   <span>Результат одразу</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm font-mono">
-                  <span className="text-[#FFD700] text-xl">✓</span>
+                  <span className="text-[#FFBE1F] text-xl">✓</span>
                   <span>Орієнтовна вартість</span>
                 </div>
               </div>
 
               <button
                 onClick={startQuiz}
-                className="px-8 py-4 bg-[#FFD700] border border-black text-black font-mono text-sm uppercase tracking-wider hover:bg-[#E6C200] transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                className="px-8 py-4 bg-[#FFBE1F] border border-black text-black font-mono text-sm uppercase tracking-wider hover:bg-[#E6A400] transition-all duration-200 hover:scale-105 hover:shadow-lg"
               >
                 Отримати результат зараз →
               </button>
@@ -1073,12 +1073,12 @@ export default function QuizSection() {
             {/* Progress Bar */}
             <div className="h-1 bg-black/10 mb-10 relative overflow-hidden">
               <div
-                className="h-full bg-[#FFD700] transition-all duration-500 ease-out"
+                className="h-full bg-[#FFBE1F] transition-all duration-500 ease-out"
                 style={{ width: `${progress}%` }}
               />
               {/* Decorative corners */}
-              <div className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#FFD700]" />
-              <div className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#FFD700]" />
+              <div className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#FFBE1F]" />
+              <div className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#FFBE1F]" />
             </div>
 
             {/* Question */}
@@ -1111,7 +1111,7 @@ export default function QuizSection() {
                       key={option.value}
                       className={`flex items-start gap-4 p-5 border cursor-pointer transition-all duration-200 ${
                         isSelected
-                          ? 'border-black bg-[#FFD700] scale-[1.02] shadow-sm'
+                          ? 'border-black bg-[#FFBE1F] scale-[1.02] shadow-sm'
                           : 'border-black/20 hover:border-black/40 hover:bg-[#F8F9FA]'
                       }`}
                     >
@@ -1173,7 +1173,7 @@ export default function QuizSection() {
                     : !(answers[currentQuestionData.id] as Record<string, boolean | string>) || 
                       Object.keys(answers[currentQuestionData.id] as Record<string, boolean | string>).filter(k => !k.endsWith('_name')).length === 0
                 }
-                className="px-6 py-3 bg-[#FFD700] border border-black text-black font-mono text-sm uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E6C200] transition-colors"
+                className="px-6 py-3 bg-[#FFBE1F] border border-black text-black font-mono text-sm uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E6A400] transition-colors"
               >
                 {currentQuestion === quizData.questions.length - 1 ? 'Отримати результат →' : 'Далі →'}
               </button>
@@ -1188,7 +1188,7 @@ export default function QuizSection() {
               <span className="text-xs font-mono text-black/60 tracking-wider uppercase">ОСТАННІЙ КРОК</span>
             </div>
 
-            <div className="h-0.5 bg-[#FFD700] mb-10" />
+            <div className="h-0.5 bg-[#FFBE1F] mb-10" />
 
             <h2 className="text-3xl md:text-4xl font-bold mb-8">
               Куди надіслати результат та коли зручно зателефонувати?
@@ -1197,7 +1197,7 @@ export default function QuizSection() {
             <div className="space-y-6">
               <div>
                 <label className="block text-sm font-semibold uppercase tracking-wider mb-2">
-                  Ваше ім'я <span className="text-[#FFD700]">*</span>
+                  Ваше ім'я <span className="text-[#FFBE1F]">*</span>
                 </label>
                 <input
                   type="text"
@@ -1213,7 +1213,7 @@ export default function QuizSection() {
 
               <div>
                 <label className="block text-sm font-semibold uppercase tracking-wider mb-2">
-                  Телефон <span className="text-[#FFD700]">*</span>
+                  Телефон <span className="text-[#FFBE1F]">*</span>
                 </label>
                 <input
                   type="tel"
@@ -1313,7 +1313,7 @@ export default function QuizSection() {
               <button
                 onClick={submitQuiz}
                 disabled={isSubmitting || !answers.contact?.name || !answers.contact?.phone}
-                className="px-6 py-3 bg-[#FFD700] border border-black text-black font-mono text-sm uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E6C200] transition-colors"
+                className="px-6 py-3 bg-[#FFBE1F] border border-black text-black font-mono text-sm uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E6A400] transition-colors"
               >
                 {isSubmitting ? 'Відправка...' : 'Отримати персональну рекомендацію'}
               </button>
@@ -1335,7 +1335,7 @@ export default function QuizSection() {
             </div>
 
             <div className="text-center mb-8">
-          <div className="inline-block px-6 py-3 border-2 border-black bg-[#FFD700] mb-6 transform hover:scale-105 transition-transform duration-200">
+          <div className="inline-block px-6 py-3 border-2 border-black bg-[#FFBE1F] mb-6 transform hover:scale-105 transition-transform duration-200">
               <span className="text-xs font-mono font-bold tracking-widest">
                 {clientType === 'startup' ? 'START' :
                  clientType === 'small' ? 'RECOMMENDED' :
@@ -1350,8 +1350,8 @@ export default function QuizSection() {
             {/* Profile */}
             <div className="bg-[#F8F9FA] p-6 border border-black/10 mb-8 relative">
               {/* Decorative corners */}
-              <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-[#FFD700]" />
-              <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#FFD700]" />
+              <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-[#FFBE1F]" />
+              <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#FFBE1F]" />
               <h3 className="text-xs font-mono uppercase tracking-wider mb-4">Ваш профіль</h3>
               <ul className="space-y-2">
                 {generateProfile().businessType && (

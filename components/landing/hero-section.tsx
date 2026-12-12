@@ -205,7 +205,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                   <button
                     key={idx}
                     onClick={() => setCurrentService(idx)}
-                    className={`h-1 transition-all ${idx === currentService ? "w-12 bg-[#FFD700]" : "w-6 bg-black/20"}`}
+                    className={`h-1 transition-all ${idx === currentService ? "w-12 bg-[#FFBE1F]" : "w-6 bg-black/20"}`}
                   />
                 ))}
               </div>
@@ -214,31 +214,31 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
             {/* Main heading with decorative elements */}
             <div className="relative">
               {/* Decorative corner */}
-              <div className="absolute -left-4 -top-4 w-16 h-16 border-l-2 border-t-2 border-[#FFD700]" />
+              <div className="absolute -left-4 -top-4 w-16 h-16 border-l-2 border-t-2 border-[#FFBE1F]" />
 
               <h1 className="text-6xl xl:text-7xl font-black leading-[0.9] text-black uppercase tracking-tighter">
                 CRM ДЛЯ ВАШОГО
                 <br />
                 <span className="relative inline-block">
                   БІЗНЕСУ
-                  <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-20 h-[2px] bg-[#FFD700]" />
+                  <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-20 h-[2px] bg-[#FFBE1F]" />
                 </span>
                 <br />
-                <span className="text-[#FFD700]">ВІД 25,000₴ ЗА 2-4 ТИЖНІ</span>
+                <span className="text-[#FFBE1F]">ВІД 25,000₴ ЗА 2-4 ТИЖНІ</span>
               </h1>
 
               {/* Benefits list */}
               <div className="mt-6 space-y-2">
                 <div className="flex items-center gap-2 text-lg text-black">
-                  <span className="text-[#FFD700] font-bold">✓</span>
+                  <span className="text-[#FFBE1F] font-bold">✓</span>
                   <span>Підберемо під ваш бізнес</span>
                 </div>
                 <div className="flex items-center gap-2 text-lg text-black">
-                  <span className="text-[#FFD700] font-bold">✓</span>
+                  <span className="text-[#FFBE1F] font-bold">✓</span>
                   <span>Навчимо команду</span>
                 </div>
                 <div className="flex items-center gap-2 text-lg text-black">
-                  <span className="text-[#FFD700] font-bold">✓</span>
+                  <span className="text-[#FFBE1F] font-bold">✓</span>
                   <span>Технічна підтримка включена</span>
                 </div>
               </div>
@@ -256,7 +256,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                 <div className="text-xs text-black/60 mt-1 font-medium">Проектів</div>
               </div>
               <div className="border border-black/10 p-4 flex-1 bg-white/80">
-                <div className="text-3xl font-bold text-[#FFD700]">4.9</div>
+                <div className="text-3xl font-bold text-[#FFBE1F]">4.9</div>
                 <div className="text-xs text-black/60 mt-1 font-medium">Рейтинг</div>
               </div>
               <div className="border border-black/10 p-4 flex-1 bg-white/80">
@@ -273,7 +273,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                   description="Залиште ім'я та телефон — ми передзвонимо найближчим часом."
                   buttonText="Безкоштовна консультація"
                   trigger={
-                    <button className="relative group w-[300px] h-12 bg-[#FFD700] text-black font-bold overflow-hidden hover:cursor-pointer inline-flex items-center justify-center border-2 border-[#FFD700] transition-all hover:bg-black hover:text-[#FFD700]">
+                    <button className="relative group w-[300px] h-12 bg-[#FFBE1F] text-black font-bold overflow-hidden hover:cursor-pointer inline-flex items-center justify-center border-2 border-[#FFBE1F] transition-all hover:bg-black hover:text-[#FFBE1F]">
                       <span className="relative z-10">БЕЗКОШТОВНА КОНСУЛЬТАЦІЯ</span>
               </button>
                   }
@@ -299,7 +299,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
             {/* Large yellow circle background */}
             <div
               ref={circleRef}
-              className="absolute w-[500px] h-[500px] rounded-full bg-[#FFD700] transition-transform duration-300 ease-out"
+              className="absolute w-[500px] h-[500px] rounded-full bg-[#FFBE1F] transition-transform duration-300 ease-out"
               style={{
                 transform: `translate(${mousePos.x * 0.3}px, ${mousePos.y * 0.3}px)`,
               }}
@@ -331,12 +331,12 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
             {/* Floating tech UI elements */}
             <div className="absolute top-20 left-0 border border-black/20 bg-white p-3 text-xs font-mono shadow-lg">
               <div className="text-black/40">STATUS:</div>
-              <div className="text-[#FFD700] font-bold">● ACTIVE</div>
+              <div className="text-[#FFBE1F] font-bold">● ACTIVE</div>
             </div>
 
             <div className="absolute bottom-32 left-8 border border-black/20 bg-white p-3 text-xs font-mono shadow-lg">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-[#FFD700]" />
+                <div className="w-8 h-8 bg-[#FFBE1F]" />
                 <div>
                   <div className="text-black/40">VER</div>
                   <div className="font-bold text-black">2.0</div>
@@ -359,10 +359,10 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
               <div className="space-y-4">
                 {recentCases.length > 0 ? recentCases.map((case_item, idx) => (
                   <a key={idx} href={`/${lang}/cases/${case_item.slug}`} className="group cursor-pointer block">
-                    <div className="flex items-start gap-3 pb-3 border-b border-black/5 hover:border-[#FFD700] transition-colors">
-                      <div className="text-xs font-mono text-[#FFD700] mt-1">0{idx + 1}</div>
+                    <div className="flex items-start gap-3 pb-3 border-b border-black/5 hover:border-[#FFBE1F] transition-colors">
+                      <div className="text-xs font-mono text-[#FFBE1F] mt-1">0{idx + 1}</div>
                       <div className="flex-1">
-                        <div className="text-sm font-bold text-black group-hover:text-[#FFD700] transition-colors">
+                        <div className="text-sm font-bold text-black group-hover:text-[#FFBE1F] transition-colors">
                           {case_item.title}
                         </div>
                         <div className="text-xs text-black/60 mt-1">
@@ -398,7 +398,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-[#FFD700] flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="w-16 h-16 rounded-full bg-[#FFBE1F] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Play className="w-7 h-7 text-black ml-1" fill="black" />
                   </div>
                 </div>
@@ -418,7 +418,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                     key={video.youtubeUrl}
                     onClick={() => setCurrentVideo(idx)}
                     aria-label={`Відео ${idx + 1}: ${video.title}`}
-                    className={`w-8 h-1 transition-colors ${idx === currentVideo ? "bg-[#FFD700]" : "bg-black/10 hover:bg-black/30"}`}
+                    className={`w-8 h-1 transition-colors ${idx === currentVideo ? "bg-[#FFBE1F]" : "bg-black/10 hover:bg-black/30"}`}
                   />
                 ))}
               </div>
@@ -456,7 +456,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
             <div>SYSTEM: CRM_CUSTOMS</div>
             <div>VERSION: 2.0.24</div>
             <div>
-              STATUS: <span className="text-[#FFD700]">● OPERATIONAL</span>
+              STATUS: <span className="text-[#FFBE1F]">● OPERATIONAL</span>
             </div>
           </div>
           <div>SCROLL TO EXPLORE ↓</div>
@@ -488,7 +488,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                   required
                   value={contactForm.name}
                   onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                  className="w-full px-4 py-2 border border-black/20 rounded focus:outline-none focus:border-[#FFD700] transition-colors"
+                  className="w-full px-4 py-2 border border-black/20 rounded focus:outline-none focus:border-[#FFBE1F] transition-colors"
                   placeholder="Ваше ім'я"
                 />
               </div>
@@ -500,7 +500,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                   required
                   value={contactForm.phone}
                   onChange={(e) => setContactForm({ ...contactForm, phone: formatPhone(e.target.value) })}
-                  className="w-full px-4 py-2 border border-black/20 rounded focus:outline-none focus:border-[#FFD700] transition-colors"
+                  className="w-full px-4 py-2 border border-black/20 rounded focus:outline-none focus:border-[#FFBE1F] transition-colors"
                   placeholder="+380 67 123 45 67"
                   inputMode="tel"
                 />
@@ -510,7 +510,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full px-6 py-3 bg-black text-white font-medium hover:bg-[#FFD700] hover:text-black transition-colors disabled:opacity-50 cursor-disabled"
+                className="w-full px-6 py-3 bg-black text-white font-medium hover:bg-[#FFBE1F] hover:text-black transition-colors disabled:opacity-50 cursor-disabled"
               >
                 {isSubmitting ? 'Відправлення...' : 'Отримати аудит'}
               </button>

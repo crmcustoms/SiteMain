@@ -1,5 +1,5 @@
 /* Draft for SiteMain app/[lang]/automations/catalog.module.css — align class names with new page.tsx markup */
-.catalog { --bg:#fff; --panel:#f2f2f2; --line:#e5e5e5; --ink:#000; --muted:#767676; --accent:#ffd700; --accentHover:#ebc600; --dark:#111;
+.catalog { --bg:#fff; --panel:#f2f2f2; --line:#e5e5e5; --ink:#000; --muted:#767676; --accent:#FFBE1F; --accentHover:#ebc600; --dark:#111;
   --sans:var(--font-archivo),'Archivo',sans-serif; --mono:var(--font-jetbrains),'JetBrains Mono',monospace;
   background:var(--bg); color:var(--ink); font-family:var(--sans); font-weight:600; }
 .catalog * { box-sizing:border-box; border-radius:0; }

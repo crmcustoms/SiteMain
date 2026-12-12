@@ -22,7 +22,7 @@ export default function FounderMessage({ lang }: { lang: string }) {
       <div className="relative max-w-[1400px] mx-auto px-8">
         <div className="mb-16">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
               <div className="text-xs font-mono font-bold text-black">03</div>
             </div>
             <div>
@@ -47,18 +47,18 @@ export default function FounderMessage({ lang }: { lang: string }) {
                 />
               </div>
               <div className="absolute -bottom-3 right-4 bg-white px-2">
-                <span className="text-xs font-mono text-[#FFD700] tracking-wider">NOT_A_CONTRACTOR</span>
+                <span className="text-xs font-mono text-[#FFBE1F] tracking-wider">NOT_A_CONTRACTOR</span>
               </div>
             </div>
 
             {/* Corner decorations */}
-            <div className="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-[#FFD700]" />
-            <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-[#FFD700]" />
+            <div className="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-[#FFBE1F]" />
+            <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-[#FFBE1F]" />
           </div>
 
           {/* Right side - Content */}
           <div className="space-y-8">
-            <div className="border-l-4 border-[#FFD700] pl-6">
+            <div className="border-l-4 border-[#FFBE1F] pl-6">
               <p className="text-lg text-black/80 leading-relaxed mb-4">
                 Я не виконую технічне завдання. Спочатку розбираюсь, що насправді{" "}
                 <span className="font-bold text-black">гальмує бізнес</span> — і тільки тоді кажу, що варто будувати.
@@ -71,7 +71,7 @@ export default function FounderMessage({ lang }: { lang: string }) {
 
             <div className="border-2 border-black/10 p-6 bg-black/5">
               <div className="flex items-start gap-3 mb-4">
-                <div className="w-8 h-8 bg-[#FFD700] flex items-center justify-center flex-shrink-0 mt-1">
+                <div className="w-8 h-8 bg-[#FFBE1F] flex items-center justify-center flex-shrink-0 mt-1">
                   <span className="text-lg font-black text-black">!</span>
                 </div>
                 <p className="text-base text-black/80 leading-relaxed">
@@ -84,15 +84,15 @@ export default function FounderMessage({ lang }: { lang: string }) {
 
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-6 h-6 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                 <span className="text-base text-black/80">Розмова, а не бриф на підпис</span>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-6 h-6 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                 <span className="text-base text-black/80">Рішення маленькими кроками, а не один великий проєкт</span>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#FFD700] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-6 h-6 text-[#FFBE1F] flex-shrink-0 mt-0.5" />
                 <span className="text-base text-black/80">На зв'язку і після здачі проєкту</span>
               </div>
             </div>
@@ -103,14 +103,14 @@ export default function FounderMessage({ lang }: { lang: string }) {
                 <p className="text-sm text-black/60">Засновник CRMCUSTOMS · 10+ років у CRM та автоматизації</p>
                 <Link
                   href={`/${lang}/news/stattya-v-ofitsiynomu-blozi-planfix`}
-                  className="inline-flex items-center gap-1 mt-2 text-xs font-mono text-black/70 border border-[#FFD700] bg-[#FFD700]/10 px-2 py-1 hover:bg-[#FFD700]/30 transition-colors"
+                  className="inline-flex items-center gap-1 mt-2 text-xs font-mono text-black/70 border border-[#FFBE1F] bg-[#FFBE1F]/10 px-2 py-1 hover:bg-[#FFBE1F]/30 transition-colors"
                 >
                   📰 Гостьова стаття в блозі Planfix
                 </Link>
               </div>
               <Link
                 href={`/${lang}/about`}
-                className="inline-flex items-center gap-1 px-6 py-3 bg-black text-white text-sm font-medium hover:bg-[#FFD700] hover:text-black transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-6 py-3 bg-black text-white text-sm font-medium hover:bg-[#FFBE1F] hover:text-black transition-colors whitespace-nowrap"
               >
                 Дізнатись більше
                 <ChevronRight className="w-4 h-4" />

@@ -56,7 +56,7 @@ export async function GET(
             width: 420,
             height: 420,
             borderRadius: "50%",
-            background: "#e8b84b",
+            background: "#FFBE1F",
             opacity: 0.35,
             display: "flex",
           }}
@@ -67,7 +67,7 @@ export async function GET(
             <div
               style={{
                 display: "flex",
-                background: "#e8b84b",
+                background: "#FFBE1F",
                 color: "#1a1a1a",
                 fontFamily: "Unbounded",
                 fontWeight: 700,
@@ -108,7 +108,7 @@ export async function GET(
             color: "#1a1a1a",
           }}
         >
-          <span style={{ color: "#e8b84b" }}>CRM</span>CUSTOMS
+          <span style={{ color: "#FFBE1F" }}>CRM</span>CUSTOMS
         </div>
       </div>
     ),

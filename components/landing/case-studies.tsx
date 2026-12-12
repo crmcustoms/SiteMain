@@ -64,7 +64,7 @@ export default function CaseStudies({ dict }: { dict: any }) {
         {/* Section Header */}
         <div className="mb-16">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFD700] flex items-center justify-center">
+            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center">
               <div className="text-xs font-mono font-bold text-black">06</div>
             </div>
             <div>
@@ -114,7 +114,7 @@ export default function CaseStudies({ dict }: { dict: any }) {
                             </div>
                             <div className="flex-1 pt-1">
                               <h3 className="text-xl font-bold text-black mb-2">{story.company}</h3>
-                              <div className="inline-block px-3 py-1 bg-[#FFD700]/20 border border-[#FFD700]/30 rounded">
+                              <div className="inline-block px-3 py-1 bg-[#FFBE1F]/20 border border-[#FFBE1F]/30 rounded">
                                 <span className="text-xs font-mono text-black/70">{story.industry}</span>
                               </div>
                             </div>
@@ -132,8 +132,8 @@ export default function CaseStudies({ dict }: { dict: any }) {
                               />
                             </div>
                             {/* Corner decorations */}
-                            <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-[#FFD700]" />
-                            <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-[#FFD700]" />
+                            <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-[#FFBE1F]" />
+                            <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-[#FFBE1F]" />
                           </div>
                         </div>
 
@@ -164,8 +164,8 @@ export default function CaseStudies({ dict }: { dict: any }) {
                           {/* Result */}
                           <div className="space-y-2 flex-1">
                             <div className="flex items-center gap-2">
-                              <div className="w-6 h-6 bg-[#FFD700]/10 border border-[#FFD700]/30 flex items-center justify-center rounded">
-                                <span className="text-xs font-mono text-[#FFD700]">✓</span>
+                              <div className="w-6 h-6 bg-[#FFBE1F]/10 border border-[#FFBE1F]/30 flex items-center justify-center rounded">
+                                <span className="text-xs font-mono text-[#FFBE1F]">✓</span>
                               </div>
                               <h4 className="text-sm font-bold text-black uppercase tracking-wider">Результат</h4>
                             </div>
@@ -175,7 +175,7 @@ export default function CaseStudies({ dict }: { dict: any }) {
                           {/* Tech decoration */}
                           <div className="flex items-center gap-2 pt-4 mt-auto">
                             <div className="flex-1 h-[1px] bg-black/10" />
-                            <span className="text-xs font-mono text-[#FFD700]">
+                            <span className="text-xs font-mono text-[#FFBE1F]">
                               {String(story.id).padStart(2, "0")}/{String(caseStudies.length).padStart(2, "0")}
                             </span>
                             <div className="flex-1 h-[1px] bg-black/10" />
@@ -192,18 +192,18 @@ export default function CaseStudies({ dict }: { dict: any }) {
           {/* Navigation buttons */}
           <button
             onClick={goToPrevious}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFD700] hover:bg-[#FFD700]/10 transition-all flex items-center justify-center group"
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFBE1F] hover:bg-[#FFBE1F]/10 transition-all flex items-center justify-center group"
             aria-label="Previous case"
           >
-            <ChevronLeft className="w-6 h-6 text-black group-hover:text-[#FFD700]" />
+            <ChevronLeft className="w-6 h-6 text-black group-hover:text-[#FFBE1F]" />
           </button>
 
           <button
             onClick={goToNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFD700] hover:bg-[#FFD700]/10 transition-all flex items-center justify-center group"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white border-2 border-black/20 hover:border-[#FFBE1F] hover:bg-[#FFBE1F]/10 transition-all flex items-center justify-center group"
             aria-label="Next case"
           >
-            <ChevronRight className="w-6 h-6 text-black group-hover:text-[#FFD700]" />
+            <ChevronRight className="w-6 h-6 text-black group-hover:text-[#FFBE1F]" />
           </button>
 
           {/* Dots indicator */}
@@ -212,7 +212,7 @@ export default function CaseStudies({ dict }: { dict: any }) {
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 transition-all ${index === currentIndex ? "bg-[#FFD700] w-8" : "bg-black/20"}`}
+                className={`w-2 h-2 transition-all ${index === currentIndex ? "bg-[#FFBE1F] w-8" : "bg-black/20"}`}
                 aria-label={`Go to case ${index + 1}`}
               />
             ))}

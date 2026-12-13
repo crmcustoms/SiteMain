@@ -3,6 +3,9 @@ import { i18n } from "@/lib/i18n-config"
 import { getAllContent, getContentBySlug } from "@/lib/content"
 import { notFound } from "next/navigation"
 import BlueprintHome from "@/components/blueprint/home"
+import HeroSection from "@/components/landing/hero-section"
+import LogosCarousel from "@/components/landing/logos-carousel"
+import { getDictionary } from "@/lib/dictionaries"
 
 
 
@@ -68,7 +71,14 @@ export default async function Home({
     console.error("Ошибка при получении кейсов для hero-section:", error);
   }
 
-  return <BlueprintHome lang={safeLocale} recentCases={recentCases} />
+  const dict = await getDictionary(safeLocale);
+  return (
+    <BlueprintHome
+      lang={safeLocale}
+      hero={<HeroSection dict={dict.landing.hero} commonDict={dict.common} lang={safeLocale} recentCases={recentCases} />}
+      logos={<LogosCarousel />}
+    />
+  )
 }
 
 // Включаем SSG с редким обновлением - страница будет обновляться раз в день

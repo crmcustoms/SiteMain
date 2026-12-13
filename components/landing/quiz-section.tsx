@@ -205,7 +205,7 @@ const quizData: { questions: QuizQuestion[] } = {
 
 type ClientType = 'startup' | 'small' | 'medium-risk' | 'ideal' | 'large' | 'has-crm'
 
-export default function QuizSection() {
+export default function QuizSection({ embedded = false }: { embedded?: boolean } = {}) {
   const { toast } = useToast()
   const [currentScreen, setCurrentScreen] = useState<'intro' | 'quiz' | 'contact' | 'result'>('intro')
   const [currentQuestion, setCurrentQuestion] = useState(0)
@@ -976,9 +976,9 @@ export default function QuizSection() {
   const progress = ((currentQuestion + 1) / quizData.questions.length) * 100
 
   return (
-    <div id="diagnostics" className="relative w-full bg-white pt-16 pb-0 overflow-hidden">
+    <div id="diagnostics" className={embedded ? "relative w-full bg-white border-[1.5px] border-black p-6 md:p-8" : "relative w-full bg-white pt-16 pb-0 overflow-hidden"}>
       {/* Background grid pattern */}
-      <div className="absolute inset-0 opacity-[0.03]">
+      <div className={embedded ? "hidden" : "absolute inset-0 opacity-[0.03]"}>
         <div
           className="absolute inset-0"
           style={{
@@ -989,9 +989,9 @@ export default function QuizSection() {
         />
       </div>
 
-      <div className="relative max-w-[1400px] mx-auto px-8">
+      <div className={embedded ? "relative" : "relative max-w-[1400px] mx-auto px-8"}>
         {/* Section Header */}
-        <div className="mb-12">
+        <div className={embedded ? "hidden" : "mb-12"}>
           <div className="flex items-start gap-4 mb-6">
             <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center flex-shrink-0">
               <div className="text-xs font-mono font-bold text-black">06</div>

@@ -3,20 +3,11 @@ import { CallbackFormDialog } from "@/components/callback-form-dialog"
 import { ContactFormDialog } from "@/components/contact-form-dialog"
 import { BookingButton } from "@/components/booking-button"
 import QuizSection from "@/components/landing/quiz-section"
-import BlueprintHero from "./hero"
 import { BlueprintEffects, Faq, HelpTabs, Reviews } from "./interactive"
 import "./blueprint.css"
 
 const mono = JetBrains_Mono({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "700", "800"], variable: "--font-bp", display: "swap" })
 
-type Case = { title: string; slug: string; tags: string[]; date: string }
-
-const VIDEOS = [
-  { title: "Швидкий запуск продажів з мінімальним бюджетом за три дні", url: "https://youtu.be/qY1S7pJBw4k", img: "/images/herosektion.png" },
-  { title: "Зустріч сама пишеться в картку CRM — інтеграція MeetLogNet і PlanFix", url: "https://youtu.be/q2yXqcSAyt8", img: "/images/case-studies/meetlognet-cover.jpg" },
-  { title: "Planfix для відеопродакшн-студії: етапи, техніка і прибуток в одній системі", url: "https://youtu.be/TAoG8DX7d2w", img: "/images/case-studies/planfix-dlya-videoprodakshn-studii-cover.png" },
-]
-const LOGOS = [2, 5, 6, 7, 9, 10, 11, 13, 14, 21, 24]
 const PLANS = [
   { code: "PR-01", name: "СТАРТ", cost: "від 25 000 ₴", term: "2–4 тижні", d: "Базове впровадження для швидкого старту", cta: "Почати з 25К",
     li: ["Обов'язковий аудит", "Підбір CRM під ваш бізнес", "Налаштування воронок та статусів", "Налаштування полів та карток", "До 3 базових інтеграцій", "Базові автоматизації", "Вебінар для команди (1–2 години)", "Тиждень технічної підтримки"],
@@ -55,7 +46,7 @@ function Left({ n, title, text, dark, label }: { n: string; title: string; text:
   )
 }
 
-export default function BlueprintHome({ lang, recentCases }: { lang: string; recentCases: Case[] }) {
+export default function BlueprintHome({ lang, hero, logos }: { lang: string; hero: React.ReactNode; logos: React.ReactNode }) {
   return (
     <div className={`bp no-js ${mono.variable}`}>
       <BlueprintEffects />
@@ -80,53 +71,8 @@ export default function BlueprintHome({ lang, recentCases }: { lang: string; rec
       </aside>
 
       <div className="bp-main">
-        <BlueprintHero />
-
-        {/* 01.1 recent cases, videos, logos */}
-        <section className="sec" style={{ minHeight: "auto" }}>
-          <div className="left dark">
-            <div className="lbl" style={{ color: "var(--y)" }}>01.1 · Останні кейси</div>
-            <h2>Що ми вже зібрали</h2>
-            <p>Реальні проєкти з датами. Кожен кейс — окреме креслення системи клієнта.</p>
-            <div style={{ marginTop: 22 }}><a className="btn" href={`/${lang}/cases`}>Всі кейси <span>→</span></a></div>
-            <div className="dotgrid w" style={{ position: "absolute", left: 40, bottom: 40, width: 170, height: 60 }} />
-          </div>
-          <div className="right" style={{ paddingTop: 70 }}>
-            <div className="hdr2 wipe"><span>Журнал проєктів</span><span>CS-01 … CS-0{Math.max(1, recentCases.length)}</span></div>
-            {recentCases.length > 0 && (
-              <div className="cases rv">
-                {recentCases.map((c, i) => (
-                  <a key={c.slug} href={`/${lang}/cases/${c.slug}`}>
-                    <span className="date">{c.date}</span>
-                    <span className="n">0{i + 1}</span>
-                    <h4>{c.title}</h4>
-                    <span className="tags">{c.tags.join(" · ")}</span>
-                  </a>
-                ))}
-              </div>
-            )}
-            <div className="vcases rv">
-              {VIDEOS.map((v) => (
-                <a key={v.url} href={v.url} target="_blank" rel="noopener noreferrer">
-                  <div className="th">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={v.img} alt="" loading="lazy" /><span className="play">▶</span>
-                  </div>
-                  <b>{v.title}</b>
-                </a>
-              ))}
-            </div>
-            <div className="logos rv">
-              <span className="tag">З ЧИМ ПРАЦЮЄМО</span>
-              <div className="track">
-                {[...LOGOS, ...LOGOS].map((n, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={i} src={`/images/logo_servises/${n}.png`} alt="" loading="lazy" />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <section id="s1">{hero}</section>
+        {logos}
 
         {/* 02 how we help */}
         <section className="sec" id="s2">

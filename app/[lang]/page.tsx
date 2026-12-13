@@ -1,23 +1,10 @@
 import type { Metadata } from "next"
-import { getDictionary } from "@/lib/dictionaries"
-import dynamic from "next/dynamic"
 import { i18n } from "@/lib/i18n-config"
 import { getAllContent, getContentBySlug } from "@/lib/content"
 import { notFound } from "next/navigation"
+import BlueprintHome from "@/components/blueprint/home"
 
-import StaticFinalCta from "@/components/landing/static-final-cta"
-import FounderMessage from "@/components/landing/founder-message"
-import LogosCarousel from "@/components/landing/logos-carousel"
-import AuditWhy from "@/components/landing/audit-why"
-import BookingDemoSection from "@/components/landing/booking-demo-section"
 
-// Используем динамический импорт для остальных компонентов лендинга с SSR
-const HeroSection = dynamic(() => import("@/components/landing/hero-section"), { ssr: true })
-const QuizSection = dynamic(() => import("@/components/landing/quiz-section"), { ssr: true })
-const WhyChooseUs = dynamic(() => import("@/components/landing/why-choose-us"), { ssr: true })
-const Faq = dynamic(() => import("@/components/landing/faq"), { ssr: true })
-const Testimonials = dynamic(() => import("@/components/landing/testimonials"), { ssr: true })
-const Pricing = dynamic(() => import("@/components/landing/pricing"), { ssr: true })
 
 export const metadata: Metadata = { alternates: { canonical: 'https://crmcustoms.com' } }
 
@@ -37,8 +24,6 @@ export default async function Home({
   }
   const safeLocale = lang;
   
-  // Получаем словарь для выбранного языка
-  const dict = await getDictionary(safeLocale);
 
   // Получаем последние 3 кейса для отображения в hero-section
   let recentCases: Array<{
@@ -83,20 +68,7 @@ export default async function Home({
     console.error("Ошибка при получении кейсов для hero-section:", error);
   }
 
-  return (
-    <div className="flex flex-col items-center">
-      <HeroSection dict={dict.landing.hero} commonDict={dict.common} lang={safeLocale} recentCases={recentCases} />
-      <LogosCarousel />
-      <WhyChooseUs />
-      <FounderMessage lang={safeLocale} />
-      <Pricing />
-      <AuditWhy />
-      <QuizSection />
-      <Testimonials dict={dict.landing.testimonials} />
-      <Faq dict={dict.landing.faq} commonDict={dict.common} />
-      <BookingDemoSection />
-    </div>
-  )
+  return <BlueprintHome lang={safeLocale} recentCases={recentCases} />
 }
 
 // Включаем SSG с редким обновлением - страница будет обновляться раз в день

@@ -61,6 +61,7 @@ export default async function CaseArticlePage({
 
   return (
     <ArticleRenderer
+      code="CS"
       title={caseItem.title}
       date={caseItem.date}
       excerpt={caseItem.excerpt}

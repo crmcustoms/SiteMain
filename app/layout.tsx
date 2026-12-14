@@ -94,25 +94,20 @@ export default async function RootLayout({
   return (
     <html lang="uk" suppressHydrationWarning>
       <head>
-        {/* Google tags (GTM + GA4 + Google Ads): same tags as before, but the heavy scripts load
-            after the first user interaction or 4 s, so they don't block the page on mobile.
-            dataLayer/gtag are defined at once, so events queue and are sent when scripts arrive. */}
+        {/* Google Tag Manager GTM-TKWLQWDP. GA4 (G-KC1CRD30PQ), Google Ads (AW-17743669331), conversions
+            and events all live inside the container — do NOT add gtag.js here again (it double-counts).
+            The container loads after the first user interaction or 4 s so it doesn't block mobile. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
-dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-gtag('js',new Date());gtag('config','G-KC1CRD30PQ');gtag('config','AW-17743669331');
+            __html: `window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 (function(){var done=false,ev=['scroll','pointerdown','keydown','touchstart','mousemove'];
-function add(src){var j=document.createElement('script');j.async=true;j.src=src;document.head.appendChild(j);}
-function load(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,load,{passive:true});});
-add('https://www.googletagmanager.com/gtm.js?id=GTM-TKWLQWDP');
-add('https://www.googletagmanager.com/gtag/js?id=G-KC1CRD30PQ');
-add('https://www.googletagmanager.com/gtag/js?id=AW-17743669331');}
+function load(){if(done)return;done=true;var j=document.createElement('script');j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id=GTM-TKWLQWDP';document.head.appendChild(j);}
 ev.forEach(function(e){addEventListener(e,load,{passive:true,once:true});});
 setTimeout(load,4000);})();`,
           }}
         />
-        {/* End Google tags */}
+        {/* End Google Tag Manager */}
 
         <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicons/favicon-16x16.png" type="image/png" sizes="16x16" />

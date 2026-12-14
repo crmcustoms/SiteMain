@@ -98,7 +98,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 03 founder */}
         <section className="sec" id="s3">
-          <Left n="03" dark title="Хто за CRMCUSTOMS" text="Партнерство, а не підрядник. Розвиток разом." />
+          <Left n="03" dark title="Хто за CRMCUSTOMS" text="Партнерство, а не підрядник. Розвиток разом." >
+            <ScreenVideo src="/videos/home/architect" poster="/videos/home/architect.jpg" code="VID-03" caption="Архітектор системи" ratio="3/2" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>Автор системи</span><span>LONG_TERM_PARTNERSHIP</span></div>
             <div className="founder">
@@ -132,7 +134,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 04 pricing */}
         <section className="sec" id="s4">
-          <Left n="04" label="Розділ 04 · Ціноутворення" title="Скільки це коштує?" text="Кожне впровадження CRM — унікальне. Без попереднього вивчення бізнес-процесів неможливо коректно оцінити обсяг робіт і назвати точну ціну. Але щоб у вас було розуміння порядку цифр — ось базові варіанти." />
+          <Left n="04" label="Розділ 04 · Ціноутворення" title="Скільки це коштує?" text="Кожне впровадження CRM — унікальне. Без попереднього вивчення бізнес-процесів неможливо коректно оцінити обсяг робіт і назвати точну ціну. Але щоб у вас було розуміння порядку цифр — ось базові варіанти." >
+            <ScreenVideo src="/videos/home/tower" poster="/videos/home/tower.jpg" code="VID-04" caption="Пакети → поверхи системи" ratio="3/2" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>Специфікація пакетів</span><span>PR-01 … PR-03</span></div>
             <div className="plans">
@@ -195,7 +199,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 07 reviews */}
         <section className="sec" id="s7">
-          <Left n="07" dark title="Відгуки наших клієнтів" text="Що кажуть про нас керівники компаній, які вже впровадили наші рішення." />
+          <Left n="07" dark title="Відгуки наших клієнтів" text="Що кажуть про нас керівники компаній, які вже впровадили наші рішення." >
+            <ScreenVideo src="/videos/home/wide" poster="/videos/home/wide.jpg" code="VID-07" caption="Система в роботі" ratio="16/9" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>Акти прийняття</span><span>RV-01 … RV-08</span></div>
             <Reviews />
@@ -204,7 +210,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 08 faq */}
         <section className="sec" id="s8">
-          <Left n="08" title="FAQ" text="Закриваємо всі сумніви та заперечення." />
+          <Left n="08" title="FAQ" text="Закриваємо всі сумніви та заперечення." >
+            <ScreenVideo src="/videos/home/vertical" poster="/videos/home/vertical.jpg" code="VID-08" caption="Як усе з’єднано" ratio="4/5" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>Примітки до креслення</span><span>FQ · 25 відповідей</span></div>
             <Faq />

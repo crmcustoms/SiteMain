@@ -9,6 +9,7 @@
 //   node scripts/autopost/generate.mjs --slot howto --topic yak-obraty-crm-dlya-malogo-biznesu
 //   node scripts/autopost/generate.mjs --seed-angle 3
 //   node scripts/autopost/generate.mjs --dry-run
+//   node scripts/autopost/generate.mjs --slot tool --brief-file brief.json   (tg-radar «✍️ Стаття»)
 //
 // Reads OPENROUTER_API_KEY/REPLICATE_API_TOKEN from .env.local (local
 // runs) or process.env (CI).
@@ -60,7 +61,7 @@ function composeSystemPrompt(brandText) {
   return `${readPrompt("system.uk.md")}\n\n---\n\nBRAND.md:\n\n${brandText}`
 }
 
-function composeUserPrompt({ slot, seed, topic, covered, retryNote }) {
+function composeUserPrompt({ slot, seed, topic, brief, covered, retryNote }) {
   const parts = []
 
   if (seed) {
@@ -79,7 +80,23 @@ function composeUserPrompt({ slot, seed, topic, covered, retryNote }) {
     )
   } else {
     parts.push(readPrompt(`slot-${slot}.md`))
-    if (topic) {
+    if (brief) {
+      parts.push(
+        [
+          "",
+          "ДЖЕРЕЛО (знайшов радар; факти тільки звідси, текст може бути російською — пиши українською своїми словами):",
+          `Назва: ${brief.title}`,
+          `Посилання: ${brief.url}`,
+          brief.angle ? `Кут для статті: ${brief.angle}` : "",
+          brief.why ? `Чому це цікаво CRMCUSTOMS: ${brief.why}` : "",
+          "Текст джерела:",
+          "<<<",
+          String(brief.text || "").slice(0, 6000),
+          ">>>",
+          "Сформулюй короткий topicKey (kebab-case, латиницею, без діакритики) за назвою інструменту.",
+        ].filter(Boolean).join("\n"),
+      )
+    } else if (topic) {
       parts.push(
         [
           "",
@@ -238,12 +255,13 @@ function setOutput(name, value) {
   fs.appendFileSync(outFile, `${name}<<${delimiter}\n${value}\n${delimiter}\n`)
 }
 
-async function runOnce({ slot, seed, topic, corpus, brandMdText, retryNote }) {
+async function runOnce({ slot, seed, topic, brief, corpus, brandMdText, retryNote }) {
   const systemPrompt = composeSystemPrompt(brandMdText)
   const userPrompt = composeUserPrompt({
     slot,
     seed,
     topic,
+    brief,
     covered: coveredList(corpus, VALIDATION.coveredListSize),
     retryNote,
   })
@@ -253,6 +271,7 @@ async function runOnce({ slot, seed, topic, corpus, brandMdText, retryNote }) {
   // filter chip is always correct regardless of what the model picked from
   // the vocabulary. Other slots keep the model's own choice.
   if (slot === "free") article.tag = "Безкоштовно"
+  if (slot === "tool") article.tag = "Інструменти"
   const result = validateArticle(article, { corpus, brandMdText })
   return { article, usage, model, result }
 }
@@ -273,11 +292,13 @@ async function main() {
 
   const slot = pickSlot(corpus, args.slot, CWD)
   const seed = pickSeedAngle(corpus, slot, args["seed-angle"], CWD)
-  const topic = seed ? null : pickTopic(corpus, slot, args.topic, CWD)
+  const brief = args["brief-file"] ? JSON.parse(fs.readFileSync(path.resolve(CWD, args["brief-file"]), "utf-8")) : null
+  if (slot === "tool" && !brief) throw new Error("--slot tool needs --brief-file (title/url/text from tg-radar)")
+  const topic = seed || brief ? null : pickTopic(corpus, slot, args.topic, CWD)
 
   console.error(`[autopost] slot=${slot} seed=${seed ? seed.key : "-"} topic=${topic ? topic.key : "(model-proposed)"} model=${CONFIG.model}`)
 
-  let attempt = await runOnce({ slot, seed, topic, corpus, brandMdText })
+  let attempt = await runOnce({ slot, seed, topic, brief, corpus, brandMdText })
 
   if (!attempt.result.ok) {
     // Every validation failure gets one corrective retry — not just the
@@ -303,7 +324,7 @@ ${attempt.article.body_markdown}
 >>>`
     }
     console.error(`[autopost] validation failed on first attempt (${attempt.result.errors.map((e) => e.code).join(", ")}) — retrying once with corrections`)
-    attempt = await runOnce({ slot, seed, topic, corpus, brandMdText, retryNote })
+    attempt = await runOnce({ slot, seed, topic, brief, corpus, brandMdText, retryNote })
   }
 
   if (!attempt.result.ok) {
@@ -313,7 +334,7 @@ ${attempt.article.body_markdown}
   }
 
   const { article, usage, model, result } = attempt
-  const frontmatter = buildFrontmatter(article, { slotType: slot, seed, date: args.date })
+  const frontmatter = buildFrontmatter(article, { slotType: slot, seed, date: args.date, sourceUrl: brief?.url })
 
   console.error(`[autopost] OK — ${result.words} words, cyrillic ratio ${result.cyrRatio}`)
   console.error(`[autopost] tokens: input=${usage?.input_tokens} output=${usage?.output_tokens} model=${model}`)

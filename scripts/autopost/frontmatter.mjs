@@ -5,7 +5,7 @@
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
-import { VALIDATION, DEFAULT_CTA, GENERATOR_ID, SEED_GENERATOR_ID, PATHS } from "./config.mjs"
+import { VALIDATION, DEFAULT_CTA, GENERATOR_ID, SEED_GENERATOR_ID, RADAR_GENERATOR_ID, PATHS } from "./config.mjs"
 import { wordCount } from "./validate.mjs"
 
 export function computeReadTime(body) {
@@ -17,7 +17,7 @@ export function computeReadTime(body) {
 // Builds the frontmatter object. `seed` is the seed-angles.json entry when
 // this article expanded a seed angle (sets a different generator marker so
 // it doesn't shift the recurring rotation index).
-export function buildFrontmatter(article, { slotType, seed, date }) {
+export function buildFrontmatter(article, { slotType, seed, date, sourceUrl }) {
   return {
     title: article.title,
     // The intended PUBLISH date (the Mon/Wed/Fri this PR is labeled
@@ -42,9 +42,10 @@ export function buildFrontmatter(article, { slotType, seed, date }) {
     ctaHref: DEFAULT_CTA.ctaHref,
     // Autopost-specific fields — lib/content.ts ignores unknown keys, so
     // these are invisible to the site but drive rotation/dedup/audit.
-    generator: seed ? SEED_GENERATOR_ID : GENERATOR_ID,
+    generator: slotType === "tool" ? RADAR_GENERATOR_ID : seed ? SEED_GENERATOR_ID : GENERATOR_ID,
     slotType,
     topicKey: article.topicKey,
+    ...(sourceUrl ? { sourceUrl } : {}),
   }
 }
 

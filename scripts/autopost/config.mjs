@@ -53,6 +53,13 @@ export const SEED_GENERATOR_ID = "autopost-seed-v1"
 // Its posts carry RADAR_GENERATOR_ID so they never shift the weekly rotation.
 export const EXTRA_SLOTS = ["tool"]
 export const RADAR_GENERATOR_ID = "radar-v1"
+// Slot "tool" reviews AI products whose names are Latin by nature ("Claude Code CLI").
+// These words, plus the words of the brief title, do not count toward LATIN_RUN there.
+export const TOOL_LATIN_EXTRA = [
+  "claude", "duet", "code", "chatgpt", "openai", "anthropic", "opus", "sonnet", "haiku", "fable",
+  "gpt", "gemini", "cursor", "github", "deepseek", "openrouter", "mcp", "cli", "app", "pro", "max",
+  "team", "business", "enterprise", "ios", "android", "mac", "macos", "windows", "web", "agent", "agents",
+]
 
 // Closed tag vocabulary — the 17 values actually in use across
 // content/blog/uk and content/cases/uk as of 2026-11 ("Безкоштовно"

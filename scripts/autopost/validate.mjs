@@ -103,7 +103,7 @@ export function checkBodyWordCount(body) {
 
 // Cyrillic-vs-Latin ratio, ignoring product-name allowlist and numbers.
 // Also throws on mixed-script single words (e.g. "Reробота").
-export function cyrillicCheck(body) {
+export function cyrillicCheck(body, extraLatin = new Set()) {
   const stripped = stripForTextChecks(body)
   const words = stripped.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
   let cyr = 0
@@ -120,7 +120,7 @@ export function cyrillicCheck(body) {
     if (hasCyr && hasLat) {
       return { ok: false, code: "MIXED_SCRIPT_WORD", detail: w }
     }
-    if (LATIN_ALLOWLIST.has(lw)) {
+    if (LATIN_ALLOWLIST.has(lw) || extraLatin.has(lw)) {
       latRun = 0
       continue
     }
@@ -264,7 +264,9 @@ export function loadBrandApprovedText(cwd, brandPath) {
 }
 
 // Runs every check. Returns { ok, errors: [{code, detail}], words, cyrRatio }.
-export function validateArticle(article, { corpus, brandMdText }) {
+// extraLatin: extra allowed Latin words for this one article (slot "tool": the reviewed
+// tool's own name, e.g. "Claude Duet"), so a product name is not counted as a Latin run.
+export function validateArticle(article, { corpus, brandMdText, extraLatin }) {
   const errors = []
   const push = (r) => {
     if (!r.ok) errors.push({ code: r.code, detail: r.detail })
@@ -282,7 +284,7 @@ export function validateArticle(article, { corpus, brandMdText }) {
   push(checkIllustrationsCount(article))
 
   const wc = push(checkBodyWordCount(article.body_markdown))
-  const cyr = push(cyrillicCheck(article.body_markdown))
+  const cyr = push(cyrillicCheck(article.body_markdown, extraLatin))
   push(checkRussianChars(article.body_markdown))
   push(checkFabricatedStats(article.body_markdown, brandMdText))
   push(checkHtmlAllowlist(article.body_markdown))

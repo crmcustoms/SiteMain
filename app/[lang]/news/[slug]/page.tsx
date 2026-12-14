@@ -57,6 +57,7 @@ export default async function NewsArticlePage({
 
   return (
     <ArticleRenderer
+      code="NW"
       title={article.title}
       date={article.date}
       excerpt={article.excerpt}

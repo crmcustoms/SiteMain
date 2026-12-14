@@ -50,7 +50,7 @@ export function ArticleRenderer({
   ctaText = "30 хвилин — і зрозумієте, що реально зробити у вашому випадку.",
   ctaLabel = "Записатись на консультацію",
   ctaHref = "https://crmcustoms.com",
-  variant = "default",
+  variant = "blueprint",
   code = "BL",
 }: ArticleRendererProps) {
   const meta = [author, readTime].filter(Boolean).join(" · ")

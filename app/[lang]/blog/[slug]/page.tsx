@@ -39,9 +39,6 @@ export async function generateMetadata({
   };
 }
 
-// Новий вигляд статті («технічне креслення») — поки лише на одній статті для перегляду власником
-const BLUEPRINT_PREVIEW = new Set(["yak-zibraty-pershu-voronku-planfix"])
-
 // Основной компонент страницы
 export default async function BlogArticlePage({
   params,
@@ -76,7 +73,7 @@ export default async function BlogArticlePage({
       ctaText={article.ctaText}
       ctaLabel={article.ctaLabel}
       ctaHref={article.ctaHref}
-      variant={BLUEPRINT_PREVIEW.has(article.slug) ? "blueprint" : "default"}
+      code="BL"
     />
   );
 }

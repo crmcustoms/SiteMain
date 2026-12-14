@@ -1,3 +1,4 @@
+import Comments from "@/components/blueprint/comments"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import rehypeRaw from "rehype-raw"
@@ -125,6 +126,7 @@ export function ArticleRenderer({
               <p>{ctaText}</p>
               <a href={ctaHref} className="cta-btn">{ctaLabel}</a>
             </div>
+            <Comments url={url} />
           </div>
         </div>
       </section>

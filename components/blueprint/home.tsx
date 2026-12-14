@@ -76,7 +76,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 02 how we help */}
         <section className="sec" id="s2">
-          <Left n="02" title="Як ми допомагаємо з CRM" text="Незалежно від того, чи тільки починаєте з CRM чи вже її використовуєте — у нас є рішення для вас." />
+          <Left n="02" title="Як ми допомагаємо з CRM" text="Незалежно від того, чи тільки починаєте з CRM чи вже її використовуєте — у нас є рішення для вас.">
+            <ScreenVideo src="/videos/home/sales" poster="/videos/home/sales.jpg" code="VID-02" caption="Угоди → канбан задач" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>Три сценарії</span><span>HW-01 … HW-03</span><span className="end">Оберіть свій</span></div>
             <HelpTabs />
@@ -156,7 +158,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 05 audit */}
         <section className="sec" id="s5">
-          <Left n="05" dark title="Чому аудит або дослідження процесів важливе" text="Для якісного впровадження потрібні двоє." />
+          <Left n="05" dark title="Чому аудит або дослідження процесів важливе" text="Для якісного впровадження потрібні двоє.">
+            <ScreenVideo src="/videos/home/analytics" poster="/videos/home/analytics.jpg" code="VID-05" caption="Процеси → воронка й аналітика" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>// Взаємодія</span><span>AUDIT · ● ACTIVE</span></div>
             <div className="duo rv">
@@ -209,7 +213,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 09 booking */}
         <section className="sec" id="s9">
-          <Left n="09" dark title="Готові обговорити ваш проєкт?" text="Оберіть зручний час для безкоштовної консультації." />
+          <Left n="09" dark title="Готові обговорити ваш проєкт?" text="Оберіть зручний час для безкоштовної консультації.">
+            <ScreenVideo src="/videos/home/bot" poster="/videos/home/bot.jpg" code="VID-09" caption="Telegram-бот → CRM" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>Бронювання</span><span>BK-09 · Google Meet</span></div>
             <div className="book rv">

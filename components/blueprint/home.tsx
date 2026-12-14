@@ -3,6 +3,7 @@ import { CallbackFormDialog } from "@/components/callback-form-dialog"
 import { ContactFormDialog } from "@/components/contact-form-dialog"
 import { BookingButton } from "@/components/booking-button"
 import QuizSection from "@/components/landing/quiz-section"
+import ScreenVideo from "./screen-video"
 import { BlueprintEffects, Faq, HelpTabs, Reviews } from "./interactive"
 import "./blueprint.css"
 
@@ -31,7 +32,7 @@ function Consult({ label, className = "bbtn" }: { label: string; className?: str
   )
 }
 
-function Left({ n, title, text, dark, label }: { n: string; title: string; text: string; dark?: boolean; label?: string }) {
+function Left({ n, title, text, dark, label, children }: { n: string; title: string; text: string; dark?: boolean; label?: string; children?: React.ReactNode }) {
   return (
     <div className={dark ? "left dark" : "left"}>
       <div className="sticky">
@@ -40,6 +41,7 @@ function Left({ n, title, text, dark, label }: { n: string; title: string; text:
         <h2 className="rv">{title}</h2>
         <p className="rv">{text}</p>
         <div className="bar2 rv" style={{ marginTop: 24 }}><i /><i /></div>
+        {children}
       </div>
     </div>
   )
@@ -178,7 +180,9 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 06 quiz (existing logic, embedded) */}
         <section className="sec" id="s6">
-          <Left n="06" title="Діагностика — квіз" text="Якщо ви цінуєте свій час і хочете, щоб ми знали про вас трішки більше." />
+          <Left n="06" title="Діагностика — квіз" text="Якщо ви цінуєте свій час і хочете, щоб ми знали про вас трішки більше.">
+            <ScreenVideo src="/videos/home/lead-distribution" poster="/videos/home/lead-distribution.jpg" code="VID-06" caption="Заявка → потрібний менеджер" />
+          </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>// Діагностика</span><span>QZ-06</span></div>
             <div className="rv"><QuizSection embedded /></div>

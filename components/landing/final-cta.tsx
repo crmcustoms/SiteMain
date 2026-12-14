@@ -1,5 +1,7 @@
 "use client"
 
+import { addBotTrap } from "@/lib/bot-trap"
+import { BotTrap } from "@/components/forms/bot-trap"
 import type React from "react"
 
 import { useState } from "react"
@@ -36,7 +38,7 @@ export default function FinalCta({ dict, commonDict }: { dict: any; commonDict: 
       formDataObj.append("phone", formData.phone)
       formDataObj.append("formType", "contact")
 
-      const result = await submitForm(formDataObj)
+      const result = await submitForm(addBotTrap(formDataObj))
 
       if (result.success) {
         toast({
@@ -91,7 +93,7 @@ export default function FinalCta({ dict, commonDict }: { dict: any; commonDict: 
                 {dict.subtitle}
               </p>
             </div>
-            <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-2">
+            <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-2"><BotTrap />
               <div className="space-y-1">
                 <Label htmlFor="name">{formLabels.nameLabel}</Label>
                 <Input

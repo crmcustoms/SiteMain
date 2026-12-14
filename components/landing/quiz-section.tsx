@@ -1,5 +1,7 @@
 "use client"
 
+import { addBotTrap } from "@/lib/bot-trap"
+import { BotTrap } from "@/components/forms/bot-trap"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import { submitForm } from "@/lib/actions"
@@ -430,7 +432,7 @@ export default function QuizSection({ embedded = false }: { embedded?: boolean }
       formData.append('clientType', type)
       formData.append('result', JSON.stringify({ clientType: type, profile: generateProfile() }))
 
-      const result = await submitForm(formData)
+      const result = await submitForm(addBotTrap(formData))
 
       // Проверяем, что результат существует
       if (!result) {
@@ -1107,7 +1109,7 @@ export default function QuizSection({ embedded = false }: { embedded?: boolean }
           </div>
           <h3 className="qz-h">Куди надіслати результат та коли зручно зателефонувати?</h3>
 
-          <div className="qz-form">
+          <div className="qz-form"><BotTrap />
             <label className="qz-field">
               <span>Ваше ім&apos;я <em>*</em></span>
               <input

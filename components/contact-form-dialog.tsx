@@ -1,5 +1,7 @@
 "use client"
 
+import { addBotTrap } from "@/lib/bot-trap"
+import { BotTrap } from "@/components/forms/bot-trap"
 import type React from "react"
 
 import { useState } from "react"
@@ -84,7 +86,7 @@ export function ContactFormDialog({
       formDataObj.append("message", formData.message || "")
       formDataObj.append("formType", formType)
 
-      const result = await submitForm(formDataObj)
+      const result = await submitForm(addBotTrap(formDataObj))
 
       if (result.success) {
         toast({
@@ -131,7 +133,7 @@ export function ContactFormDialog({
         <div className="text-xs text-black/60">
           Відповідаємо за 5–15 хв
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+        <form onSubmit={handleSubmit} className="space-y-4 mt-4"><BotTrap />
           <div className="space-y-2">
             <Label htmlFor="name">{dict?.form?.nameLabel || "Ім'я"}</Label>
             <Input

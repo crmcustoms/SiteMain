@@ -1,5 +1,7 @@
 "use client"
 
+import { addBotTrap } from "@/lib/bot-trap"
+import { BotTrap } from "@/components/forms/bot-trap"
 import { useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { submitForm } from "@/lib/actions"
@@ -21,7 +23,7 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
       formData.append("phone", callForm.phone)
       formData.append("formType", "contact")
 
-      const result = await submitForm(formData)
+      const result = await submitForm(addBotTrap(formData))
 
       if (result.success) {
         setCallForm({ name: "", phone: "" })
@@ -113,7 +115,7 @@ export default function Faq({ dict, commonDict }: { dict?: any; commonDict?: any
           <p className="text-black/60 mb-8 max-w-2xl mx-auto">
             Зателефонуємо за 5 хвилин та відповімо на всі ваші запитання
           </p>
-          <form onSubmit={handleCallSubmit} className="max-w-2xl mx-auto">
+          <form onSubmit={handleCallSubmit} className="max-w-2xl mx-auto"><BotTrap />
             <div className="grid gap-3 sm:grid-cols-2">
               <input
                 type="text"

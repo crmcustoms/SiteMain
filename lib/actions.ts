@@ -1,5 +1,6 @@
 "use server"
 
+import { isBotSubmission } from "@/lib/bot-trap-check"
 import { z } from "zod"
 import { headers } from "next/headers"
 
@@ -28,6 +29,14 @@ type FormResult = {
 // Функція для відправки даних форми на email
 export async function submitForm(formData: FormData): Promise<FormResult> {
   try {
+    // Bot trap (see lib/bot-trap.ts): honeypot filled or sent < 4 s after page load → drop silently.
+    const trap = isBotSubmission(formData)
+    if (trap.bot) {
+      console.warn("[bot-trap] dropped submission", { formType: formData.get("formType"), ...trap })
+      return { success: true, message: "Дякуємо! Ми зв'яжемося з вами найближчим часом." }
+    }
+    formData.delete("hp_site")
+    formData.delete("hp_t")
     // Визначаємо тип форми
     const formType = (formData.get("formType") as string) || "contact"
 

@@ -1,5 +1,7 @@
 "use client"
 
+import { addBotTrap } from "@/lib/bot-trap"
+import { BotTrap } from "@/components/forms/bot-trap"
 import type React from "react"
 
 import { useState } from "react"
@@ -24,7 +26,7 @@ export default function BlogSidebar({ dict, lang = 'ua' }: { dict: any; lang?: s
       formData.append("email", email)
       formData.append("formType", "subscribe")
 
-      const result = await submitForm(formData)
+      const result = await submitForm(addBotTrap(formData))
 
       if (result.success) {
         toast({
@@ -103,7 +105,7 @@ export default function BlogSidebar({ dict, lang = 'ua' }: { dict: any; lang?: s
         </CardHeader>
         <CardContent>
           <p className="mb-4 text-sm text-muted-foreground">{dict.subscribeText}</p>
-          <form onSubmit={handleSubmit} className="space-y-2">
+          <form onSubmit={handleSubmit} className="space-y-2"><BotTrap />
             <input
               type="email"
               value={email}

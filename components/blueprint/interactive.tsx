@@ -1,5 +1,7 @@
 "use client"
 
+import { addBotTrap } from "@/lib/bot-trap"
+import { BotTrap } from "@/components/forms/bot-trap"
 import { useEffect, useRef, useState } from "react"
 import { submitForm } from "@/lib/actions"
 import { faqCategories, faqData } from "@/lib/faq-data"
@@ -144,7 +146,7 @@ export function Faq() {
       fd.append("name", form.name)
       fd.append("phone", form.phone)
       fd.append("formType", "contact")
-      const res = await submitForm(fd)
+      const res = await submitForm(addBotTrap(fd))
       setMsg(res.message)
       if (res.success) setForm({ name: "", phone: "" })
     } catch {
@@ -169,7 +171,7 @@ export function Faq() {
           </details>
         ))}
       </div>
-      <form className="callform rv" onSubmit={submit}>
+      <form className="callform rv" onSubmit={submit}><BotTrap />
         <div className="t"><b>Залишились питання?</b><small>Зателефонуємо за 5 хвилин та відповімо на всі ваші запитання</small></div>
         <input required placeholder="Ваше ім'я" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-label="Ваше ім'я" />
         <input required type="tel" placeholder="Телефон" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} aria-label="Телефон" />

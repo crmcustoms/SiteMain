@@ -94,51 +94,25 @@ export default async function RootLayout({
   return (
     <html lang="uk" suppressHydrationWarning>
       <head>
-        {/* Google Tag Manager */}
+        {/* Google tags (GTM + GA4 + Google Ads): same tags as before, but the heavy scripts load
+            after the first user interaction or 4 s, so they don't block the page on mobile.
+            dataLayer/gtag are defined at once, so events queue and are sent when scripts arrive. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TKWLQWDP');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+gtag('js',new Date());gtag('config','G-KC1CRD30PQ');gtag('config','AW-17743669331');
+(function(){var done=false,ev=['scroll','pointerdown','keydown','touchstart','mousemove'];
+function add(src){var j=document.createElement('script');j.async=true;j.src=src;document.head.appendChild(j);}
+function load(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,load,{passive:true});});
+add('https://www.googletagmanager.com/gtm.js?id=GTM-TKWLQWDP');
+add('https://www.googletagmanager.com/gtag/js?id=G-KC1CRD30PQ');
+add('https://www.googletagmanager.com/gtag/js?id=AW-17743669331');}
+ev.forEach(function(e){addEventListener(e,load,{passive:true,once:true});});
+setTimeout(load,4000);})();`,
           }}
         />
-        {/* End Google Tag Manager */}
-        
-        {/* Google tag (gtag.js) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-KC1CRD30PQ"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-KC1CRD30PQ');
-            `,
-          }}
-        />
-        {/* End Google tag (gtag.js) */}
-
-        {/* Google Ads Conversion Tracking */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17743669331"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-17743669331');
-            `,
-          }}
-        />
-        {/* End Google Ads Conversion Tracking */}
+        {/* End Google tags */}
 
         <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicons/favicon-16x16.png" type="image/png" sizes="16x16" />

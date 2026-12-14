@@ -78,3 +78,14 @@
 .ab .cmts-msg{font-size:14px;padding:8px 10px;background:#F6F4F0;border-left:4px solid var(--y)}
 .ab .cmts-msg.err{border-left-color:#D93025}
 @media (max-width:640px){.ab .cmts-row{grid-template-columns:1fr}.ab .cmts-meta time{margin-left:0;width:100%}}
+
+/* share buttons */
+.ab .shr{margin-top:40px;border-top:1.5px solid var(--ink);padding-top:22px}
+.ab .shr--c{margin-top:18px;border-top:0;padding-top:0}
+.ab .shr-h{font-family:var(--font-bp),ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.ab .shr-row{display:flex;flex-wrap:wrap;gap:8px}
+.ab .shr-b{display:inline-flex;align-items:center;gap:8px;min-height:40px;min-width:40px;justify-content:center;padding:0 12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 13px/1 var(--font-bp),ui-monospace,monospace;text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.ab .shr--c .shr-b{padding:0 10px;background:transparent}
+.ab .shr-b:hover,.ab .shr-b:focus-visible{background:var(--y);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px);outline:none}
+.ab .shr-b--main{background:var(--y)}
+@media (max-width:640px){.ab .shr:not(.shr--c) .shr-b{flex:1 1 calc(50% - 4px)}}

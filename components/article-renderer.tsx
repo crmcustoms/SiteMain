@@ -1,4 +1,5 @@
 import Comments from "@/components/blueprint/comments"
+import Share from "@/components/blueprint/share"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import rehypeRaw from "rehype-raw"
@@ -88,6 +89,7 @@ export function ArticleRenderer({
               <div><small>Автор</small><b>{author}</b></div>
               {toc.length > 0 && <div><small>Розділів</small><b>{String(toc.length).padStart(2, "0")}</b></div>}
             </div>
+            <Share url={url} title={title} compact />
           </div>
         </header>
         <div className="ab-grid">
@@ -126,6 +128,7 @@ export function ArticleRenderer({
               <p>{ctaText}</p>
               <a href={ctaHref} className="cta-btn">{ctaLabel}</a>
             </div>
+            <Share url={url} title={title} />
             <Comments url={url} />
           </div>
         </div>

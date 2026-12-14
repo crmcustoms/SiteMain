@@ -1,0 +1,51 @@
+/* Blueprint variant of the article page. Body typography stays from styles/article.css. */
+.article-page.ab{--y:#FFBE1F;--ink:#141414;--paper:#E4E1DB;--line:#141414;background:#F6F4F0}
+.ab .ab-mono{font-family:var(--font-bp),ui-monospace,monospace}
+.ab .ab-head{background:var(--y);border-bottom:1.5px solid var(--line);position:relative;overflow:hidden}
+.ab .ab-head::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;border:1.5px dashed rgba(20,20,20,.25);border-radius:50%;pointer-events:none}
+.ab .ab-head__in{max-width:1240px;margin:0 auto;padding:44px 32px 34px;position:relative;z-index:1}
+.ab .ab-lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ab .ab-lbl b{background:var(--ink);color:var(--y);padding:3px 8px}
+.ab .ab-head h1{max-width:22ch;margin:18px 0 16px;font-size:clamp(28px,4vw,52px);line-height:1.08}
+.ab .ab-sub{max-width:62ch;font-size:18px;line-height:1.55;color:#2a2926;margin:0}
+.ab .ab-spec{display:flex;flex-wrap:wrap;margin-top:26px;border:1.5px solid var(--line);width:max-content;max-width:100%;background:rgba(255,255,255,.35)}
+.ab .ab-spec div{padding:9px 16px;border-right:1.5px solid var(--line);line-height:1.2}
+.ab .ab-spec div:last-child{border-right:0}
+.ab .ab-spec small{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.ab .ab-spec b{font-size:13.5px;font-weight:700}
+.ab .ab-grid{max-width:1240px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px}
+.ab .ab-side{padding-top:56px}
+.ab .ab-side__in{position:sticky;top:96px}
+.ab .ab-box{border:1.5px solid var(--line);background:#fff}
+.ab .ab-box__h{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1.5px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ab .ab-toc a{display:grid;grid-template-columns:28px 1fr;gap:4px;padding:9px 12px;border-bottom:1px dashed #cfcbc3;font-size:12.5px;line-height:1.35;color:#3a3936;text-decoration:none;transition:background .15s,color .15s}
+.ab .ab-toc a:last-child{border-bottom:0}
+.ab .ab-toc a i{font-style:normal;font-size:10px;color:#8C8A86;padding-top:2px}
+.ab .ab-toc a:hover{background:#F6F4F0;color:var(--ink)}
+.ab .ab-toc a.on{background:var(--y);color:var(--ink);font-weight:700}
+.ab .ab-toc a.on i{color:var(--ink)}
+.ab .ab-mini{margin-top:16px;background:var(--ink);color:#fff;border:1.5px solid var(--ink);padding:16px 14px}
+.ab .ab-mini small{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--y)}
+.ab .ab-mini p{font-size:13px;line-height:1.45;margin:8px 0 12px;color:#ddd}
+.ab .ab-mini a{display:flex;justify-content:space-between;background:var(--y);color:var(--ink);padding:10px 12px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.ab .ab-mini a:hover{background:#fff}
+.article-page.ab .page{max-width:720px;margin:0;padding:56px 0 100px}
+/* numbered section headings */
+.ab .body{counter-reset:abh2}
+.ab .body h2{counter-increment:abh2;position:relative;padding-top:18px;border-top:1.5px solid var(--line);scroll-margin-top:96px}
+.ab .body h2::before{content:"§ " counter(abh2,decimal-leading-zero);display:block;width:max-content;margin-bottom:12px;font-family:var(--font-bp),ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;background:var(--ink);color:var(--y);padding:3px 8px}
+.ab .body img{border:1.5px solid var(--line)}
+/* end CTA */
+.article-page.ab .cta-block{background:var(--y);border:1.5px solid var(--line);border-radius:0;box-shadow:8px 8px 0 var(--ink);position:relative}
+.article-page.ab .cta-block::before{content:"FIN · Наступний крок";display:block;font-family:var(--font-bp),ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.article-page.ab .cta-btn{border-radius:0;background:var(--ink);color:#fff}
+.article-page.ab .cta-btn:hover{background:#fff;color:var(--ink)}
+@media (max-width:1000px){
+  .ab .ab-grid{grid-template-columns:1fr;gap:0;padding:0 20px}
+  .ab .ab-side{padding-top:28px}
+  .ab .ab-side__in{position:static}
+  .ab .ab-mini{display:none}
+  .ab .ab-head__in{padding:32px 20px 28px}
+  .article-page.ab .page{padding:36px 0 80px}
+  .ab .ab-spec div{padding:8px 12px}
+}

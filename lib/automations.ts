@@ -1,6 +1,7 @@
 import 'server-only'
 import { records, labels, composeProject } from '@/lib/automation-core/index.js'
 import { queryCatalog, budgetOptions, sortOptions, pageSize } from '@/lib/automation-core/catalog-view.js'
+import { automationVideo } from '@/lib/automation-videos'
 
 export type Automation = (typeof records)[number]
 export const automationBase = '/uk/automations'
@@ -38,11 +39,13 @@ export function findAutomation(slug: string) {
 }
 
 export function findAutomations(params = new URLSearchParams()) {
-  const result = queryCatalog({ records: availableAutomations(), labels, estimates }, params)
+  const video = params.get('video') === '1' ? '1' : ''
+  const source = video ? availableAutomations().filter(record => automationVideo(record.id)) : availableAutomations()
+  const result = queryCatalog({ records: source, labels, estimates }, params)
   const view = params.get('view') === 'list' ? 'list' : 'grid'
   return {
     ...result,
-    filters: { ...result.filters, view } as Record<string, string>,
+    filters: { ...result.filters, view, video } as Record<string, string>,
     items: result.items as { record: Automation; variant: Automation['variants'][number]; estimate: ReturnType<typeof automationEstimate>; score: number }[]
   }
 }
@@ -79,4 +82,9 @@ export function automationSitemapEntries() {
     { url: `${automationOrigin}${automationBase}` },
     ...published.map(record => ({ url: `${automationOrigin}${automationBase}/${record.slug}` }))
   ] : []
+}
+
+/** Number of available catalog cards that already have a published video. */
+export function videoCount() {
+  return availableAutomations().filter(record => automationVideo(record.id)).length
 }

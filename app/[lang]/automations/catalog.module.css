@@ -401,3 +401,11 @@
 @media (max-width:900px) { .estimate { position:static; } .hero::after { display:none; } }
 @media (max-width:600px) { .detailHeader { padding:20px 18px; } .detailContent > section, .limitations { padding:18px 16px; } .search { box-shadow:4px 4px 0 var(--ink); } }
 @media (prefers-reduced-motion:reduce) { .card, .btn { transition:none; } .card:hover, .btn:hover { transform:none; } }
+
+/* video badge + "with video" filter */
+.videoBadge { position:absolute; top:-11px; right:14px; z-index:2; background:#E5322D; color:#fff; padding:5px 9px; font:700 10px var(--mono); letter-spacing:.1em; text-transform:uppercase; border:1.5px solid var(--ink); }
+.rowId .videoBadge { position:static; align-self:flex-start; margin-top:4px; }
+.videoFilter { display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--ink); padding:8px 12px; background:#fff; font:700 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+.videoFilter span { background:var(--ink); color:var(--accent); padding:1px 6px; }
+.videoFilter:hover { background:var(--accent); }
+.videoFilter[aria-pressed="true"] { background:#E5322D; color:#fff!important; }

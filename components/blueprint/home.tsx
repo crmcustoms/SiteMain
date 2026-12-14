@@ -134,7 +134,7 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
 
         {/* 04 pricing */}
         <section className="sec" id="s4">
-          <Left n="04" label="Розділ 04 · Ціноутворення" title="Скільки це коштує?" text="Кожне впровадження CRM — унікальне. Без попереднього вивчення бізнес-процесів неможливо коректно оцінити обсяг робіт і назвати точну ціну. Але щоб у вас було розуміння порядку цифр — ось базові варіанти." >
+          <Left n="04" label="Розділ 04 · Ціноутворення" title="Скільки це коштує?" text="Кожне впровадження CRM унікальне: точну ціну назвемо після вивчення ваших процесів. Щоб ви розуміли порядок цифр — ось базові варіанти." >
             <ScreenVideo src="/videos/home/tower" poster="/videos/home/tower.jpg" code="VID-04" caption="Пакети → поверхи системи" ratio="3/2" />
           </Left>
           <div className="right">

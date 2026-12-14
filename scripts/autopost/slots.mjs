@@ -2,7 +2,7 @@
 
 import fs from "fs"
 import path from "path"
-import { SLOT_CYCLE, GENERATOR_ID, SEED_GENERATOR_ID, PATHS } from "./config.mjs"
+import { SLOT_CYCLE, EXTRA_SLOTS, GENERATOR_ID, SEED_GENERATOR_ID, PATHS } from "./config.mjs"
 import { topicKeyUsed } from "./corpus.mjs"
 
 function loadJson(file, cwd) {
@@ -14,8 +14,8 @@ function loadJson(file, cwd) {
 // Determine which slot runs next. `override` (from --slot) always wins.
 export function pickSlot(corpus, override, cwd = process.cwd()) {
   if (override) {
-    if (!SLOT_CYCLE.includes(override)) {
-      throw new Error(`Unknown slot "${override}", expected one of: ${SLOT_CYCLE.join(", ")}`)
+    if (!SLOT_CYCLE.includes(override) && !EXTRA_SLOTS.includes(override)) {
+      throw new Error(`Unknown slot "${override}", expected one of: ${[...SLOT_CYCLE, ...EXTRA_SLOTS].join(", ")}`)
     }
     return override
   }

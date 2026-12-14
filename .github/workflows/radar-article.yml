@@ -1,0 +1,125 @@
+name: Radar — article for «Інструменти»
+
+# Started by the tg-radar button «✍️ Стаття» (n8n workflow «TG Radar — кнопка Стаття»)
+# through repository_dispatch, event_type radar-article, client_payload:
+#   { token: <tg-radar row token>, brief: { title, url, angle, why, text } }
+# Generates ONE article with slot "tool" (tag «Інструменти», 2-3 illustrations),
+# opens a PR labeled `radar`, then calls the n8n webhook tg-radar-article-ready,
+# which merges the PR with a PAT. That merge is a normal push to main, so
+# deploy.yml and social-crosspost.yml (Telegram/Facebook) run as for any post;
+# the PlanFix task below lets the content factory post to Instagram/Threads/LinkedIn.
+# Code lives in C:\projects\tg-radar (n8n side) + scripts/autopost (generator).
+
+on:
+  repository_dispatch:
+    types: [radar-article]
+
+concurrency:
+  group: radar-article
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      TOKEN: ${{ github.event.client_payload.token }}
+      READY_URL: https://n8n.crmcustoms.com/webhook/tg-radar-article-ready
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Write brief
+        env:
+          BRIEF: ${{ toJSON(github.event.client_payload.brief) }}
+        run: |
+          case "$TOKEN" in (*[!0-9a-f]*|'') echo "::error::bad token"; exit 1;; esac
+          printf '%s' "$BRIEF" > "$RUNNER_TEMP/brief.json"
+          node -e "const b=require(process.argv[1]); if(!b.title||!b.url) process.exit(1)" "$RUNNER_TEMP/brief.json"
+
+      - name: Generate, open PR, hand over to n8n
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLANFIX_ACCOUNT: ${{ secrets.PLANFIX_ACCOUNT }}
+          PLANFIX_TOKEN: ${{ secrets.PLANFIX_TOKEN }}
+        run: |
+          git config user.name "crmcustoms-autopost"
+          git config user.email "crmcustoms.bot@users.noreply.github.com"
+          DATE=$(TZ=Europe/Kyiv date +%F)
+          fail() { curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "fail=$1" > /dev/null; echo "::error::$1"; exit 1; }
+
+          # Duplicate guard: one open radar PR per token.
+          EXISTING=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --label "radar:$TOKEN" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "pr=$EXISTING" > /dev/null
+            echo "radar:$TOKEN already has PR #$EXISTING"; exit 0
+          fi
+
+          FILE=""
+          for ATTEMPT in 1 2 3; do
+            BEFORE=$(ls content/blog/uk/)
+            if node scripts/autopost/generate.mjs --slot tool --brief-file "$RUNNER_TEMP/brief.json" --date "$DATE"; then
+              FILE="content/blog/uk/$(comm -13 <(echo "$BEFORE" | sort) <(ls content/blog/uk/ | sort))"
+              break
+            fi
+            echo "::warning::generate.mjs failed (attempt $ATTEMPT/3)"
+          done
+          [ -n "$FILE" ] || fail "Генерація не пройшла перевірку тричі"
+
+          npm run build || fail "Сайт не збирається з новою статтею"
+
+          SLUG=$(basename "$FILE" .md)
+          shopt -s nullglob
+          IMGS=(public/images/blog/"$SLUG"-illustration-*.jpg)
+          shopt -u nullglob
+          TITLE=$(node -e "const m=require('gray-matter');console.log(m(require('fs').readFileSync('$FILE','utf8')).data.title)")
+          EXCERPT=$(node -e "const m=require('gray-matter');console.log(m(require('fs').readFileSync('$FILE','utf8')).data.excerpt)")
+
+          gh label create radar --repo "$GITHUB_REPOSITORY" --color 1d76db --description "Article from tg-radar" 2>/dev/null || true
+          gh label create "radar:$TOKEN" --repo "$GITHUB_REPOSITORY" --color ededed --description "tg-radar row" 2>/dev/null || true
+
+          BRANCH="radar/$DATE-$SLUG"
+          git checkout -b "$BRANCH"
+          git add "$FILE"
+          for IMG in "${IMGS[@]}"; do git add "$IMG"; done
+          git commit -m "Radar: $TITLE"
+          git push -u origin "$BRANCH"
+          PR_URL=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+            --title "[radar] Інструменти — $TITLE" --label "radar,radar:$TOKEN" \
+            --body "$(printf 'Стаття з кнопки «✍️ Стаття» радару. n8n змерджить її одразу після створення.\n\nSlug: `%s`\n\n> %s' "$SLUG" "$EXCERPT")")
+          PR_NUM=$(basename "$PR_URL")
+
+          # Same PlanFix mirror as autopost.yml: the content factory posts it to
+          # Instagram/Threads/LinkedIn (Telegram/Facebook come from social-crosspost.yml).
+          if [ -n "$PLANFIX_ACCOUNT" ] && [ -n "$PLANFIX_TOKEN" ]; then
+            PF_DATE=$(TZ=Europe/Kyiv date +%d-%m-%Y)
+            PF_TIME=$(TZ=Europe/Kyiv date -d '+30 min' +%H:%M)
+            PF_BODY=$(node -e "console.log(JSON.stringify({
+              template: { id: 706 }, project: { id: 76 },
+              name: process.argv[1],
+              description: process.argv[2] + '\n\nPR: ' + process.argv[3],
+              endDateTime: { date: process.argv[4], time: process.argv[6] }, hasEndDate: true,
+              customFieldData: [
+                { field: { id: 137394 }, value: process.argv[4] },
+                { field: { id: 137392 }, value: ['Instagram', 'Threads', 'Linkedin'] },
+                { field: { id: 137404 }, value: process.argv[1] + '\n\n' + process.argv[2] + '\n\nЧитати: crmcustoms.com/uk/blog/' + process.argv[5] },
+              ],
+            }))" "$TITLE" "$EXCERPT" "$PR_URL" "$PF_DATE" "$SLUG" "$PF_TIME")
+            curl -s -X POST "https://$PLANFIX_ACCOUNT.planfix.ua/rest/task" -H "Authorization: Bearer $PLANFIX_TOKEN" \
+              -H "Content-Type: application/json" -d "$PF_BODY" | head -c 300 || true
+          fi
+
+          curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "pr=$PR_NUM" --data-urlencode "slug=$SLUG" --data-urlencode "title=$TITLE" > /dev/null

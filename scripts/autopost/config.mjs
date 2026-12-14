@@ -48,6 +48,12 @@ export const SLOT_CYCLE = [
 export const GENERATOR_ID = "autopost-v1"
 export const SEED_GENERATOR_ID = "autopost-seed-v1"
 
+// Slots that run only on demand (--slot), never in SLOT_CYCLE. "tool" is the
+// «Інструменти» rubric fed by the tg-radar button «✍️ Стаття» (radar-article.yml).
+// Its posts carry RADAR_GENERATOR_ID so they never shift the weekly rotation.
+export const EXTRA_SLOTS = ["tool"]
+export const RADAR_GENERATOR_ID = "radar-v1"
+
 // Closed tag vocabulary — the 17 values actually in use across
 // content/blog/uk and content/cases/uk as of 2026-11 ("Безкоштовно"
 // added for the free-tools rubric). A generated post
@@ -72,6 +78,7 @@ export const TAG_VOCABULARY = [
   "HR",
   "AI",
   "Безкоштовно",
+  "Інструменти",
 ]
 
 // Product/tool names allowed in Latin script inside otherwise-Ukrainian

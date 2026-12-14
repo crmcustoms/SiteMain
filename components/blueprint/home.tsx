@@ -181,7 +181,7 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
         {/* 06 quiz (existing logic, embedded) */}
         <section className="sec" id="s6">
           <Left n="06" title="Діагностика — квіз" text="Якщо ви цінуєте свій час і хочете, щоб ми знали про вас трішки більше.">
-            <ScreenVideo src="/videos/home/lead-distribution" poster="/videos/home/lead-distribution.jpg" code="VID-06" caption="Заявка → потрібний менеджер" />
+            <ScreenVideo src="/videos/home/client-card" poster="/videos/home/client-card.jpg" code="VID-06" caption="Відповіді → картка клієнта" />
           </Left>
           <div className="right">
             <div className="hdr2 wipe"><span>// Діагностика</span><span>QZ-06</span></div>

@@ -51,7 +51,6 @@ export default function BlueprintHome({ lang, hero, logos }: { lang: string; her
       <BlueprintEffects />
       <aside className="rail-col">
         <div className="rail">
-          <a className="logo" href="#s1" aria-label="На початок">C<b>C</b></a>
           <div className="dots" />
           <nav aria-label="Розділи головної">
             {RAIL.map(([s, n]) => <a key={n} href={`#s${+n}`} className={n === "01" ? "on" : ""}><small>{s}</small>{n}</a>)}

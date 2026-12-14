@@ -1,5 +1,7 @@
 "use client"
 
+import { addBotTrap } from "@/lib/bot-trap"
+import { BotTrap } from "@/components/forms/bot-trap"
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { Play, ChevronLeft, ChevronRight, X } from "lucide-react"
@@ -121,7 +123,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
       formData.append('phone', contactForm.phone)
       formData.append('formType', 'audit')
 
-      const result = await submitForm(formData)
+      const result = await submitForm(addBotTrap(formData))
 
       if (result.success) {
         setContactForm({ name: '', email: '', phone: '' })
@@ -480,7 +482,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
               Відповідаємо за 5–15 хв
             </div>
 
-            <form onSubmit={handleAuditSubmit} className="space-y-4">
+            <form onSubmit={handleAuditSubmit} className="space-y-4"><BotTrap />
               <div>
                 <label className="block text-sm font-medium text-black mb-2">Ім'я</label>
                 <input

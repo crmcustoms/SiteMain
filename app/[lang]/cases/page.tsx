@@ -1,7 +1,8 @@
 import { Metadata } from "next"
 import { getDictionary } from "@/lib/dictionaries"
-import { getAllContent } from "@/lib/content"
-import { ContentList } from "@/components/content-list"
+import { getAllContent, ogImageUrl } from "@/lib/content"
+import TypedStaticCases, { CasePost } from "@/components/landing/typed-static-cases"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import { i18n } from "@/lib/i18n-config"
 
 export async function generateMetadata({
@@ -36,20 +37,26 @@ export default async function CasesPage({
 }) {
   const { lang } = await params
   const safeLocale = i18n.locales.includes(lang) ? lang : i18n.defaultLocale
-  const cases = getAllContent("cases", safeLocale)
+  const posts: CasePost[] = getAllContent("cases", safeLocale)
+    .sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
+    .map((entry) => ({
+      id: entry.slug,
+      title: entry.title,
+      slug: entry.slug,
+      excerpt: entry.excerpt,
+      date: entry.date,
+      image: entry.image || ogImageUrl(entry.title, entry.tag),
+      tags: entry.tags || [],
+      services: [] as string[],
+      categories: entry.tag ? [entry.tag] : [],
+      likes: 0,
+      comments: 0,
+    }))
 
   return (
-    <section id="cases" className="py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-bold mb-2">Кейси автоматизації бізнесу</h1>
-        <p className="text-lg mb-8 text-gray-600">Реальні приклади впровадження CRM та автоматизації бізнес-процесів.</p>
-        <ContentList
-          items={cases}
-          basePath={`/${safeLocale}/cases`}
-          emptyTitle="Кейси не знайдені"
-          emptyText="Скоро тут з'являться нові кейси."
-        />
-      </div>
-    </section>
+    <>
+      <Breadcrumbs items={[{ label: "Кейси" }]} lang={safeLocale} />
+      <TypedStaticCases casesData={posts} lang={safeLocale} pageType="cases" />
+    </>
   )
 }

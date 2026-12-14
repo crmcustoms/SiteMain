@@ -157,8 +157,8 @@ export default function TypedStaticCases({ casesData = [], lang = 'ua', pageType
       };
     }
     return {
-      title: "Кейси про автоматизацію бізнесу",
-      description: "Корисні кейси, поради та приклади автоматизації бізнес-процесів.",
+      title: "Кейси автоматизації бізнесу",
+      description: "Реальні приклади впровадження CRM та автоматизації бізнес-процесів.",
       searchPlaceholder: "Пошук кейсів...",
       linkPrefix: "cases"
     };
@@ -169,6 +169,7 @@ export default function TypedStaticCases({ casesData = [], lang = 'ua', pageType
   const code = pageType === 'blog' ? 'BL' : pageType === 'news' ? 'NW' : 'CS';
   const section = pageType === 'blog' ? 'Журнал статей' : pageType === 'news' ? 'Стрічка новин' : 'Журнал проєктів';
   const [allTags, setAllTags] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const TAGS_SHOWN = 14;
   const shownTags = allTags ? tags : tags.slice(0, TAGS_SHOWN);
   const total = validCasesData.length;
@@ -215,6 +216,10 @@ export default function TypedStaticCases({ casesData = [], lang = 'ua', pageType
             />
             {searchQuery && <button type="button" onClick={() => setSearchQuery("")}>ОЧИСТИТИ ✕</button>}
           </form>
+          <button type="button" className="ls-ftoggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
+            <span>Фільтри{(selectedTag || selectedCategory || selectedService) ? " · активні" : ""}</span><span>{filtersOpen ? "▴" : "▾"}</span>
+          </button>
+          <div className={`ls-filters${filtersOpen ? " open" : ""}`}>
           {categories.length > 1 && chipRow("Категорії", categories, selectedCategory, setSelectedCategory)}
           {pageType === 'cases' && services.length > 0 && chipRow("Сервіси", services, selectedService, setSelectedService)}
           {tags.length > 0 && chipRow("Теги", shownTags, selectedTag, setSelectedTag,
@@ -224,6 +229,7 @@ export default function TypedStaticCases({ casesData = [], lang = 'ua', pageType
               </button>
             )
           )}
+          </div>
           {hasFilter && <button type="button" className="ls-reset" onClick={resetFilters}>Скинути фільтри ✕</button>}
         </div>
       </div>

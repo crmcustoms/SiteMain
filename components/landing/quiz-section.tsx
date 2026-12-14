@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { submitForm } from "@/lib/actions"
 import { useToast } from "@/hooks/use-toast"
+import "@/components/chrome/quiz.css"
 
 // Типы данных
 interface QuizOption {
@@ -975,429 +976,257 @@ export default function QuizSection({ embedded = false }: { embedded?: boolean }
   const currentQuestionData = quizData.questions[currentQuestion]
   const progress = ((currentQuestion + 1) / quizData.questions.length) * 100
 
-  return (
-    <div id="diagnostics" className={embedded ? "relative w-full bg-white border-[1.5px] border-black p-6 md:p-8" : "relative w-full bg-white pt-16 pb-0 overflow-hidden"}>
-      {/* Background grid pattern */}
-      <div className={embedded ? "hidden" : "absolute inset-0 opacity-[0.03]"}>
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(0deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent)",
-            backgroundSize: "50px 50px",
-          }}
-        />
-      </div>
+  const L = "ABCDEFGHIJ"
+  const badge = clientType === 'startup' ? 'START' : clientType === 'small' ? 'RECOMMENDED' : clientType === 'ideal' ? 'IDEAL' : clientType === 'large' ? 'PREMIUM' : 'OK'
+  const answered = currentQuestionData.type === 'radio'
+    ? !!answers[currentQuestionData.id]
+    : currentQuestionData.id === 'pains'
+      ? Array.isArray(answers.pains) && answers.pains.length > 0
+      : !!(answers[currentQuestionData.id] as Record<string, boolean | string>) &&
+        Object.keys(answers[currentQuestionData.id] as Record<string, boolean | string>).filter(k => !k.endsWith('_name')).length > 0
+  const profile = currentScreen === 'result' ? generateProfile() : null
 
-      <div className={embedded ? "relative" : "relative max-w-[1400px] mx-auto px-8"}>
-        {/* Section Header */}
-        <div className={embedded ? "hidden" : "mb-12"}>
-          <div className="flex items-start gap-4 mb-6">
-            <div className="w-12 h-12 border-2 border-[#FFBE1F] flex items-center justify-center flex-shrink-0">
-              <div className="text-xs font-mono font-bold text-black">06</div>
+  return (
+    <div id="diagnostics" className={`qz${embedded ? " qz--embedded" : ""}`}>
+      {/* Intro Screen */}
+      {currentScreen === 'intro' && (
+        <div className="qz-intro">
+          <div className="qz-intro__l">
+            <div className="qz-lbl">// Діагностика · {quizData.questions.length} питань</div>
+            <h3 className="qz-h">Отримайте рекомендацію і бюджет за 60 секунд</h3>
+            <p className="qz-p">
+              Це коротке опитування допоможе нам краще зрозуміти ваш бізнес, а вам — отримати безкоштовну миттєву
+              рекомендацію та орієнтовний бюджет. Результат попередній і не є основою для фінального плану впровадження.
+            </p>
+            <div className="qz-checks">
+              <span>Займе 60 секунд</span>
+              <span>Результат одразу</span>
+              <span>Орієнтовна вартість</span>
             </div>
-            <div>
-              <h2 className="text-5xl font-black text-black uppercase tracking-tighter leading-tight">
-                Діагностика - квіз
-              </h2>
-              <p className="text-lg text-black/70 max-w-3xl mt-4">
-                якщо ви цінуєте свій час і хочете щоб ми знали про вас трішки більше
-              </p>
+            <button type="button" onClick={startQuiz} className="qz-btn qz-btn--y">
+              Отримати результат зараз <i>→</i>
+            </button>
+          </div>
+          <div className="qz-intro__r">
+            <div className="qz-card">
+              <div className="qz-card__h"><span>Схема діагностики</span><span>QZ-06</span></div>
+              <ol className="qz-steps">
+                {quizData.questions.map((q, i) => (
+                  <li key={q.id}><i>{String(i + 1).padStart(2, "0")}</i><span>{q.title}</span></li>
+                ))}
+                <li className="fin"><i>→</i><span>Результат одразу після проходження: рекомендація, вартість і план дій — без очікування та дзвінків</span></li>
+              </ol>
             </div>
           </div>
         </div>
+      )}
 
-        {/* Intro Screen */}
-        {currentScreen === 'intro' && (
-          <div className="w-full">
-            {/* Content - left aligned like other sections */}
-            <div className="border border-black p-12 md:p-16 relative animate-in fade-in duration-500 max-w-4xl">
-              <div className="absolute -top-3 left-8 bg-white px-2">
-                <span className="text-xs font-mono text-black/60 tracking-wider uppercase">// ДІАГНОСТИКА</span>
-              </div>
-              
-              <p className="text-sm text-black/60 mb-6 max-w-2xl">
-                Це коротке опитування допоможе нам краще зрозуміти ваш бізнес, а вам — отримати безкоштовну миттєву
-                рекомендацію та орієнтовний бюджет. Результат попередній і не є основою для фінального плану впровадження.
-              </p>
-
-              {/* Акцентный блок с результатом */}
-              <div className="bg-[#FFBE1F] border border-black p-6 mb-10 max-w-2xl relative">
-                <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-black" />
-                <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-black" />
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl font-bold">⚡</span>
-                  <div>
-                    <p className="font-bold text-lg mb-1">Результат одразу після проходження</p>
-                    <p className="text-sm text-black/80">
-                      Після відповідей ви одразу побачите персональну рекомендацію, орієнтовну вартість та план дій — без очікування та дзвінків
-                    </p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="flex flex-wrap gap-8 mb-10">
-                <div className="flex items-center gap-2 text-sm font-mono">
-                  <span className="text-[#FFBE1F] text-xl">✓</span>
-                  <span>Займе 60 секунд</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm font-mono">
-                  <span className="text-[#FFBE1F] text-xl">✓</span>
-                  <span>Результат одразу</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm font-mono">
-                  <span className="text-[#FFBE1F] text-xl">✓</span>
-                  <span>Орієнтовна вартість</span>
-                </div>
-              </div>
-
-              <button
-                onClick={startQuiz}
-                className="px-8 py-4 bg-[#FFBE1F] border border-black text-black font-mono text-sm uppercase tracking-wider hover:bg-[#E6A400] transition-all duration-200 hover:scale-105 hover:shadow-lg"
-              >
-                Отримати результат зараз →
-              </button>
+      {/* Quiz Screen */}
+      {currentScreen === 'quiz' && (
+        <div className="qz-step" key={currentQuestion}>
+          <div className="qz-top">
+            <span className="qz-lbl">Q-{String(currentQuestion + 1).padStart(2, "0")} / {String(quizData.questions.length).padStart(2, "0")}</span>
+            <div className="qz-seg" aria-label={`Питання ${currentQuestion + 1} з ${quizData.questions.length}`}>
+              {quizData.questions.map((_, i) => <b key={i} className={i < currentQuestion ? "done" : i === currentQuestion ? "on" : ""} />)}
             </div>
+            <span className="qz-lbl">{Math.round(progress)}%</span>
           </div>
-        )}
 
-        {/* Quiz Screen */}
-        {currentScreen === 'quiz' && (
-          <div className="border border-black p-8 md:p-12 relative animate-in fade-in slide-in-from-right duration-300 max-w-4xl">
-            <div className="absolute -top-3 left-8 bg-white px-2">
-              <span className="text-xs font-mono text-black/60 tracking-wider uppercase">
-                ПИТАННЯ {currentQuestion + 1} З {quizData.questions.length}
-              </span>
-            </div>
+          <h3 className="qz-h">{currentQuestionData.title}</h3>
+          {currentQuestionData.subtitle && <p className="qz-p">{currentQuestionData.subtitle}</p>}
 
-            {/* Progress Bar */}
-            <div className="h-1 bg-black/10 mb-10 relative overflow-hidden">
-              <div
-                className="h-full bg-[#FFBE1F] transition-all duration-500 ease-out"
-                style={{ width: `${progress}%` }}
-              />
-              {/* Decorative corners */}
-              <div className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#FFBE1F]" />
-              <div className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#FFBE1F]" />
-            </div>
+          <div className={`qz-opts${currentQuestionData.options.length > 4 ? " two" : ""}`}>
+            {currentQuestionData.options.map((option, oi) => {
+              let isSelected = false
+              if (currentQuestionData.type === 'radio') {
+                isSelected = answers[currentQuestionData.id] === option.value
+              } else if (currentQuestionData.id === 'pains') {
+                const painsArray = answers.pains || []
+                isSelected = Array.isArray(painsArray) && painsArray.includes(option.value)
+              } else {
+                isSelected = (answers[currentQuestionData.id] as Record<string, boolean | string>)?.[option.value] === true
+              }
 
-            {/* Question */}
-            <div className="mb-10">
-              <div className="text-xs font-mono text-black/60 mb-4 uppercase tracking-wider">
-                Питання {currentQuestionData.number} з {quizData.questions.length}
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">{currentQuestionData.title}</h2>
-              {currentQuestionData.subtitle && (
-                <p className="text-black/60 mb-6">{currentQuestionData.subtitle}</p>
-              )}
-
-              {/* Options */}
-              <div className="space-y-4">
-                {currentQuestionData.options.map((option) => {
-                  let isSelected = false
-                  if (currentQuestionData.type === 'radio') {
-                    isSelected = answers[currentQuestionData.id] === option.value
-                  } else if (currentQuestionData.id === 'pains') {
-                    // Для pains проверяем массив
-                    const painsArray = answers.pains || []
-                    isSelected = Array.isArray(painsArray) && painsArray.includes(option.value)
-                  } else {
-                    // Для остальных checkbox (systems) проверяем объект
-                    isSelected = (answers[currentQuestionData.id] as Record<string, boolean | string>)?.[option.value] === true
-                  }
-
-                  return (
-                    <label
-                      key={option.value}
-                      className={`flex items-start gap-4 p-5 border cursor-pointer transition-all duration-200 ${
-                        isSelected
-                          ? 'border-black bg-[#FFBE1F] scale-[1.02] shadow-sm'
-                          : 'border-black/20 hover:border-black/40 hover:bg-[#F8F9FA]'
-                      }`}
-                    >
+              return (
+                <label key={option.value} className={`qz-opt${isSelected ? " on" : ""}`}>
+                  <input
+                    type={currentQuestionData.type}
+                    name={currentQuestionData.id}
+                    value={option.value}
+                    checked={isSelected}
+                    onChange={(e) => {
+                      if (currentQuestionData.type === 'checkbox' && option.value === 'nothing') {
+                        if (e.target.checked) {
+                          setAnswers(prev => ({ ...prev, [currentQuestionData.id]: { nothing: true } }))
+                        } else {
+                          setAnswers(prev => ({ ...prev, [currentQuestionData.id]: {} }))
+                        }
+                      } else {
+                        handleAnswer(currentQuestionData.id, option.value, currentQuestionData.type, currentQuestionData.maxSelect)
+                      }
+                    }}
+                  />
+                  <span className="qz-key" aria-hidden="true">{isSelected ? "✓" : L[oi]}</span>
+                  <span className="qz-opt__t">
+                    <b>{option.label}</b>
+                    {option.hint && <small>{option.hint}</small>}
+                    {option.hasInput && isSelected && (
                       <input
-                        type={currentQuestionData.type}
-                        name={currentQuestionData.id}
-                        value={option.value}
-                        checked={isSelected}
-                        onChange={(e) => {
-                          if (currentQuestionData.type === 'checkbox' && option.value === 'nothing') {
-                            // Обработка исключительного выбора "nothing"
-                            if (e.target.checked) {
-                              setAnswers(prev => ({ ...prev, [currentQuestionData.id]: { nothing: true } }))
-                            } else {
-                              setAnswers(prev => ({ ...prev, [currentQuestionData.id]: {} }))
-                            }
-                          } else {
-                            handleAnswer(currentQuestionData.id, option.value, currentQuestionData.type, currentQuestionData.maxSelect)
-                          }
-                        }}
-                        className="mt-1 w-5 h-5"
+                        type="text"
+                        className="qz-input"
+                        placeholder={option.inputPlaceholder}
+                        value={(answers[currentQuestionData.id] as Record<string, string>)?.[option.value + '_name'] || ''}
+                        onChange={(e) => handleInputAnswer(currentQuestionData.id, option.value, e.target.value)}
+                        onClick={(e) => e.stopPropagation()}
                       />
-                      <div className="flex-1">
-                        <div className="font-semibold text-lg mb-1">{option.label}</div>
-                        {option.hint && (
-                          <div className="text-sm text-black/60">{option.hint}</div>
-                        )}
-                        {option.hasInput && isSelected && (
-                          <input
-                            type="text"
-                            className="mt-3 w-full px-3 py-2 border border-black/20 focus:border-black outline-none"
-                            placeholder={option.inputPlaceholder}
-                            value={(answers[currentQuestionData.id] as Record<string, string>)?.[option.value + '_name'] || ''}
-                            onChange={(e) => handleInputAnswer(currentQuestionData.id, option.value, e.target.value)}
-                            onClick={(e) => e.stopPropagation()}
-                          />
-                        )}
-                      </div>
-                    </label>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Navigation */}
-            <div className="flex justify-between gap-4">
-              <button
-                onClick={previousQuestion}
-                disabled={currentQuestion === 0}
-                className="px-6 py-3 border border-black font-mono text-sm uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed hover:bg-black hover:text-white transition-colors"
-              >
-                ← Назад
-              </button>
-              <button
-                onClick={nextQuestion}
-                disabled={
-                  currentQuestionData.type === 'radio'
-                    ? !answers[currentQuestionData.id]
-                    : !(answers[currentQuestionData.id] as Record<string, boolean | string>) || 
-                      Object.keys(answers[currentQuestionData.id] as Record<string, boolean | string>).filter(k => !k.endsWith('_name')).length === 0
-                }
-                className="px-6 py-3 bg-[#FFBE1F] border border-black text-black font-mono text-sm uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E6A400] transition-colors"
-              >
-                {currentQuestion === quizData.questions.length - 1 ? 'Отримати результат →' : 'Далі →'}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Contact Form Screen */}
-        {currentScreen === 'contact' && (
-          <div className="border border-black p-8 md:p-12 relative animate-in fade-in slide-in-from-right duration-300">
-            <div className="absolute -top-3 left-8 bg-white px-2">
-              <span className="text-xs font-mono text-black/60 tracking-wider uppercase">ОСТАННІЙ КРОК</span>
-            </div>
-
-            <div className="h-0.5 bg-[#FFBE1F] mb-10" />
-
-            <h2 className="text-3xl md:text-4xl font-bold mb-8">
-              Куди надіслати результат та коли зручно зателефонувати?
-            </h2>
-
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-semibold uppercase tracking-wider mb-2">
-                  Ваше ім'я <span className="text-[#FFBE1F]">*</span>
+                    )}
+                  </span>
                 </label>
+              )
+            })}
+          </div>
+
+          <div className="qz-nav">
+            <button type="button" onClick={previousQuestion} disabled={currentQuestion === 0} className="qz-btn qz-btn--ghost">
+              <i>←</i> Назад
+            </button>
+            <button type="button" onClick={nextQuestion} disabled={!answered} className="qz-btn qz-btn--y">
+              {currentQuestion === quizData.questions.length - 1 ? 'Отримати результат' : 'Далі'} <i>→</i>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Contact Form Screen */}
+      {currentScreen === 'contact' && (
+        <div className="qz-step">
+          <div className="qz-top">
+            <span className="qz-lbl">Останній крок</span>
+            <div className="qz-seg">{quizData.questions.map((_, i) => <b key={i} className="done" />)}</div>
+            <span className="qz-lbl">100%</span>
+          </div>
+          <h3 className="qz-h">Куди надіслати результат та коли зручно зателефонувати?</h3>
+
+          <div className="qz-form">
+            <label className="qz-field">
+              <span>Ваше ім&apos;я <em>*</em></span>
+              <input
+                type="text"
+                value={answers.contact?.name || ''}
+                onChange={(e) => setAnswers(prev => ({ ...prev, contact: { ...prev.contact!, name: e.target.value } }))}
+                className="qz-input"
+                autoComplete="name"
+                required
+              />
+            </label>
+            <label className="qz-field">
+              <span>Телефон <em>*</em></span>
+              <input
+                type="tel"
+                value={answers.contact?.phone || ''}
+                onChange={(e) => setAnswers(prev => ({ ...prev, contact: { ...prev.contact!, phone: formatPhone(e.target.value) } }))}
+                placeholder="+380 67 123 45 67"
+                inputMode="tel"
+                autoComplete="tel"
+                className="qz-input"
+                required
+              />
+              <small>Формат: +380 67 123 45 67</small>
+            </label>
+            <label className="qz-field wide">
+              <span>Email (необов&apos;язково)</span>
+              <input
+                type="email"
+                value={answers.contact?.email || ''}
+                onChange={(e) => setAnswers(prev => ({ ...prev, contact: { ...prev.contact!, email: e.target.value } }))}
+                placeholder="Залиште email, щоб отримати результат на пошту"
+                autoComplete="email"
+                className="qz-input"
+              />
+              <small>Якщо залишите email, ми надішлемо вам детальний аналіз та рекомендації на пошту</small>
+            </label>
+            <div className="qz-field wide">
+              <span>Коли зручно зателефонувати?</span>
+              <div className="qz-chips" role="radiogroup">
+                {[
+                  { value: 'today_18', label: 'Сьогодні до 18:00' },
+                  { value: 'tomorrow_12', label: 'Завтра з 10:00 до 12:00' },
+                  { value: 'tomorrow_18', label: 'Завтра з 14:00 до 18:00' },
+                  { value: 'other', label: 'Інший час (напишу в коментарі)' }
+                ].map((option) => (
+                  <label key={option.value} className={`qz-chip${answers.contact?.callTime === option.value ? " on" : ""}`}>
+                    <input
+                      type="radio"
+                      name="call-time"
+                      value={option.value}
+                      checked={answers.contact?.callTime === option.value}
+                      onChange={(e) => setAnswers(prev => ({ ...prev, contact: { ...prev.contact!, callTime: e.target.value } }))}
+                    />
+                    {option.label}
+                  </label>
+                ))}
+              </div>
+              {answers.contact?.callTime === 'other' && (
                 <input
                   type="text"
-                  value={answers.contact?.name || ''}
-                  onChange={(e) => setAnswers(prev => ({
-                    ...prev,
-                    contact: { ...prev.contact!, name: e.target.value }
-                  }))}
-                  className="w-full px-4 py-3 border border-black/20 focus:border-black outline-none"
-                  required
+                  value={answers.contact?.otherTime || ''}
+                  onChange={(e) => setAnswers(prev => ({ ...prev, contact: { ...prev.contact!, otherTime: e.target.value } }))}
+                  placeholder="Напишіть коли вам зручно"
+                  className="qz-input"
+                  style={{ marginTop: 10 }}
                 />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold uppercase tracking-wider mb-2">
-                  Телефон <span className="text-[#FFBE1F]">*</span>
-                </label>
-                <input
-                  type="tel"
-                  value={answers.contact?.phone || ''}
-                  onChange={(e) => setAnswers(prev => ({
-                    ...prev,
-                    contact: { ...prev.contact!, phone: formatPhone(e.target.value) }
-                  }))}
-                  placeholder="+380 67 123 45 67"
-                  inputMode="tel"
-                  className="w-full px-4 py-3 border border-black/20 focus:border-black outline-none"
-                  required
-                />
-                <p className="text-xs text-black/50 mt-2">Формат: +380 67 123 45 67</p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold uppercase tracking-wider mb-2">
-                  Email (необов'язково)
-                </label>
-                <input
-                  type="email"
-                  value={answers.contact?.email || ''}
-                  onChange={(e) => setAnswers(prev => ({
-                    ...prev,
-                    contact: { ...prev.contact!, email: e.target.value }
-                  }))}
-                  placeholder="Залиште email, щоб отримати результат на пошту"
-                  className="w-full px-4 py-3 border border-black/20 focus:border-black outline-none"
-                />
-                <p className="text-xs text-black/60 mt-1">
-                  Якщо залишите email, ми надішлемо вам детальний аналіз та рекомендації на пошту
-                </p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold uppercase tracking-wider mb-2">
-                  Коли зручно зателефонувати?
-                </label>
-                <div className="space-y-3">
-                  {[
-                    { value: 'today_18', label: 'Сьогодні до 18:00' },
-                    { value: 'tomorrow_12', label: 'Завтра з 10:00 до 12:00' },
-                    { value: 'tomorrow_18', label: 'Завтра з 14:00 до 18:00' },
-                    { value: 'other', label: 'Інший час (напишу в коментарі)' }
-                  ].map((option) => (
-                    <label key={option.value} className="flex items-center gap-3">
-                      <input
-                        type="radio"
-                        name="call-time"
-                        value={option.value}
-                        checked={answers.contact?.callTime === option.value}
-                        onChange={(e) => setAnswers(prev => ({
-                          ...prev,
-                          contact: { ...prev.contact!, callTime: e.target.value }
-                        }))}
-                        className="w-4 h-4"
-                      />
-                      <span>{option.label}</span>
-                    </label>
-                  ))}
-                </div>
-                {answers.contact?.callTime === 'other' && (
-                  <input
-                    type="text"
-                    value={answers.contact?.otherTime || ''}
-                    onChange={(e) => setAnswers(prev => ({
-                      ...prev,
-                      contact: { ...prev.contact!, otherTime: e.target.value }
-                    }))}
-                    placeholder="Напишіть коли вам зручно"
-                    className="mt-3 w-full px-4 py-3 border border-black/20 focus:border-black outline-none"
-                  />
-                )}
-              </div>
-
-              <div className="flex items-start gap-3 pt-4">
-                <input
-                  type="checkbox"
-                  id="privacy"
-                  required
-                  className="mt-1 w-5 h-5"
-                />
-                <label htmlFor="privacy" className="text-sm">
-                  Погоджуюсь з політикою конфіденційності
-                </label>
-              </div>
+              )}
             </div>
-
-            <div className="flex justify-between gap-4 mt-10">
-              <button
-                onClick={backToQuiz}
-                className="px-6 py-3 border border-black font-mono text-sm uppercase tracking-wider hover:bg-black hover:text-white transition-colors"
-              >
-                ← Назад
-              </button>
-              <button
-                onClick={submitQuiz}
-                disabled={isSubmitting || !answers.contact?.name || !answers.contact?.phone}
-                className="px-6 py-3 bg-[#FFBE1F] border border-black text-black font-mono text-sm uppercase tracking-wider disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#E6A400] transition-colors"
-              >
-                {isSubmitting ? 'Відправка...' : 'Отримати персональну рекомендацію'}
-              </button>
-            </div>
+            <label className="qz-privacy wide">
+              <input type="checkbox" id="privacy" required />
+              <span>Погоджуюсь з політикою конфіденційності</span>
+            </label>
           </div>
-        )}
 
-        {/* Result Screen */}
-        {currentScreen === 'result' && clientType && (
-          <div id="quiz-result" className="border border-black p-8 md:p-12 relative animate-in fade-in zoom-in duration-500 max-w-4xl">
-            <div className="absolute -top-3 left-8 bg-white px-2">
-              <span className="text-xs font-mono text-black/60 tracking-wider uppercase">
-                {clientType === 'startup' ? '[START]' :
-                 clientType === 'small' ? '[RECOMMENDED]' :
-                 clientType === 'ideal' ? '[IDEAL]' :
-                 clientType === 'large' ? '[PREMIUM]' :
-                 '[OK]'}
-              </span>
-            </div>
-
-            <div className="text-center mb-8">
-          <div className="inline-block px-6 py-3 border-2 border-black bg-[#FFBE1F] mb-6 transform hover:scale-105 transition-transform duration-200">
-              <span className="text-xs font-mono font-bold tracking-widest">
-                {clientType === 'startup' ? 'START' :
-                 clientType === 'small' ? 'RECOMMENDED' :
-                 clientType === 'ideal' ? 'IDEAL' :
-                 clientType === 'large' ? 'PREMIUM' :
-                 'OK'}
-              </span>
-            </div>
-              <h2 className="text-4xl font-bold">РЕЗУЛЬТАТ ДІАГНОСТИКИ</h2>
-            </div>
-
-            {/* Profile */}
-            <div className="bg-[#F8F9FA] p-6 border border-black/10 mb-8 relative">
-              {/* Decorative corners */}
-              <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-[#FFBE1F]" />
-              <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#FFBE1F]" />
-              <h3 className="text-xs font-mono uppercase tracking-wider mb-4">Ваш профіль</h3>
-              <ul className="space-y-2">
-                {generateProfile().businessType && (
-                  <li className="pl-4 relative before:content-['•'] before:absolute before:left-0">
-                    {generateProfile().businessType}
-                  </li>
-                )}
-                {generateProfile().teamSize && (
-                  <li className="pl-4 relative before:content-['•'] before:absolute before:left-0">
-                    {generateProfile().teamSize} у команді
-                  </li>
-                )}
-                {generateProfile().systems.map((s, i) => (
-                  <li key={i} className="pl-4 relative before:content-['•'] before:absolute before:left-0">
-                    {s}
-                  </li>
-                ))}
-                {generateProfile().painsList.length > 0 && (
-                  <li className="pl-4 relative before:content-['•'] before:absolute before:left-0">
-                    Болить: {generateProfile().painsList.join(', ')}
-                  </li>
-                )}
-                {generateProfile().decisionMaker && (
-                  <li className="pl-4 relative before:content-['•'] before:absolute before:left-0">
-                    ЛПР: {generateProfile().decisionMaker}
-                  </li>
-                )}
-              </ul>
-            </div>
-
-            {/* Result Content */}
-            <div className="result-content">
-              {getResultContent(clientType)}
-            </div>
-
-            {/* Next Step */}
-            <div className="mt-10 border border-black p-6 bg-[#F8F9FA]">
-              <p className="mb-3 font-bold">Дякуємо! Ми отримали ваші відповіді.</p>
-              <p className="text-sm text-black/70">
-                Наступний крок: наш спеціаліст зв’яжеться з вами, щоб уточнити деталі та запропонувати найкращий
-                формат старту.
-              </p>
-            </div>
+          <div className="qz-nav">
+            <button type="button" onClick={backToQuiz} className="qz-btn qz-btn--ghost"><i>←</i> Назад</button>
+            <button
+              type="button"
+              onClick={submitQuiz}
+              disabled={isSubmitting || !answers.contact?.name || !answers.contact?.phone}
+              className="qz-btn qz-btn--y"
+            >
+              {isSubmitting ? 'Відправка...' : 'Отримати персональну рекомендацію'} <i>→</i>
+            </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
+
+      {/* Result Screen */}
+      {currentScreen === 'result' && clientType && profile && (
+        <div id="quiz-result" className="qz-step qz-res">
+          <div className="qz-top">
+            <span className="qz-lbl">Результат діагностики</span>
+            <span className="qz-badge">[{badge}]</span>
+          </div>
+          <h3 className="qz-h">Результат діагностики</h3>
+
+          <div className="qz-card" style={{ marginBottom: 26 }}>
+            <div className="qz-card__h"><span>Ваш профіль</span><span>PF-01</span></div>
+            <dl className="qz-spec">
+              {profile.businessType && <div><dt>Бізнес</dt><dd>{profile.businessType}</dd></div>}
+              {profile.teamSize && <div><dt>Команда</dt><dd>{profile.teamSize} у команді</dd></div>}
+              {profile.systems.length > 0 && <div><dt>Системи</dt><dd>{profile.systems.join(" · ")}</dd></div>}
+              {profile.painsList.length > 0 && <div><dt>Болить</dt><dd>{profile.painsList.join(', ')}</dd></div>}
+              {profile.decisionMaker && <div><dt>ЛПР</dt><dd>{profile.decisionMaker}</dd></div>}
+            </dl>
+          </div>
+
+          <div className="result-content">
+            {getResultContent(clientType)}
+          </div>
+
+          <div className="qz-done">
+            <b>Дякуємо! Ми отримали ваші відповіді.</b>
+            <p>Наступний крок: наш спеціаліст зв’яжеться з вами, щоб уточнити деталі та запропонувати найкращий формат старту.</p>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

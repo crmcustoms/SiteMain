@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { ReactNode, useState, useEffect } from "react"
+import { mono } from "@/components/blueprint/font"
+import "@/components/chrome/list.css"
 
 // Интерфейс для типизации поста
 export interface CasePost {
@@ -108,7 +109,6 @@ export default function TypedStaticCases({ casesData = [], lang = 'ua', pageType
   // Функция для безопасного преобразования URL изображений
   const getImageUrl = (url: string) => {
     if (!url || url === '' || url === 'null' || url === 'undefined') {
-      console.log('Cases: Пустой URL изображения, использую заглушку');
       return '/placeholder.jpg';
     }
     
@@ -166,251 +166,126 @@ export default function TypedStaticCases({ casesData = [], lang = 'ua', pageType
 
   const pageTexts = getPageTexts();
   const itemNounCap = pageType === 'blog' ? 'Статті' : pageType === 'news' ? 'Новини' : 'Кейси';
+  const code = pageType === 'blog' ? 'BL' : pageType === 'news' ? 'NW' : 'CS';
+  const section = pageType === 'blog' ? 'Журнал статей' : pageType === 'news' ? 'Стрічка новин' : 'Журнал проєктів';
+  const [allTags, setAllTags] = useState(false);
+  const TAGS_SHOWN = 14;
+  const shownTags = allTags ? tags : tags.slice(0, TAGS_SHOWN);
+  const total = validCasesData.length;
+  const latest = validCasesData[0]?.date;
+  const hasFilter = !!(selectedTag || selectedService || selectedCategory || searchQuery);
+
+  const chipRow = (label: string, items: string[], sel: string | null, set: (v: string | null) => void, extra?: ReactNode) => (
+    <div className="ls-fgroup">
+      <span className="ls-lbl">{label}</span>
+      <div className="ls-chips">
+        {items.map((it) => (
+          <button key={it} type="button" className={`ls-chip${sel === it ? " on" : ""}`} aria-pressed={sel === it} onClick={() => set(sel === it ? null : it)}>{it}</button>
+        ))}
+        {extra}
+      </div>
+    </div>
+  );
 
   return (
-    <section id={pageType} className="bg-gray-50 w-full py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-bold mb-2">{pageTexts.title}</h1>
-        <p className="text-lg mb-8 text-gray-600">{pageTexts.description}</p>
-
-        <div className="mb-8 max-w-xl">
-          <form className="flex items-center gap-2" onSubmit={(e) => e.preventDefault()}>
-            <input 
-              type="text" 
-              placeholder={pageTexts.searchPlaceholder} 
-              className="flex-1 border rounded px-4 py-2 focus:outline-none focus:ring"
+    <section id={pageType} className={`ls ${mono.variable}`}>
+      <div className="ls-head">
+        <div className="ls-head__l">
+          <span className="big" aria-hidden="true">{String(total).padStart(2, "0")}</span>
+          <div className="ls-lbl">{code} · {section}</div>
+          <h1>{pageTexts.title}</h1>
+          <p>{pageTexts.description}</p>
+          <div className="bar"><i /><i /></div>
+          <div className="ls-stats">
+            <div><b>{total}</b><small>{itemNounCap.toLowerCase()}</small></div>
+            <div><b>{tags.length}</b><small>тегів</small></div>
+            {latest && <div><b style={{ fontSize: 15, lineHeight: 1.45 }}>{latest}</b><small>останнє</small></div>}
+          </div>
+        </div>
+        <div className="ls-head__r">
+          <div className="ls-hdr2 ls-lbl"><span>Пошук і фільтри</span><span>{code}-FILTER</span></div>
+          <form className="ls-search" role="search" onSubmit={(e) => e.preventDefault()}>
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="text"
+              placeholder={pageTexts.searchPlaceholder}
+              aria-label={pageTexts.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <button 
-              type="button" 
-              className="bg-amber text-white px-4 py-2 rounded hover:bg-amber-dark"
-              onClick={() => setSearchQuery("")}
-            >
-              {searchQuery ? "✖" : "🔍"}
-            </button>
+            {searchQuery && <button type="button" onClick={() => setSearchQuery("")}>ОЧИСТИТИ ✕</button>}
           </form>
+          {categories.length > 1 && chipRow("Категорії", categories, selectedCategory, setSelectedCategory)}
+          {pageType === 'cases' && services.length > 0 && chipRow("Сервіси", services, selectedService, setSelectedService)}
+          {tags.length > 0 && chipRow("Теги", shownTags, selectedTag, setSelectedTag,
+            tags.length > TAGS_SHOWN && (
+              <button type="button" className="ls-chip more" onClick={() => setAllTags(!allTags)}>
+                {allTags ? "Згорнути ↑" : `+ ще ${tags.length - TAGS_SHOWN}`}
+              </button>
+            )
+          )}
+          {hasFilter && <button type="button" className="ls-reset" onClick={resetFilters}>Скинути фільтри ✕</button>}
         </div>
-        
-        {/* Фильтры */}
-        <div className="mb-6 flex flex-wrap gap-4 items-center">
-          <div>
-            <span className="text-sm font-medium mr-2">Теги:</span>
-            <div className="inline-flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <button
-                  key={tag}
-                  className={`px-3 py-1 text-xs rounded-full ${
-                    selectedTag === tag 
-                      ? 'bg-amber text-white' 
-                      : 'bg-gray-100 hover:bg-gray-200'
-                  }`}
-                  onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
+      </div>
+
+      <div className="ls-body">
+        <div className="ls-meta ls-lbl">
+          <span>{hasFilter ? `Знайдено: ${filteredPosts.length} з ${total}` : `Усі ${itemNounCap.toLowerCase()} · ${total}`}</span>
+          <span>Нові зверху ↓</span>
+        </div>
+        {filteredPosts.length === 0 ? (
+          <div className="ls-empty">
+            <h3>{itemNounCap} не знайдені</h3>
+            <p>Спробуйте змінити параметри пошуку або скинути фільтри.</p>
+            <button type="button" onClick={resetFilters}>Скинути фільтри</button>
           </div>
-          
-          {/* Сервисы отображаются только для кейсов */}
-          {pageType === 'cases' && services.length > 0 && (
-            <div>
-              <span className="text-sm font-medium mr-2">Сервіси:</span>
-              <div className="inline-flex flex-wrap gap-2">
-                {services.map((service) => (
-                  <button
-                    key={service}
-                    className={`px-3 py-1 text-xs rounded-full ${
-                      selectedService === service 
-                        ? 'bg-amber text-white' 
-                        : 'bg-gray-100 hover:bg-gray-200'
-                    }`}
-                    onClick={() => setSelectedService(selectedService === service ? null : service)}
-                  >
-                    {service}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {categories.length > 0 && (
-            <div>
-              <span className="text-sm font-medium mr-2">Категорії:</span>
-              <div className="inline-flex flex-wrap gap-2">
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    className={`px-3 py-1 text-xs rounded-full ${
-                      selectedCategory === category 
-                        ? 'bg-amber text-white' 
-                        : 'bg-gray-100 hover:bg-gray-200'
-                    }`}
-                    onClick={() => setSelectedCategory(selectedCategory === category ? null : category)}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {(selectedTag || selectedService || selectedCategory) && (
-            <button
-              className="text-sm text-amber hover:text-amber-dark underline"
-              onClick={resetFilters}
-            >
-              Скинути фільтри
-            </button>
-          )}
-        </div>
-
-        {/* Без сайдбара — картки на всю ширину, той самий розмір/пропорції, що й у кейсів
-            (components/content-list.tsx). З сайдбаром (lg:w-2/3) та сама верстка картки
-            ставала вужчою, і згенерована /api/og обкладинка (текст із фіксованими відступами
-            під 1200×630) виглядала стисненою й нечитабельною порівняно з кейсами. */}
-        <div className="flex flex-col gap-8">
-          <div className="w-full">
-            {filteredPosts.length === 0 ? (
-              <div className="text-center py-12">
-                <h3 className="text-xl font-semibold mb-4">
-                  {itemNounCap} не знайдені
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Спробуйте змінити параметри пошуку або скинути фільтри.
-                </p>
-                <button
-                  className="bg-amber text-white px-6 py-2 rounded hover:bg-amber-dark"
-                  onClick={resetFilters}
-                >
-                  Скинути фільтри
-                </button>
-              </div>
-            ) : (
-              <div className="flex flex-col gap-6">
-                {filteredPosts.map((post) => (
-                  <article key={post.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow flex flex-col md:flex-row md:items-start">
-                    {/* Fixed 16:9 at every breakpoint (not md:aspect-auto, which let each card's
-                        image height track its variable text-column height on desktop) — a real
-                        photo tolerates that variable crop fine, but the generated /api/og covers
-                        have text positioned with fixed margins and get cut into unpredictably when
-                        the crop ratio isn't stable. */}
-                    <div className="md:w-1/3 relative aspect-video">
-                      {imageErrors[post.id] ? (
-                        // Показываем заглушку, если изображение не загрузилось
-                        <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
-                          <span className="text-gray-400 text-xs">Зображення недоступне</span>
-                        </div>
-                      ) : (
-                      <Image
+        ) : (
+          <div className="ls-grid">
+            {filteredPosts.map((post) => {
+              const n = total - validCasesData.indexOf(post);
+              return (
+                <Link key={post.id} href={`/${lang}/${pageTexts.linkPrefix}/${post.slug}`} className="ls-card">
+                  <span className="cr a" /><span className="cr b" />
+                  <div className="ls-card__h">
+                    <span>{code}-{String(n).padStart(3, "0")}</span>
+                    <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                      {post.categories.slice(0, 1).map((c) => <span key={c} className="cat">{c}</span>)}
+                      {post.date && <span>{post.date}</span>}
+                    </span>
+                  </div>
+                  <div className="ls-card__img">
+                    {imageErrors[post.id] ? (
+                      <div className="ph">Зображення недоступне</div>
+                    ) : (
+                      /* Plain img: /api/og covers have the title baked in and must not be cropped or
+                         re-cached by an optimizer (see git history of this file). */
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
                         src={getImageUrl(post.image)}
                         alt={post.title}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
                         loading="lazy"
-                          // Netlify's image CDN cache-collides on the nested ?title=&tag= query
-                          // string in /api/og URLs (serves one article's cover under a different
-                          // article's request), and post.image can come from arbitrary Notion
-                          // domains not in next.config's remotePatterns — always bypass the optimizer.
-                          unoptimized
-                          onError={(e) => {
-                            // Если изображение не загрузилось, заменяем на заглушку
-                            console.error("Ошибка загрузки изображения:", post.image);
-                            setImageErrors(prev => ({...prev, [post.id]: true}));
-                            const target = e.target as HTMLImageElement;
-                            target.src = '/placeholder.jpg';
-                            target.onerror = null; // Предотвращаем бесконечный цикл
-                          }}
+                        onError={() => setImageErrors((prev) => ({ ...prev, [post.id]: true }))}
                       />
-                      )}
-                    </div>
-                    <div className="md:w-2/3 p-6 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 mb-3">
-                          {post.categories.map((category) => (
-                            <span key={category} className="text-xs bg-amber/10 text-amber px-2 py-1 rounded">
-                              {category}
-                            </span>
-                          ))}
-                          {post.date && (
-                            <span className="text-xs text-gray-500">
-                              {post.date}
-                            </span>
-                          )}
-                        </div>
-                        {/* Title is baked into the generated cover image above; kept here for SEO/screen readers only */}
-                        <h2 className="sr-only">{post.title}</h2>
-                        <p className="text-gray-600 mb-4 line-clamp-2">
-                          {post.excerpt}
-                        </p>
-                        
-                        {/* Теги */}
-                        {post.tags.length > 0 && (
-                          <div className="mb-3 flex flex-wrap gap-2">
-                            {post.tags.slice(0, 3).map((tag) => (
-                              <span key={tag} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
-                                {tag}
-                              </span>
-                            ))}
-                            {post.tags.length > 3 && (
-                              <span className="text-xs text-gray-500">
-                                +{post.tags.length - 3} еще
-                              </span>
-                            )}
-                          </div>
-                        )}
-
-                        {/* Сервисы (только для кейсов) */}
-                        {pageType === 'cases' && post.services.length > 0 && (
-                          <div className="mb-3 flex flex-wrap gap-2">
-                            {post.services.slice(0, 2).map((service) => (
-                              <span key={service} className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">
-                                {service}
-                              </span>
-                            ))}
-                            {post.services.length > 2 && (
-                              <span className="text-xs text-gray-500">
-                                +{post.services.length - 2} еще
-                              </span>
-                            )}
-                          </div>
-                        )}
+                    )}
+                  </div>
+                  <div className="ls-card__b">
+                    {/* Title is baked into the generated cover image above; kept here for SEO/screen readers only */}
+                    <h2 className="sr-only">{post.title}</h2>
+                    <p>{post.excerpt}</p>
+                    {post.tags.length > 0 && (
+                      <div className="ls-tags">
+                        {post.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
+                        {post.tags.length > 3 && <span>+{post.tags.length - 3}</span>}
                       </div>
-                      
-                      <div className="flex items-center justify-between">
-                        <Link
-                          href={`/${lang}/${pageTexts.linkPrefix}/${post.slug}`}
-                          className="bg-amber hover:bg-amber-dark text-white px-4 py-2 rounded transition-colors"
-                        >
-                          Читати далі
-                        </Link>
-                        {pageType === 'cases' && (post.likes > 0 || post.comments > 0) && (
-                          <div className="flex items-center gap-3 text-sm text-gray-500">
-                            {post.likes > 0 && (
-                              <span className="flex items-center gap-1">
-                                <span>❤️</span>
-                                {post.likes}
-                              </span>
-                            )}
-                            {post.comments > 0 && (
-                              <span className="flex items-center gap-1">
-                                <span>💬</span>
-                                {post.comments}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
+                    )}
+                  </div>
+                  <div className="ls-go"><span>Читати далі</span><em>→</em></div>
+                </Link>
+              );
+            })}
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
-} 
+}

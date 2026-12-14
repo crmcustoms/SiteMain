@@ -17,7 +17,7 @@
 import fs from "fs"
 import path from "path"
 
-import { CONFIG, PATHS, VALIDATION } from "./config.mjs"
+import { CONFIG, PATHS, VALIDATION, TOOL_LATIN_EXTRA } from "./config.mjs"
 import { loadCorpus, coveredList } from "./corpus.mjs"
 import { pickSlot, pickSeedAngle, pickTopic } from "./slots.mjs"
 import { generateArticle, OpenRouterError } from "./llm.mjs"
@@ -272,7 +272,10 @@ async function runOnce({ slot, seed, topic, brief, corpus, brandMdText, retryNot
   // the vocabulary. Other slots keep the model's own choice.
   if (slot === "free") article.tag = "Безкоштовно"
   if (slot === "tool") article.tag = "Інструменти"
-  const result = validateArticle(article, { corpus, brandMdText })
+  const extraLatin = slot === "tool"
+    ? new Set([...TOOL_LATIN_EXTRA, ...String(brief?.title || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)])
+    : undefined
+  const result = validateArticle(article, { corpus, brandMdText, extraLatin })
   return { article, usage, model, result }
 }
 

@@ -35,6 +35,13 @@
 .ls-chip.more{background:transparent;border-style:dashed;font-weight:700}
 .ls-reset{margin-top:18px;border:0;background:transparent;font:inherit;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;cursor:pointer}
 
+.ls-ftoggle{display:none}
+@media (max-width:900px){
+  .ls-ftoggle{display:flex;justify-content:space-between;width:100%;margin-top:14px;padding:12px 14px;border:1.5px solid var(--ink);background:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .ls-filters{display:none}
+  .ls-filters.open{display:block}
+}
+
 /* list */
 .ls-body{padding:40px 44px 64px;max-width:1480px;margin:0 auto}
 .ls-meta{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;margin-bottom:24px;border-bottom:1.5px solid var(--ink)}

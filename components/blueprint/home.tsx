@@ -1,4 +1,4 @@
-import { JetBrains_Mono } from "next/font/google"
+import { mono } from "./font"
 import { CallbackFormDialog } from "@/components/callback-form-dialog"
 import { ContactFormDialog } from "@/components/contact-form-dialog"
 import { BookingButton } from "@/components/booking-button"
@@ -6,7 +6,6 @@ import QuizSection from "@/components/landing/quiz-section"
 import { BlueprintEffects, Faq, HelpTabs, Reviews } from "./interactive"
 import "./blueprint.css"
 
-const mono = JetBrains_Mono({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "700", "800"], variable: "--font-bp", display: "swap" })
 
 const PLANS = [
   { code: "PR-01", name: "СТАРТ", cost: "від 25 000 ₴", term: "2–4 тижні", d: "Базове впровадження для швидкого старту", cta: "Почати з 25К",

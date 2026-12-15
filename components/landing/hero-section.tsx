@@ -7,7 +7,6 @@ import Image from "next/image"
 import { Play, ChevronLeft, ChevronRight, X } from "lucide-react"
 import { submitForm } from "@/lib/actions"
 import Link from "next/link"
-import { SERVICE_ART } from "@/components/blueprint/service-art"
 import { CallbackFormDialog } from "@/components/callback-form-dialog"
 
 const services = [
@@ -15,16 +14,22 @@ const services = [
     id: 1,
     title: "Впровадження CRM",
     description: "Planfix для автоматизації бізнесу",
+    image: "/images/services/crm.webp",
+    alt: "Картка клієнта і графік продажів у CRM",
   },
   {
     id: 2,
     title: "Штучний інтелект",
     description: "AI в бізнес-процеси",
+    image: "/images/services/ai.webp",
+    alt: "AI-помічник рахує вартість і створює угоду в чаті",
   },
   {
     id: 3,
     title: "Інтеграції та розробка",
     description: "Сервіси та додатки для CRM",
+    image: "/images/services/integrations.webp",
+    alt: "Замовлення із сайту в CRM, зв'язаній з Telegram, банком і доставкою",
   },
 ]
 
@@ -152,14 +157,14 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
           {/* Left side - Content */}
           <div className="lg:col-span-5 relative z-20 space-y-6">
             {/* Services Carousel - Top Left */}
-            <div className="hidden md:grid grid-cols-[2fr_3fr] lg:grid-cols-2 xl:grid-cols-[2fr_3fr] border border-black/10 bg-white h-[232px] overflow-hidden">
-              <div className="flex flex-col p-5 lg:p-4 xl:p-5 min-w-0">
+            <div className="hidden md:grid grid-cols-[2fr_3fr] lg:grid-cols-1 2xl:grid-cols-[2fr_3fr] border border-black/10 bg-white h-[232px] lg:h-auto 2xl:h-[232px] overflow-hidden">
+              <div className="flex flex-col gap-3 p-5 min-w-0">
                 <div className="flex items-center justify-between text-xs font-mono text-black/60">
                   <span>// ПОСЛУГИ</span>
                   <span>0{currentService + 1}/03</span>
                 </div>
                 <div className="my-auto" aria-live="off">
-                  <div className="text-lg lg:text-base xl:text-lg leading-tight font-bold text-black mb-2">{services[currentService].title}</div>
+                  <div className="text-lg leading-tight font-bold text-black mb-2">{services[currentService].title}</div>
                   <div className="text-sm leading-snug text-black/60">{services[currentService].description}</div>
                 </div>
                 <div className="flex gap-2">
@@ -173,15 +178,19 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                   ))}
                 </div>
               </div>
-              <div className="relative border-l border-black/10 bg-[#F4F2EE]">
-                {SERVICE_ART.map((Art, idx) => (
-                  <div
-                    key={services[idx].id}
+              <div className="relative bg-[#E6E3DD] lg:order-first lg:aspect-[7/4] 2xl:order-none 2xl:aspect-auto">
+                {services.map((service, idx) => (
+                  <Image
+                    key={service.id}
+                    src={service.image}
+                    alt={service.alt}
+                    width={1260}
+                    height={720}
+                    quality={90}
+                    sizes="(min-width: 768px) 640px, 1px"
                     aria-hidden={idx !== currentService}
-                    className={`absolute inset-0 transition-opacity duration-500 ${idx === currentService ? "opacity-100" : "opacity-0"}`}
-                  >
-                    <Art />
-                  </div>
+                    className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ${idx === currentService ? "opacity-100" : "opacity-0"}`}
+                  />
                 ))}
               </div>
             </div>
@@ -296,7 +305,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                 src="/images/professor.png"
                 alt="CRM Expert"
                 width={450}
-                height={600}
+                height={720}
                 quality={95}
                 priority
                 className="w-[450px] h-auto drop-shadow-2xl"

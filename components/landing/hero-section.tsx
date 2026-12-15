@@ -7,6 +7,7 @@ import Image from "next/image"
 import { Play, ChevronLeft, ChevronRight, X } from "lucide-react"
 import { submitForm } from "@/lib/actions"
 import Link from "next/link"
+import { SERVICE_ART } from "@/components/blueprint/service-art"
 import { CallbackFormDialog } from "@/components/callback-form-dialog"
 
 const services = [
@@ -14,25 +15,16 @@ const services = [
     id: 1,
     title: "Впровадження CRM",
     description: "Planfix для автоматизації бізнесу",
-    icon: "💼",
-    image: "/images/Group 1.png",
-    isImage: true,
   },
   {
     id: 2,
     title: "Штучний інтелект",
     description: "AI в бізнес-процеси",
-    icon: "🤖",
-    image: "/images/aichat.png",
-    isImage: true,
   },
   {
     id: 3,
     title: "Інтеграції та розробка",
     description: "Сервіси та додатки для CRM",
-    icon: "⚙️",
-    image: "/images/Group 10.png",
-    isImage: true,
   },
 ]
 
@@ -160,55 +152,36 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
           {/* Left side - Content */}
           <div className="lg:col-span-5 relative z-20 space-y-6">
             {/* Services Carousel - Top Left */}
-            <div className="hidden md:block relative border border-black/10 bg-white/80 backdrop-blur-sm overflow-visible" style={{ minHeight: '200px' }}>
-              <div className="flex items-center justify-between p-6 pb-4 relative z-20">
-                <div className="text-xs font-mono text-black/40 tracking-wider">// ПОСЛУГИ</div>
-                <div className="text-xs font-mono text-black/40">0{currentService + 1}/03</div>
+            <div className="hidden md:grid grid-cols-[2fr_3fr] lg:grid-cols-2 xl:grid-cols-[2fr_3fr] border border-black/10 bg-white h-[232px] overflow-hidden">
+              <div className="flex flex-col p-5 lg:p-4 xl:p-5 min-w-0">
+                <div className="flex items-center justify-between text-xs font-mono text-black/60">
+                  <span>// ПОСЛУГИ</span>
+                  <span>0{currentService + 1}/03</span>
+                </div>
+                <div className="my-auto" aria-live="off">
+                  <div className="text-lg lg:text-base xl:text-lg leading-tight font-bold text-black mb-2">{services[currentService].title}</div>
+                  <div className="text-sm leading-snug text-black/60">{services[currentService].description}</div>
+                </div>
+                <div className="flex gap-2">
+                  {services.map((service, idx) => (
+                    <button
+                      key={service.id}
+                      onClick={() => setCurrentService(idx)}
+                      aria-label={service.title}
+                      className={`h-1 transition-all ${idx === currentService ? "w-12 bg-[#FFBE1F]" : "w-6 bg-black/20"}`}
+                    />
+                  ))}
+                </div>
               </div>
-
-              <div className="relative h-40 px-6 pb-6" style={{ display: 'flex', alignItems: 'center' }}>
-                {services.map((service, idx) => (
+              <div className="relative border-l border-black/10 bg-[#F4F2EE]">
+                {SERVICE_ART.map((Art, idx) => (
                   <div
-                    key={service.id}
-                    className={`absolute inset-0 transition-all duration-700 flex items-center ${
-                      idx === currentService
-                        ? "opacity-100 translate-x-0"
-                        : idx < currentService
-                          ? "opacity-0 -translate-x-full"
-                          : "opacity-0 translate-x-full"
-                    }`}
+                    key={services[idx].id}
+                    aria-hidden={idx !== currentService}
+                    className={`absolute inset-0 transition-opacity duration-500 ${idx === currentService ? "opacity-100" : "opacity-0"}`}
                   >
-                    {/* Text on the left with padding */}
-                    <div className="relative z-10 flex-1 pr-8" style={{ paddingLeft: '10px' }}>
-                      <div className="text-lg font-bold text-black mb-1">{service.title}</div>
-                      <div className="text-sm text-black/60">{service.description}</div>
-                    </div>
-
-                    {/* Image right aligned with 20px offset, can overflow vertically */}
-                    {service.isImage && service.image ? (
-                      <div className="absolute right-[20px] top-[40%] transform -translate-y-1/2 w-[446px] h-[446px] flex items-center justify-center pointer-events-none">
-                        <Image
-                          src={service.image}
-                          alt={service.title}
-                          width={446}
-                          height={446}
-                          className="w-full h-full object-contain drop-shadow-lg"
-                        />
-                      </div>
-                    ) : (
-                      <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-8xl opacity-30">{service.icon}</div>
-                    )}
+                    <Art />
                   </div>
-                ))}
-              </div>
-
-              <div className="flex gap-2 mt-4">
-                {services.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setCurrentService(idx)}
-                    className={`h-1 transition-all ${idx === currentService ? "w-12 bg-[#FFBE1F]" : "w-6 bg-black/20"}`}
-                  />
                 ))}
               </div>
             </div>

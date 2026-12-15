@@ -293,6 +293,8 @@
   .bp .faq summary .n{display:none}
   .bp .faq .fb{padding:0 0 18px}
   .bp .pager .count{display:none}
+  .bp .book>*{min-width:0}.bp .book .go button{white-space:normal;height:auto;min-height:48px}
+  .bp .pager{gap:6px}.bp .pager .pbtn{flex:none;width:40px}.bp .pnums{gap:3px;flex:1;min-width:0;justify-content:center}.bp .pnums button{flex:1 1 0;min-width:0;max-width:34px;padding:0}
 }
 @media (prefers-reduced-motion:reduce){.bp .rv,.bp .wipe{opacity:1;transform:none;clip-path:none;transition:none}.bp .logos .track{animation:none}}
 

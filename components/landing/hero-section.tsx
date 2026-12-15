@@ -208,7 +208,7 @@ export default function HeroSection({ dict, commonDict, lang = 'uk', recentCases
                   <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-20 h-[2px] bg-[#FFBE1F]" />
                 </span>
                 <br />
-                <span className="text-[#FFBE1F]">ВІД 25,000₴ ЗА 2-4 ТИЖНІ</span>
+                <span className="text-[#FFBE1F]">ВІД 25 000<span className="text-[0.82em] font-bold tracking-normal ml-[0.08em]" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>₴</span> ЗА 2-4 ТИЖНІ</span>
               </h1>
 
               {/* Benefits list */}

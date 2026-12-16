@@ -5,7 +5,7 @@
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
-import { VALIDATION, DEFAULT_CTA, GENERATOR_ID, SEED_GENERATOR_ID, RADAR_GENERATOR_ID, PATHS } from "./config.mjs"
+import { VALIDATION, DEFAULT_CTA, GENERATOR_ID, SEED_GENERATOR_ID, RADAR_GENERATOR_ID, EXTRA_SLOTS, PATHS } from "./config.mjs"
 import { wordCount } from "./validate.mjs"
 
 export function computeReadTime(body) {
@@ -42,7 +42,7 @@ export function buildFrontmatter(article, { slotType, seed, date, sourceUrl }) {
     ctaHref: DEFAULT_CTA.ctaHref,
     // Autopost-specific fields — lib/content.ts ignores unknown keys, so
     // these are invisible to the site but drive rotation/dedup/audit.
-    generator: slotType === "tool" ? RADAR_GENERATOR_ID : seed ? SEED_GENERATOR_ID : GENERATOR_ID,
+    generator: EXTRA_SLOTS.includes(slotType) ? RADAR_GENERATOR_ID : seed ? SEED_GENERATOR_ID : GENERATOR_ID,
     slotType,
     topicKey: article.topicKey,
     ...(sourceUrl ? { sourceUrl } : {}),

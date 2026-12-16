@@ -14,7 +14,7 @@ export const CONFIG = {
   maxTokens: 8000,
   // Higher temperature for the more "voice"-driven slots, lower for
   // procedural how-to content where consistency matters more than flair.
-  temperature: { angle: 0.9, myth: 0.8, question: 0.7, howto: 0.5, free: 0.6 },
+  temperature: { angle: 0.9, myth: 0.8, question: 0.7, howto: 0.5, free: 0.6, tool: 0.5, service: 0.4, news: 0.4 },
   retries: 3,
   retryDelaysMs: [2000, 8000, 30000],
 }
@@ -51,7 +51,16 @@ export const SEED_GENERATOR_ID = "autopost-seed-v1"
 // Slots that run only on demand (--slot), never in SLOT_CYCLE. "tool" is the
 // «Інструменти» rubric fed by the tg-radar button «✍️ Стаття» (radar-article.yml).
 // Its posts carry RADAR_GENERATOR_ID so they never shift the weekly rotation.
-export const EXTRA_SLOTS = ["tool"]
+// "news" is a short «Новини ШІ» post: new models and new AI capabilities.
+// "service" reviews a free service/repository strictly from its README (no test claims).
+export const EXTRA_SLOTS = ["tool", "service", "news"]
+// Per-slot limits, merged over VALIDATION by generate.mjs. Recipes and news are
+// deliberately shorter than rotation articles: length was what made them watery.
+export const SLOT_LIMITS = {
+  tool: { bodyWordsMin: 350, bodyWordsMax: 1100, bodyWordsTarget: 700 },
+  service: { bodyWordsMin: 300, bodyWordsMax: 950, bodyWordsTarget: 600 },
+  news: { bodyWordsMin: 130, bodyWordsMax: 420, bodyWordsTarget: 260, illustrationsMin: 1, illustrationsMax: 1 },
+}
 export const RADAR_GENERATOR_ID = "radar-v1"
 // Slot "tool" reviews AI products whose names are Latin by nature ("Claude Code CLI").
 // These words, plus the words of the brief title, do not count toward LATIN_RUN there.
@@ -86,6 +95,7 @@ export const TAG_VOCABULARY = [
   "AI",
   "Безкоштовно",
   "Інструменти",
+  "Новини ШІ",
 ]
 
 // Product/tool names allowed in Latin script inside otherwise-Ukrainian
@@ -106,6 +116,7 @@ export const VALIDATION = {
   excerptMax: 200,
   bodyWordsMin: 700,
   bodyWordsMax: 1400,
+  bodyWordsTarget: 1000,
   cyrillicRatioMin: 0.92,
   latinRunMax: 2, // >2 consecutive non-allowlisted Latin words fails
   russianCharPattern: /[ыъёэ]/gi,

@@ -17,10 +17,11 @@
 import fs from "fs"
 import path from "path"
 
-import { CONFIG, PATHS, VALIDATION, TOOL_LATIN_EXTRA } from "./config.mjs"
+import { CONFIG, PATHS, VALIDATION, TOOL_LATIN_EXTRA, EXTRA_SLOTS, SLOT_LIMITS } from "./config.mjs"
 import { loadCorpus, coveredList } from "./corpus.mjs"
 import { pickSlot, pickSeedAngle, pickTopic } from "./slots.mjs"
 import { generateArticle, OpenRouterError } from "./llm.mjs"
+import { runRecipe, recipeBlock } from "./recipe-run.mjs"
 import { validateArticle, loadBrandApprovedText, roundTripCheck } from "./validate.mjs"
 import { buildFrontmatter, writeArticleFile } from "./frontmatter.mjs"
 import { generateIllustration, IllustrationError } from "./illustrate.mjs"
@@ -61,7 +62,7 @@ function composeSystemPrompt(brandText) {
   return `${readPrompt("system.uk.md")}\n\n---\n\nBRAND.md:\n\n${brandText}`
 }
 
-function composeUserPrompt({ slot, seed, topic, brief, covered, retryNote }) {
+function composeUserPrompt({ slot, seed, topic, brief, recipe, covered, retryNote }) {
   const parts = []
 
   if (seed) {
@@ -91,11 +92,12 @@ function composeUserPrompt({ slot, seed, topic, brief, covered, retryNote }) {
           brief.why ? `Чому це цікаво CRMCUSTOMS: ${brief.why}` : "",
           "Текст джерела:",
           "<<<",
-          String(brief.text || "").slice(0, 6000),
+          String(brief.text || "").slice(0, 9000),
           ">>>",
           "Сформулюй короткий topicKey (kebab-case, латиницею, без діакритики) за назвою інструменту.",
         ].filter(Boolean).join("\n"),
       )
+      if (recipe) parts.push(recipeBlock(recipe))
     } else if (topic) {
       parts.push(
         [
@@ -200,13 +202,13 @@ async function tryAddIllustration(article, cwd) {
 // is what skipped 2026-10-21 and 2026-10-23. Give it the exact gap instead.
 function bodyLengthNote(detail) {
   const n = parseInt(String(detail), 10)
-  const { bodyWordsMin: min, bodyWordsMax: max } = VALIDATION
+  const { bodyWordsMin: min, bodyWordsMax: max, bodyWordsTarget: target } = VALIDATION
   if (Number.isFinite(n) && n < min) {
-    const add = Math.max(250, 1000 - n)
-    return `текст статті ${n} слів — це замало, мінімум ${min}, ціль близько 1000. Напиши статтю наново довшою: щонайменше на ${add} слів більше, ніж минулого разу. Додай ще один розділ ## з конкретним прикладом із практики (хто, що зробив, що змінилось) і розгорни кожен розділ на 2-3 речення. Не скорочуй.`
+    const add = Math.max(Math.round(target / 4), target - n)
+    return `текст статті ${n} слів — це замало, мінімум ${min}, ціль близько ${target}. Напиши статтю наново довшою: щонайменше на ${add} слів більше, ніж минулого разу. Додай ще один розділ ## з конкретним прикладом із практики (хто, що зробив, що змінилось) і розгорни кожен розділ на 2-3 речення. Не скорочуй.`
   }
   if (Number.isFinite(n) && n > max) {
-    return `текст статті ${n} слів — це забагато, максимум ${max}, ціль близько 1000. Скороти: прибери повтори й найслабший розділ.`
+    return `текст статті ${n} слів — це забагато, максимум ${max}, ціль близько ${target}. Скороти: прибери повтори й найслабший розділ.`
   }
   return `текст статті ${detail}, потрібно ${min}-${max} слів — допиши або скороти.`
 }
@@ -241,8 +243,8 @@ function describeErrorForRetry({ code, detail }) {
     TITLE_COLLISION: `заголовок надто схожий на вже опубліковане "${detail}" — візьми інший ракурс чи тему.`,
     SLUG_EXISTS: `slug "${detail}" вже зайнятий — згенеруй інший slug для тієї самої теми.`,
     TOPIC_KEY_USED: `topicKey "${detail}" вже використаний — якщо це та сама задана тема, зроби інший кут; якщо тему обираєш сам, візьми геть іншу.`,
-    ILLUSTRATIONS_NOT_ARRAY: `поле illustrations було некоректне (${detail}) — цього разу віддай РІВНО 2-3 illustrations, кожна — окрема сцена, з непорожніми "scene" і "alt".`,
-    ILLUSTRATIONS_COUNT: `було ${detail}, а треба рівно 2-3 — додай або прибери сцени.`,
+    ILLUSTRATIONS_NOT_ARRAY: `поле illustrations було некоректне (${detail}) — цього разу віддай ${VALIDATION.illustrationsMin}-${VALIDATION.illustrationsMax} illustrations, кожна — окрема сцена, з непорожніми "scene" і "alt".`,
+    ILLUSTRATIONS_COUNT: `було ${detail}, а треба ${VALIDATION.illustrationsMin}-${VALIDATION.illustrationsMax} — додай або прибери сцени.`,
     ILLUSTRATIONS_INVALID_ITEM: `один з елементів illustrations некоректний (${detail}) — кожен має мати непорожні "scene" і "alt".`,
   }
   return messages[code] || `виправ помилку ${code} (${detail}).`
@@ -255,13 +257,14 @@ function setOutput(name, value) {
   fs.appendFileSync(outFile, `${name}<<${delimiter}\n${value}\n${delimiter}\n`)
 }
 
-async function runOnce({ slot, seed, topic, brief, corpus, brandMdText, retryNote }) {
+async function runOnce({ slot, seed, topic, brief, recipe, corpus, brandMdText, retryNote }) {
   const systemPrompt = composeSystemPrompt(brandMdText)
   const userPrompt = composeUserPrompt({
     slot,
     seed,
     topic,
     brief,
+    recipe,
     covered: coveredList(corpus, VALIDATION.coveredListSize),
     retryNote,
   })
@@ -271,8 +274,9 @@ async function runOnce({ slot, seed, topic, brief, corpus, brandMdText, retryNot
   // filter chip is always correct regardless of what the model picked from
   // the vocabulary. Other slots keep the model's own choice.
   if (slot === "free") article.tag = "Безкоштовно"
-  if (slot === "tool") article.tag = "Інструменти"
-  const extraLatin = slot === "tool"
+  if (slot === "tool" || slot === "service") article.tag = "Інструменти"
+  if (slot === "news") article.tag = "Новини ШІ"
+  const extraLatin = EXTRA_SLOTS.includes(slot)
     ? new Set([...TOOL_LATIN_EXTRA, ...String(brief?.title || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)])
     : undefined
   const result = validateArticle(article, { corpus, brandMdText, extraLatin })
@@ -296,12 +300,16 @@ async function main() {
   const slot = pickSlot(corpus, args.slot, CWD)
   const seed = pickSeedAngle(corpus, slot, args["seed-angle"], CWD)
   const brief = args["brief-file"] ? JSON.parse(fs.readFileSync(path.resolve(CWD, args["brief-file"]), "utf-8")) : null
-  if (slot === "tool" && !brief) throw new Error("--slot tool needs --brief-file (title/url/text from tg-radar)")
+  if (EXTRA_SLOTS.includes(slot) && !brief) throw new Error("--slot tool/service/news needs --brief-file (title/url/text from tg-radar)")
   const topic = seed || brief ? null : pickTopic(corpus, slot, args.topic, CWD)
+
+  Object.assign(VALIDATION, SLOT_LIMITS[slot] || {})
+  const recipe = slot === "tool" ? await runRecipe(brief) : null
+  if (recipe) console.error(`[autopost] recipe run done: ${recipe.task}`)
 
   console.error(`[autopost] slot=${slot} seed=${seed ? seed.key : "-"} topic=${topic ? topic.key : "(model-proposed)"} model=${CONFIG.model}`)
 
-  let attempt = await runOnce({ slot, seed, topic, brief, corpus, brandMdText })
+  let attempt = await runOnce({ slot, seed, topic, brief, recipe, corpus, brandMdText })
 
   if (!attempt.result.ok) {
     // Every validation failure gets one corrective retry — not just the
@@ -321,13 +329,13 @@ async function main() {
     if (short && attempt.article?.body_markdown) {
       retryNote += `
 
-Твій попередній варіант тіла статті нижче. Не пиши з нуля: візьми його за основу, збережи тему, заголовок і структуру, виправ зазначені помилки й розшир до 950-1100 слів.
+Твій попередній варіант тіла статті нижче. Не пиши з нуля: візьми його за основу, збережи тему, заголовок і структуру, виправ зазначені помилки й розшир до ${VALIDATION.bodyWordsTarget} слів.
 <<<
 ${attempt.article.body_markdown}
 >>>`
     }
     console.error(`[autopost] validation failed on first attempt (${attempt.result.errors.map((e) => e.code).join(", ")}) — retrying once with corrections`)
-    attempt = await runOnce({ slot, seed, topic, brief, corpus, brandMdText, retryNote })
+    attempt = await runOnce({ slot, seed, topic, brief, recipe, corpus, brandMdText, retryNote })
   }
 
   if (!attempt.result.ok) {

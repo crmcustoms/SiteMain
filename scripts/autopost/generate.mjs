@@ -305,7 +305,7 @@ async function main() {
 
   Object.assign(VALIDATION, SLOT_LIMITS[slot] || {})
   const recipe = slot === "tool" ? await runRecipe(brief) : null
-  if (recipe) console.error(`[autopost] recipe run done: ${recipe.task}`)
+  if (recipe) console.error(`[autopost] recipe run done: ${recipe.task} | fixes: ${recipe.fixes.length}${recipe.remaining ? ` | remaining: ${recipe.remaining}` : ""}`)
 
   console.error(`[autopost] slot=${slot} seed=${seed ? seed.key : "-"} topic=${topic ? topic.key : "(model-proposed)"} model=${CONFIG.model}`)
 

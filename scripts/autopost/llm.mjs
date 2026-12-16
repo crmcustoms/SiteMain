@@ -58,6 +58,12 @@ export async function generateArticle({ system, user, slot }) {
   const apiKey = process.env.OPENROUTER_API_KEY
   if (!apiKey) throw new OpenRouterError("Missing OPENROUTER_API_KEY")
 
+  // Limits differ per slot (SLOT_LIMITS), so the schema follows VALIDATION at call time.
+  const illustrations = ARTICLE_TOOL.function.parameters.properties.illustrations
+  illustrations.minItems = VALIDATION.illustrationsMin
+  illustrations.maxItems = VALIDATION.illustrationsMax
+  illustrations.description = `${VALIDATION.illustrationsMin}-${VALIDATION.illustrationsMax} ілюстрації, розподілені по різних розділах статті.`
+
   const body = {
     model: CONFIG.model, // OpenRouter slug, e.g. "anthropic/claude-sonnet-5"
     max_tokens: CONFIG.maxTokens,

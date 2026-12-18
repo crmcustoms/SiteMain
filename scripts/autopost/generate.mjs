@@ -23,6 +23,7 @@ import { pickSlot, pickSeedAngle, pickTopic } from "./slots.mjs"
 import { generateArticle, OpenRouterError } from "./llm.mjs"
 import { runRecipe, recipeBlock } from "./recipe-run.mjs"
 import { newsGate } from "./news-gate.mjs"
+import { repoOf, findPublished, loadRepo, toolGate, cleanReadme, fetchScreenshot } from "./tool-source.mjs"
 import { validateArticle, loadBrandApprovedText, roundTripCheck } from "./validate.mjs"
 import { buildFrontmatter, writeArticleFile } from "./frontmatter.mjs"
 import { generateIllustration, IllustrationError } from "./illustrate.mjs"
@@ -93,7 +94,7 @@ function composeUserPrompt({ slot, seed, topic, brief, recipe, covered, retryNot
           brief.why ? `Чому це цікаво CRMCUSTOMS: ${brief.why}` : "",
           "Текст джерела:",
           "<<<",
-          String(brief.text || "").slice(0, 9000),
+          String(brief.text || "").slice(0, slot === "daily" ? 18000 : 9000),
           ">>>",
           "Сформулюй короткий topicKey (kebab-case, латиницею, без діакритики) за назвою інструменту.",
         ].filter(Boolean).join("\n"),
@@ -167,7 +168,19 @@ function insertIllustrationsMarkdown(body, images) {
 // validated, safe article. Returns the (possibly unchanged) body and how
 // many images actually got added (fewer than requested is fine — a partial
 // set beats none).
-async function tryAddIllustration(article, cwd) {
+async function tryAddIllustration(article, cwd, source) {
+  const shot = source ? await fetchScreenshot(source) : null
+  if (shot) {
+    const relPath = `/images/blog/${article.slug}-illustration-1.jpg`
+    const absPath = path.join(cwd, "public", relPath)
+    fs.mkdirSync(path.dirname(absPath), { recursive: true })
+    fs.writeFileSync(absPath, shot.bytes)
+    console.error(`[autopost] screenshot ${shot.url} written to public${relPath}`)
+    const name = source.repo.split("/")[1]
+    const [intro, ...rest] = article.body_markdown.trim().split(/\n(?=## )/)
+    const image = `![Вікно програми ${name}](${relPath})\n\n*Скрін зі [сторінки проєкту](https://github.com/${source.repo}).*\n`
+    return { body: [intro.trim(), "", image, ...rest].join("\n"), added: 1 }
+  }
   const scenes = article.illustrations
   if (!Array.isArray(scenes) || scenes.length === 0) {
     console.error("[autopost] no illustrations from the model — publishing without images")
@@ -277,6 +290,7 @@ async function runOnce({ slot, seed, topic, brief, recipe, corpus, brandMdText, 
   // the vocabulary. Other slots keep the model's own choice.
   if (slot === "free") article.tag = "Безкоштовно"
   if (slot === "tool" || slot === "service") article.tag = "Інструменти"
+  if (slot === "daily") article.tag = "Інструменти на кожен день"
   if (slot === "news") article.tag = "Новини ШІ"
   const extraLatin = EXTRA_SLOTS.includes(slot)
     ? new Set([...TOOL_LATIN_EXTRA, ...String(brief?.title || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)])
@@ -302,7 +316,7 @@ async function main() {
   const slot = pickSlot(corpus, args.slot, CWD)
   const seed = pickSeedAngle(corpus, slot, args["seed-angle"], CWD)
   const brief = args["brief-file"] ? JSON.parse(fs.readFileSync(path.resolve(CWD, args["brief-file"]), "utf-8")) : null
-  if (EXTRA_SLOTS.includes(slot) && !brief) throw new Error("--slot tool/service/news needs --brief-file (title/url/text from tg-radar)")
+  if (EXTRA_SLOTS.includes(slot) && !brief) throw new Error("--slot tool/service/daily/news needs --brief-file (title/url/text from tg-radar)")
   const topic = seed || brief ? null : pickTopic(corpus, slot, args.topic, CWD)
 
   Object.assign(VALIDATION, SLOT_LIMITS[slot] || {})
@@ -314,6 +328,31 @@ async function main() {
       process.exit(3) // radar-article.yml reads 3 as "not worth publishing", no retry
     }
     brief.ownerAction = gate.action
+  }
+  let source = null
+  if (slot === "daily" || slot === "service") {
+    const skip = (reason) => {
+      console.error(`[autopost] tool gate: SKIP — ${reason}`)
+      setOutput("skip_reason", reason)
+      process.exit(3)
+    }
+    const repo = repoOf(brief)
+    if (!repo && slot === "daily") skip("у джерелі немає посилання на проєкт")
+    const dup = repo && findPublished(repo, corpus, CWD)
+    if (dup) skip(`вже є на сайті: ${dup}`)
+    if (slot === "daily") {
+      source = await loadRepo(repo)
+      const gate = await toolGate(brief, source)
+      if (!gate.publish) skip(gate.reason)
+      console.error(`[autopost] tool gate: publish — ${gate.task}; ${gate.reason}`)
+      brief.text = [
+        `Сторінка проєкту: https://github.com/${repo}`,
+        source.homepage ? `Сайт: ${source.homepage}` : "",
+        `Ліцензія: ${source.license || "не вказана"}`,
+        String(brief.text || "").split("\n\nREADME https://github.com/")[0].slice(0, 1500),
+        `README:\n${cleanReadme(source.readme)}`,
+      ].filter(Boolean).join("\n\n")
+    }
   }
   const recipe = slot === "tool" ? await runRecipe(brief) : null
   if (recipe) console.error(`[autopost] recipe run done: ${recipe.task} | fixes: ${recipe.fixes.length}${recipe.remaining ? ` | remaining: ${recipe.remaining}` : ""}`)
@@ -356,7 +395,7 @@ ${attempt.article.body_markdown}
   }
 
   const { article, usage, model, result } = attempt
-  const frontmatter = buildFrontmatter(article, { slotType: slot, seed, date: args.date, sourceUrl: brief?.url })
+  const frontmatter = buildFrontmatter(article, { slotType: slot, seed, date: args.date, sourceUrl: source ? `https://github.com/${source.repo}` : brief?.url })
 
   console.error(`[autopost] OK — ${result.words} words, cyrillic ratio ${result.cyrRatio}`)
   console.error(`[autopost] tokens: input=${usage?.input_tokens} output=${usage?.output_tokens} model=${model}`)
@@ -367,7 +406,7 @@ ${attempt.article.body_markdown}
     return
   }
 
-  const illustrated = await tryAddIllustration(article, CWD)
+  const illustrated = await tryAddIllustration(article, CWD, source)
   article.body_markdown = illustrated.body
 
   const outDir = args.out ? path.resolve(CWD, args.out) : slot === "news" ? path.join(CWD, PATHS.contentNewsDir) : undefined

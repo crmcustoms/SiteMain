@@ -14,7 +14,7 @@ export const CONFIG = {
   maxTokens: 8000,
   // Higher temperature for the more "voice"-driven slots, lower for
   // procedural how-to content where consistency matters more than flair.
-  temperature: { angle: 0.9, myth: 0.8, question: 0.7, howto: 0.5, free: 0.6, tool: 0.5, service: 0.4, news: 0.4 },
+  temperature: { angle: 0.9, myth: 0.8, question: 0.7, howto: 0.5, free: 0.6, tool: 0.5, service: 0.4, daily: 0.4, news: 0.4 },
   retries: 3,
   retryDelaysMs: [2000, 8000, 30000],
 }
@@ -53,12 +53,15 @@ export const SEED_GENERATOR_ID = "autopost-seed-v1"
 // Its posts carry RADAR_GENERATOR_ID so they never shift the weekly rotation.
 // "news" is a short «Новини ШІ» post: new models and new AI capabilities.
 // "service" reviews a free service/repository strictly from its README (no test claims).
-export const EXTRA_SLOTS = ["tool", "service", "news"]
+// "daily" is the short «Інструменти на кожен день» card: one free program, facts strictly from
+// its README, its own screenshot. Published without approval, one per repository (tool-source.mjs).
+export const EXTRA_SLOTS = ["tool", "service", "daily", "news"]
 // Per-slot limits, merged over VALIDATION by generate.mjs. Recipes and news are
 // deliberately shorter than rotation articles: length was what made them watery.
 export const SLOT_LIMITS = {
   tool: { bodyWordsMin: 350, bodyWordsMax: 1100, bodyWordsTarget: 700 },
   service: { bodyWordsMin: 300, bodyWordsMax: 950, bodyWordsTarget: 600 },
+  daily: { bodyWordsMin: 90, bodyWordsMax: 260, bodyWordsTarget: 160, illustrationsMin: 1, illustrationsMax: 1, cyrillicRatioMin: 0.85 },
   news: { bodyWordsMin: 130, bodyWordsMax: 420, bodyWordsTarget: 260, illustrationsMin: 1, illustrationsMax: 1 },
 }
 export const RADAR_GENERATOR_ID = "radar-v1"
@@ -67,7 +70,7 @@ export const RADAR_GENERATOR_ID = "radar-v1"
 export const TOOL_LATIN_EXTRA = [
   "claude", "duet", "code", "chatgpt", "openai", "anthropic", "opus", "sonnet", "haiku", "fable",
   "gpt", "gemini", "cursor", "github", "deepseek", "openrouter", "mcp", "cli", "app", "pro", "max",
-  "team", "business", "enterprise", "ios", "android", "mac", "macos", "windows", "web", "agent", "agents",
+  "team", "business", "enterprise", "ios", "android", "mac", "macos", "windows", "linux", "obs", "studio", "releases", "chrome", "web", "agent", "agents",
 ]
 
 // Closed tag vocabulary — the 17 values actually in use across
@@ -95,6 +98,7 @@ export const TAG_VOCABULARY = [
   "AI",
   "Безкоштовно",
   "Інструменти",
+  "Інструменти на кожен день",
   "Новини ШІ",
 ]
 

@@ -63,12 +63,17 @@ jobs:
           git config user.name "crmcustoms-autopost"
           git config user.email "crmcustoms.bot@users.noreply.github.com"
           DATE=$(TZ=Europe/Kyiv date +%F)
-          fail() { curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "kind=$KIND" --data-urlencode "fail=$1" > /dev/null; echo "::error::$1"; exit 1; }
+          ready() { curl -sf --retry 5 --retry-all-errors --retry-delay 5 -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "kind=$KIND" "$@" > /dev/null; }
+          REASON_FAIL=""
+          fail() { REASON_FAIL="$1"; echo "::error::$1"; exit 1; }
+          # Any crash must reach the owner's bot: without this a GitHub 502 (2026-12-18) left the article stuck in "requested".
+          trap 'RC=$?; if [ "$RC" != 0 ]; then ready --data-urlencode "fail=${REASON_FAIL:-Збій GitHub Actions: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID}" || true; fi' EXIT
+          retry() { local n; for n in 1 2 3 4 5; do "$@" && return 0; echo "retry $n: $1 $2 $3" >&2; sleep $((n * 10)); done; return 1; }
 
           # Duplicate guard: one radar PR per token. A closed (rejected) draft does not count.
-          EXISTING=$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --label "radar:$TOKEN" --json number,state --jq 'map(select(.state != "CLOSED")) | .[0].number // empty')
+          EXISTING=$(retry gh pr list --repo "$GITHUB_REPOSITORY" --state all --label "radar:$TOKEN" --json number,state --jq 'map(select(.state != "CLOSED")) | .[0].number // empty')
           if [ -n "$EXISTING" ]; then
-            curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "kind=$KIND" --data-urlencode "pr=$EXISTING" > /dev/null
+            ready --data-urlencode "pr=$EXISTING"
             echo "radar:$TOKEN already has PR #$EXISTING"; exit 0
           fi
 
@@ -85,7 +90,7 @@ jobs:
             if [ "$RC" = 3 ]; then
               sleep 1
               REASON=$(grep -o 'gate: SKIP — .*' "$RUNNER_TEMP/gen.log" | sed 's/gate: SKIP — //' | head -1)
-              curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "kind=$KIND" --data-urlencode "skip=${REASON:-власнику нема що з цим зробити}" > /dev/null
+              ready --data-urlencode "skip=${REASON:-власнику нема що з цим зробити}"
               echo "::notice::not published: $REASON"; exit 0
             fi
             echo "::warning::generate.mjs failed (attempt $ATTEMPT/3)"
@@ -104,15 +109,15 @@ jobs:
           gh label create radar --repo "$GITHUB_REPOSITORY" --color 1d76db --description "Article from tg-radar" 2>/dev/null || true
           gh label create "radar:$TOKEN" --repo "$GITHUB_REPOSITORY" --color ededed --description "tg-radar row" 2>/dev/null || true
 
-          BRANCH="radar/$DATE-$SLUG-$GITHUB_RUN_ID"
+          BRANCH="radar/$DATE-$SLUG-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git checkout -b "$BRANCH"
           git add "$FILE"
           for IMG in "${IMGS[@]}"; do git add "$IMG"; done
           git commit -m "Radar: $TITLE"
-          git push -u origin "$BRANCH"
-          PR_URL=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+          retry git push -u origin "$BRANCH"
+          PR_URL=$(retry gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
             --title "[radar] $KIND — $TITLE" --label "radar,radar:$TOKEN" \
             --body "$(printf 'Стаття радару. Новину й картку інструмента n8n мерджить одразу, рецепт — після кнопки «Опублікувати» в боті.\n\nSlug: `%s`\n\n> %s' "$SLUG" "$EXCERPT")")
           PR_NUM=$(basename "$PR_URL")
 
-          curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "kind=$KIND" --data-urlencode "pr=$PR_NUM" --data-urlencode "slug=$SLUG" --data-urlencode "title=$TITLE" > /dev/null
+          ready --data-urlencode "pr=$PR_NUM" --data-urlencode "slug=$SLUG" --data-urlencode "title=$TITLE"

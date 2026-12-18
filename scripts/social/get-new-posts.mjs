@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Given a list of file paths (from a git diff of newly added files), prints
 // a JSON array of {title, excerpt, slug, url, image, illustrationUrl} for
-// every new content/blog/uk/*.md file among them. Used by the
+// every new content/blog/uk/*.md or content/news/uk/*.md file among them. Used by the
 // social-crosspost workflow to build its matrix — one entry per newly
 // published post.
 //
@@ -27,7 +27,7 @@ function toAbsoluteUrl(url) {
 
 const files = process.argv
   .slice(2)
-  .filter((f) => f.startsWith("content/blog/uk/") && f.endsWith(".md"))
+  .filter((f) => /^content\/(blog|news)\/uk\/.+\.md$/.test(f))
 
 const posts = files
   .filter((f) => fs.existsSync(f))
@@ -49,7 +49,7 @@ const posts = files
       slug,
       title,
       excerpt: data.excerpt || "",
-      url: `${SITE_URL}/uk/blog/${slug}`,
+      url: `${SITE_URL}/uk/${f.split("/")[1]}/${slug}`,
       image: toAbsoluteUrl(image),
       illustrationUrl,
     }

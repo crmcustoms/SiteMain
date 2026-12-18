@@ -8,7 +8,7 @@
 import { CONFIG } from "./config.mjs"
 import { OpenRouterError } from "./llm.mjs"
 
-async function chat(messages, { maxTokens = 8000, temperature = 0.4, json = false } = {}) {
+export async function chat(messages, { maxTokens = 8000, temperature = 0.4, json = false } = {}) {
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     signal: AbortSignal.timeout(180000),
@@ -56,7 +56,7 @@ const REVIEW_SYSTEM = `Ти прискіпливо перевіряєш відп
 "fix":"яке правило додано чи змінено, дослівно з нового запиту; порожньо, якщо ok",
 "prompt":"повний виправлений запит; порожньо, якщо ok"}`
 
-function parseJson(raw) {
+export function parseJson(raw) {
   try {
     return JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1))
   } catch (e) {

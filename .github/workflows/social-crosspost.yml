@@ -1,6 +1,6 @@
 name: Social cross-post
 
-# Fires on every push to main that touches content/blog/uk — whether the
+# Fires on every push to main that touches content/blog/uk or content/news/uk — whether the
 # post came from the autopost pipeline (after a human merges its PR) or was
 # added by hand. Detects which .md files were newly added in that push and
 # announces each one in the connected channels.
@@ -10,6 +10,7 @@ on:
     branches: [main, master]
     paths:
       - 'content/blog/uk/**.md'
+      - 'content/news/uk/**.md'
   workflow_dispatch:
     inputs:
       video_url:
@@ -167,9 +168,9 @@ jobs:
         run: |
           BEFORE="${{ github.event.before }}"
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            ADDED=$(git diff --name-status --diff-filter=A HEAD~1 HEAD -- 'content/blog/uk/*.md' | cut -f2)
+            ADDED=$(git diff --name-status --diff-filter=A HEAD~1 HEAD -- 'content/blog/uk/*.md' 'content/news/uk/*.md' | cut -f2)
           else
-            ADDED=$(git diff --name-status --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'content/blog/uk/*.md' | cut -f2)
+            ADDED=$(git diff --name-status --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'content/blog/uk/*.md' 'content/news/uk/*.md' | cut -f2)
           fi
           POSTS=$(node scripts/social/get-new-posts.mjs $ADDED)
           echo "posts=$POSTS" >> "$GITHUB_OUTPUT"

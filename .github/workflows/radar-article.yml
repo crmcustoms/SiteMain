@@ -3,7 +3,8 @@ name: Radar — article for «Інструменти»
 # Started by the tg-radar button «✍️ Стаття» (n8n workflow «TG Radar — кнопка Стаття»)
 # through repository_dispatch, event_type radar-article, client_payload:
 #   { token: <tg-radar row token>, kind: "news" | "tool" | "service", brief: { title, url, angle, why, text } }
-# kind "news": short «Новини ШІ» post, n8n merges it at once (owner's decision 2026-12-16).
+# kind "news": short «Новини ШІ» post in content/news/uk (/uk/news), n8n merges it at once (owner's decision
+# 2026-12-16). generate.mjs exits 3 when a business owner can do nothing with the news: then nothing is published.
 # kinds "tool" (recipe) and "service" (free service/repo) go to «Інструменти»: n8n sends the draft to the owner's bot and
 # merges only after the «Опублікувати» button.
 # This workflow only generates, opens the PR and calls tg-radar-article-ready. n8n merges
@@ -69,12 +70,21 @@ jobs:
             echo "radar:$TOKEN already has PR #$EXISTING"; exit 0
           fi
 
+          DIR=content/blog/uk; [ "$KIND" = news ] && DIR=content/news/uk
           FILE=""
           for ATTEMPT in 1 2 3; do
-            BEFORE=$(ls content/blog/uk/)
-            if node scripts/autopost/generate.mjs --slot "$KIND" --brief-file "$RUNNER_TEMP/brief.json" --date "$DATE"; then
-              FILE="content/blog/uk/$(comm -13 <(echo "$BEFORE" | sort) <(ls content/blog/uk/ | sort))"
+            BEFORE=$(ls $DIR/)
+            RC=0
+            node scripts/autopost/generate.mjs --slot "$KIND" --brief-file "$RUNNER_TEMP/brief.json" --date "$DATE" 2> >(tee "$RUNNER_TEMP/gen.log" >&2) || RC=$?
+            if [ "$RC" = 0 ]; then
+              FILE="$DIR/$(comm -13 <(echo "$BEFORE" | sort) <(ls $DIR/ | sort))"
               break
+            fi
+            if [ "$RC" = 3 ]; then
+              sleep 1
+              REASON=$(grep -o 'news gate: SKIP — .*' "$RUNNER_TEMP/gen.log" | sed 's/news gate: SKIP — //' | head -1)
+              curl -s -G "$READY_URL" --data-urlencode "t=$TOKEN" --data-urlencode "kind=$KIND" --data-urlencode "skip=${REASON:-власнику нема що з цим зробити}" > /dev/null
+              echo "::notice::not published: $REASON"; exit 0
             fi
             echo "::warning::generate.mjs failed (attempt $ATTEMPT/3)"
           done

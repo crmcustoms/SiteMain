@@ -144,6 +144,8 @@ export const DEFAULT_CTA = {
 
 export const PATHS = {
   contentBlogDir: "content/blog/uk",
+  // slot "news" is written here and lives at /uk/news/<slug>
+  contentNewsDir: "content/news/uk",
   contentCasesDir: "content/cases/uk",
   seedAnglesFile: "scripts/autopost/seed-angles.json",
   topicsFile: "scripts/autopost/topics.uk.json",

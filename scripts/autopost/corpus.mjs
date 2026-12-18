@@ -28,12 +28,13 @@ function readDir(dir) {
     })
 }
 
-// Full corpus: blog + cases, newest first. Used for slug/topic collision
+// Full corpus: blog + cases + news, newest first. Used for slug/topic collision
 // checks and the "already covered" prompt block.
 export function loadCorpus(cwd = process.cwd()) {
   const blog = readDir(path.join(cwd, PATHS.contentBlogDir))
   const cases = readDir(path.join(cwd, PATHS.contentCasesDir))
-  return [...blog, ...cases].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+  const news = readDir(path.join(cwd, PATHS.contentNewsDir))
+  return [...blog, ...cases, ...news].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
 }
 
 export function coveredList(corpus, limit) {

@@ -22,6 +22,7 @@ import { loadCorpus, coveredList } from "./corpus.mjs"
 import { pickSlot, pickSeedAngle, pickTopic } from "./slots.mjs"
 import { generateArticle, OpenRouterError } from "./llm.mjs"
 import { runRecipe, recipeBlock } from "./recipe-run.mjs"
+import { newsGate } from "./news-gate.mjs"
 import { validateArticle, loadBrandApprovedText, roundTripCheck } from "./validate.mjs"
 import { buildFrontmatter, writeArticleFile } from "./frontmatter.mjs"
 import { generateIllustration, IllustrationError } from "./illustrate.mjs"
@@ -98,6 +99,7 @@ function composeUserPrompt({ slot, seed, topic, brief, recipe, covered, retryNot
         ].filter(Boolean).join("\n"),
       )
       if (recipe) parts.push(recipeBlock(recipe))
+      if (brief.ownerAction) parts.push("", `ДІЯ ДЛЯ ЧИТАЧА (основа розділу «Що зробити зараз»): ${brief.ownerAction}`)
     } else if (topic) {
       parts.push(
         [
@@ -304,6 +306,15 @@ async function main() {
   const topic = seed || brief ? null : pickTopic(corpus, slot, args.topic, CWD)
 
   Object.assign(VALIDATION, SLOT_LIMITS[slot] || {})
+  if (slot === "news") {
+    const gate = await newsGate(brief)
+    console.error(`[autopost] news gate: ${gate.publish ? "publish" : "SKIP"} — ${gate.reason}`)
+    if (!gate.publish) {
+      setOutput("skip_reason", gate.reason)
+      process.exit(3) // radar-article.yml reads 3 as "not worth publishing", no retry
+    }
+    brief.ownerAction = gate.action
+  }
   const recipe = slot === "tool" ? await runRecipe(brief) : null
   if (recipe) console.error(`[autopost] recipe run done: ${recipe.task} | fixes: ${recipe.fixes.length}${recipe.remaining ? ` | remaining: ${recipe.remaining}` : ""}`)
 
@@ -359,7 +370,7 @@ ${attempt.article.body_markdown}
   const illustrated = await tryAddIllustration(article, CWD)
   article.body_markdown = illustrated.body
 
-  const outDir = args.out ? path.resolve(CWD, args.out) : undefined
+  const outDir = args.out ? path.resolve(CWD, args.out) : slot === "news" ? path.join(CWD, PATHS.contentNewsDir) : undefined
   const filePath = writeArticleFile({ article, frontmatter, cwd: CWD, outDir })
 
   const roundTrip = roundTripCheck(filePath, { ...article, ...frontmatter })

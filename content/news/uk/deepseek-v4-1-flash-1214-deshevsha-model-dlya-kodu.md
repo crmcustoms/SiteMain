@@ -1,5 +1,5 @@
 ---
-title: 'DeepSeek V4.1 Flash: дешева модель для коду обійшла GPT'
+title: 'DeepSeek V4.1 Flash: дешева модель для коду на рівні лідерів'
 date: '2026-12-18'
 slug: deepseek-v4-1-flash-1214-deshevsha-model-dlya-kodu
 excerpt: >-

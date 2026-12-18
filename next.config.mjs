@@ -59,7 +59,12 @@ const nextConfig = {
   },
   // Редиректы не используем (языковой префикс отключён)
   async redirects() {
-    return [];
+    // Новини ШІ перенесено з блогу в розділ «Новини» (18.12.2026)
+    return ['gemini-decision-2-bezkoshtovnyi-vyvid', 'deepseek-v4-1-flash-1214-deshevsha-model-dlya-kodu'].map((slug) => ({
+      source: `/:lang/blog/${slug}`,
+      destination: `/:lang/news/${slug}`,
+      permanent: true,
+    }));
   },
   // Отключаем кеширование webpack для предотвращения ошибок с файловой системой
   webpack: (config, { dev, isServer }) => {
